@@ -36,6 +36,7 @@ object ProgressStore {
     private const val KEY_QUICK_DATE = "quick_recall_date"
     private const val KEY_FREEZE = "streak_freezes"
     private const val KEY_FREEZE_EARN = "freeze_earned"
+    private const val KEY_LOG = "activity_log"
 
     private const val MASTERY_BOX = 4
     private val REVIEW_INTERVALS = mapOf(1 to 1L, 2 to 3L, 3 to 7L, 4 to 14L)
@@ -141,6 +142,20 @@ object ProgressStore {
         applyStreak(prefs(context), LocalDate.now())
     }
 
+    /** A forgotten topic drops a box and comes back tomorrow. */
+    fun markReviewWrong(context: Context, topicId: String) {
+        val p = prefs(context)
+        val boxes = readBoxes(p).toMutableMap()
+        val newBox = ((boxes[topicId] ?: 1) - 1).coerceAtLeast(1)
+        boxes[topicId] = newBox
+        val due = readDue(p).toMutableMap()
+        due[topicId] = LocalDate.now().plusDays(1)
+        p.edit()
+            .putStringSet(KEY_BOXES, boxes.map { "${it.key}:${it.value}" }.toSet())
+            .putStringSet(KEY_DUE, due.map { "${it.key}:${it.value}" }.toSet())
+            .apply()
+    }
+
     private fun applyStreak(p: android.content.SharedPreferences, today: LocalDate) {
         val last = p.getString(KEY_LAST_STUDY, null)?.let {
             runCatching { LocalDate.parse(it) }.getOrNull()
@@ -185,6 +200,11 @@ object ProgressStore {
         val p = prefs(context)
         p.edit().putString(KEY_QUICK_DATE, today.toString()).apply()
         applyStreak(p, today)
+        results.filter { !it.correct }.map { it.topicId }.distinct().forEach { id ->
+            if ((due[id] ?: LocalDate.MAX) <= today) {
+                markReviewWrong(context, id)
+            }
+        }
     }
 
     fun levelUp(context: Context) {
@@ -266,6 +286,7 @@ object ProgressStore {
 
     fun recordAnswers(context: Context, results: List<ExerciseResult>) {
         if (results.isEmpty()) return
+        logAnswers(prefs(context), results)
         val wrong = readWrong(prefs(context)).toMutableMap()
         results.forEach { r ->
             if (r.correct) {
@@ -282,6 +303,95 @@ object ProgressStore {
     }
 
     fun findTopicById(id: String): Topic? = findTopic(id)
+
+    // --- activity log & mistake patterns ---
+
+    private fun logAnswers(p: android.content.SharedPreferences, results: List<ExerciseResult>) {
+        val today = LocalDate.now().toString()
+        val current = p.getStringSet(KEY_LOG, emptySet()).orEmpty()
+        val additions = results.map { "$today:${it.topicId}:${if (it.correct) 1 else 0}" }
+        val combined = (current + additions).sorted().takeLast(400)
+        p.edit().putStringSet(KEY_LOG, combined.toSet()).apply()
+    }
+
+    data class StudyStats(
+        val answered: Int,
+        val correct: Int,
+        val topFamilies: List<Pair<String, Int>>
+    )
+
+    fun studyStats(context: Context): StudyStats {
+        val log = prefs(context).getStringSet(KEY_LOG, emptySet()).orEmpty()
+        val cutoff = LocalDate.now().minusDays(30)
+        var answered = 0
+        var correct = 0
+        val familyWrong = mutableMapOf<String, Int>()
+        log.forEach { entry ->
+            val parts = entry.split(':')
+            if (parts.size != 3) return@forEach
+            val day = runCatching { LocalDate.parse(parts[0]) }.getOrNull() ?: return@forEach
+            val ok = parts[2].toIntOrNull() ?: return@forEach
+            answered += 1
+            if (ok == 1) correct += 1
+            if (ok == 0 && day >= cutoff) {
+                val family = TopicFamily.familyOf(parts[1])
+                familyWrong[family] = (familyWrong[family] ?: 0) + 1
+            }
+        }
+        return StudyStats(
+            answered = answered,
+            correct = correct,
+            topFamilies = familyWrong.entries
+                .sortedByDescending { it.value }
+                .take(3)
+                .map { it.key to it.value }
+        )
+    }
+
+    // --- backup & restore (one small JSON file) ---
+
+    fun exportJson(context: Context): String {
+        val map = prefs(context).all
+        val entries = map.entries.sortedBy { it.key }
+        val body = entries.joinToString(",\n") { (k, v) ->
+            "  " + org.json.JSONObject.quote(k) + ": " + when (v) {
+                is String -> org.json.JSONObject.quote(v)
+                is Boolean -> v.toString()
+                is Int -> v.toString()
+                is Long -> v.toString()
+                is Float -> v.toString()
+                is Set<*> -> org.json.JSONArray(v.filterIsInstance<String>())
+                else -> org.json.JSONObject.quote(v.toString())
+            }
+        }
+        return "{\n  \"app\": \"grammar-daily\",\n  \"backupVersion\": 1,\n  \"data\": {\n" + body + "\n  }\n}"
+    }
+
+    fun importJson(context: Context, json: String): Boolean {
+        return try {
+            val data = org.json.JSONObject(json).getJSONObject("data")
+            val editor = prefs(context).edit()
+            editor.clear()
+            data.keys().forEach { k ->
+                when (val v = data.get(k)) {
+                    is String -> editor.putString(k, v)
+                    is Boolean -> editor.putBoolean(k, v)
+                    is Int -> editor.putInt(k, v)
+                    is Long -> editor.putLong(k, v)
+                    is Double -> editor.putFloat(k, v.toFloat())
+                    is org.json.JSONArray -> {
+                        val set = mutableSetOf<String>()
+                        for (i in 0 until v.length()) set.add(v.getString(i))
+                        editor.putStringSet(k, set)
+                    }
+                }
+            }
+            editor.apply()
+            true
+        } catch (t: Throwable) {
+            false
+        }
+    }
 
     private fun readDue(prefs: android.content.SharedPreferences): Map<String, LocalDate> =
         decodeStringMap(prefs.getStringSet(KEY_DUE, emptySet()))

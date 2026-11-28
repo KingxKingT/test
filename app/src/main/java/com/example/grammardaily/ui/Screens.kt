@@ -1,5 +1,7 @@
 package com.example.grammardaily.ui
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -28,6 +30,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,6 +58,8 @@ import com.example.grammardaily.data.QuizQuestion
 import com.example.grammardaily.data.Rules
 import com.example.grammardaily.data.Topic
 import com.example.grammardaily.data.TranslateBank
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 sealed interface AppScreen {
     data object Home : AppScreen
@@ -292,6 +297,11 @@ fun HomeScreen(
                 )
             }
             Pill(
+                text = "\uD83D\uDCC8 Progress",
+                active = openSection == "progress",
+                onClick = { openSection = if (openSection == "progress") null else "progress" }
+            )
+            Pill(
                 text = "\uD83D\uDCD6 Path",
                 active = openSection == "path",
                 onClick = { openSection = if (openSection == "path") null else "path" }
@@ -385,8 +395,100 @@ fun HomeScreen(
                 }
             }
             "ai" -> AiTeacherCard(refresh = refresh)
+            "progress" -> {
+                val stats = remember(refresh) { ProgressStore.studyStats(context) }
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = "Your last 30 days",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold
+                        )
+                        if (stats.answered == 0) {
+                            Text(
+                                text = "Answer questions and your mistake patterns appear here \u2014 which grammar families slip and how often.",
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                        } else {
+                            val pct = stats.correct * 100 / stats.answered.coerceAtLeast(1)
+                            Text(
+                                text = "${stats.answered} answers checked \u00b7 $pct% right on first try",
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                            if (stats.topFamilies.isNotEmpty()) {
+                                Text(
+                                    text = "Where you slip most:",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                stats.topFamilies.forEach { (family, n) ->
+                                    Text(
+                                        text = "\u2022 $family \u2014 $n slips",
+                                        style = MaterialTheme.typography.bodySmall
+                                    )
+                                }
+                                Text(
+                                    text = "Topics you slip on now come back tomorrow, not in a week \u2014 until they stick.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            } else {
+                                Text(
+                                    text = "No repeated slips in the last 30 days \u2014 weak topics stay in the review rotation anyway.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+                }
+            }
             "settings" -> {
                 var showLangPicker by remember { mutableStateOf(false) }
+                var backupMsg by remember { mutableStateOf("") }
+                val backupScope = rememberCoroutineScope()
+                val backupLauncher = rememberLauncherForActivityResult(
+                    ActivityResultContracts.CreateDocument("application/json")
+                ) { uri ->
+                    if (uri != null) {
+                        backupScope.launch(Dispatchers.IO) {
+                            val ok = runCatching {
+                                context.contentResolver.openOutputStream(uri)?.use {
+                                    it.write(ProgressStore.exportJson(context).toByteArray(Charsets.UTF_8))
+                                } != null
+                            }.getOrDefault(false)
+                            kotlinx.coroutines.withContext(Dispatchers.Main) {
+                                backupMsg = if (ok)
+                                    "Saved. Keep that file somewhere safe \u2014 restoring it brings back your whole journey."
+                                else "Could not save the file."
+                            }
+                        }
+                    }
+                }
+                val restoreLauncher = rememberLauncherForActivityResult(
+                    ActivityResultContracts.OpenDocument()
+                ) { uri ->
+                    if (uri != null) {
+                        backupScope.launch(Dispatchers.IO) {
+                            val ok = runCatching {
+                                val text = context.contentResolver.openInputStream(uri)
+                                    ?.bufferedReader()?.use { it.readText() }
+                                if (text != null) ProgressStore.importJson(context, text) else false
+                            }.getOrDefault(false)
+                            kotlinx.coroutines.withContext(Dispatchers.Main) {
+                                backupMsg = if (ok)
+                                    "Restored \u2014 your streak, level, and lessons are back."
+                                else "That file could not be read as a Grammar Daily backup."
+                            }
+                        }
+                    }
+                }
                 val translateLang = remember { mutableStateOf(ProgressStore.translateLang(context)) }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -453,6 +555,35 @@ fun HomeScreen(
                 }
                 TextButton(onClick = onStartPlacement, modifier = Modifier.fillMaxWidth()) {
                     Text("Retake the level test")
+                }
+                Text(
+                    text = "Backup \u2014 never lose your streak again",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = "Save one small file with your streak, level, and lessons. After reinstalling the app, restore it and everything is back.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Button(
+                    onClick = { backupLauncher.launch("grammar-daily-backup.json") },
+                    modifier = Modifier.fillMaxWidth()
+                ) { Text("\u2b06 Save my progress to a file") }
+                OutlinedButton(
+                    onClick = {
+                        restoreLauncher.launch(
+                            arrayOf("application/json", "text/plain", "application/octet-stream")
+                        )
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) { Text("\u2b07 Restore from a file") }
+                if (backupMsg.isNotBlank()) {
+                    Text(
+                        text = backupMsg,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.tertiary
+                    )
                 }
             }
             else -> {}
@@ -1047,6 +1178,7 @@ fun ReviewScreen(
                         listOf(com.example.grammardaily.data.ExerciseResult(topic.id, exercise.kind, correct))
                     )
                     if (!correct) {
+                        ProgressStore.markReviewWrong(context, topic.id)
                         reTeach = true
                     } else {
                         ProgressStore.markReviewCorrect(context, topic.id)

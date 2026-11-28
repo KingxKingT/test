@@ -193,3 +193,16 @@ Wrong answers show the diagnosis immediately, and with a cloud AI key set
 a one-sentence "why" explanation is fetched automatically. Every results
 screen ends with a "Look at these again" list of missed items and a "What
 this practice taught" recap.
+
+### Made for grammar teachers and forgetters (v21)
+
+- **Adaptive reviews.** A forgotten topic drops a box and comes back
+  tomorrow instead of waiting out a fixed interval. Mastery is something
+  you keep earning, not a badge you own forever.
+- **Mistake patterns (📈 Progress).** The app logs every answer and shows
+  your last-30-days accuracy plus the grammar families you slip on most
+  (past tenses, articles, conditionals...), so practice targets the real
+  problem.
+- **Backup & restore.** One small JSON file in Settings carries your
+  streak, level, boxes, and history. Reinstalling the app no longer means
+  starting over.
