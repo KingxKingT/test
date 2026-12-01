@@ -539,6 +539,90 @@ object WriteBank {
                 "The odds were against us; nonetheless, we finished the project on time."
             )
         ),
+        "A2:negatives" to listOf(
+            WriteTask(
+                "Write about a food you never eat. Start with: i don\u2019t eat ",
+                "I don\u2019t eat fast food because my mother cooks better."
+            ),
+            WriteTask(
+                "Write what a friend never does. Start with: she doesn\u2019t ",
+                "She doesn\u2019t drink coffee, but she loves tea."
+            ),
+            WriteTask(
+                "Write something you did not do last weekend. Start with: we didn\u2019t ",
+                "We didn\u2019t go out because it rained all day."
+            )
+        ),
+        "B1:subject-verb-agreement" to listOf(
+            WriteTask(
+                "Describe your family with one true sentence. Start with: my family ",
+                "My family is big, but we all live close together."
+            ),
+            WriteTask(
+                "Write about something a person you know does every day. Start with: my friend ",
+                "My friend works at a hospital and walks there every morning."
+            ),
+            WriteTask(
+                "Use the box-of-chocolates trick: subject + of + plural + verb. Start with: the cost of ",
+                "The cost of new phones keeps rising every year."
+            )
+        ),
+        "B1:stative-verbs" to listOf(
+            WriteTask(
+                "Write what you know about a good friend. Start with: i know ",
+                "I know she hates surprises, so I always call first."
+            ),
+            WriteTask(
+                "Write something you want this year. Start with: i want ",
+                "I want a quieter room where I can study properly."
+            ),
+            WriteTask(
+                "Write what something belongs to or means. Start with: this ",
+                "This old photo belongs to my grandfather and means a lot to us."
+            )
+        ),
+        "B2:collocations" to listOf(
+            WriteTask(
+                "Write about a choice you made. Start with: last week i made ",
+                "Last week I made a decision to wake up at six every day."
+            ),
+            WriteTask(
+                "Ask for help politely. Start with: could you do ",
+                "Could you do me a favour and check this message before I send it?"
+            ),
+            WriteTask(
+                "Describe weather or traffic with heavy. Start with: there was heavy ",
+                "There was heavy traffic on the bridge, so we took the train instead."
+            )
+        ),
+        "C1:hedging" to listOf(
+            WriteTask(
+                "Make a careful claim about learning. Start with: learners tend to ",
+                "Learners tend to forget new words unless they meet them again within a week."
+            ),
+            WriteTask(
+                "Soften an opinion about your city. Start with: living here may ",
+                "Living here may be expensive, but it tends to save time on travel."
+            ),
+            WriteTask(
+                "Report a careful result. Start with: the results suggest that ",
+                "The results suggest that short daily practice is somewhat better than one long session."
+            )
+        ),
+        "C1:nominalization" to listOf(
+            WriteTask(
+                "Turn a verb into a noun decision. Start with: the decision to ",
+                "The decision to move abroad changed the way our family talks."
+            ),
+            WriteTask(
+                "Write about a failure politely. Start with: the failure of ",
+                "The failure of the first plan taught us to test smaller ideas."
+            ),
+            WriteTask(
+                "Describe an analysis result. Start with: the analysis of ",
+                "The analysis of the survey shows that most students study late at night."
+            )
+        ),
     )
 }
 object ChunkBank {
@@ -694,6 +778,30 @@ object ChunkBank {
         "C1:discourse-linkers" to listOf(
             "furthermore = +1 reason \u00B7 consequently = result \u00B7 nonetheless = even so.",
             "put a comma after the linker in writing."
+        ),
+        "A2:negatives" to listOf(
+            "don\u2019t / doesn\u2019t + plain verb \u2014 the s lives on the helper.",
+            "didn\u2019t + plain verb = yesterday\u2019s no."
+        ),
+        "B1:subject-verb-agreement" to listOf(
+            "match the verb to the TRUE subject, not the nearest noun.",
+            "everyone / neither of / each of \u2192 singular verb."
+        ),
+        "B1:stative-verbs" to listOf(
+            "know, like, want, believe, belong \u2192 simple form, no -ing.",
+            "states are not actions \u2014 you cannot watch them happen."
+        ),
+        "B2:collocations" to listOf(
+            "make a decision / a mistake \u00b7 do a favour / homework.",
+            "take a photo / a break \u00b7 pay attention \u00b7 heavy rain."
+        ),
+        "C1:hedging" to listOf(
+            "may / might \u2192 possible \u00b7 tend to \u2192 often \u00b7 somewhat \u2192 a little.",
+            "in essays, swap always/never/obviously for hedged words."
+        ),
+        "C1:nominalization" to listOf(
+            "decide \u2192 decision \u00b7 fail \u2192 failure \u00b7 analyse \u2192 analysis.",
+            "the + noun + of = formal, dense, essay-ready."
         ),
     )
 }

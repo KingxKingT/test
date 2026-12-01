@@ -352,6 +352,84 @@ object Rules {
             right = "The plan is cheap; furthermore, it is quick.",
             why = "One linker does one job \u2014 adding also opens the door twice.",
         ),
+        "A2:negatives" to RuleSpec(
+            pattern = "[I/You/We/They] + don\u2019t + plain verb   [He/She/It] + doesn\u2019t + plain verb",
+            examples = listOf(
+                "I **don\u2019t watch** TV in the morning.",
+                "She **doesn\u2019t work** on Sundays.",
+                "We **didn\u2019t go** out last night."
+            ),
+            short = "The helper carries the not, the main verb goes plain.",
+            wrong = "She doesn\u2019t likes tea.",
+            right = "She doesn\u2019t like tea.",
+            why = "doesn\u2019t already carries the s \u2014 the main verb must be plain: like.",
+            timeline = "",
+        ),
+        "B1:subject-verb-agreement" to RuleSpec(
+            pattern = "[true subject] decides the verb \u2014 singular \u2192 verb+s, plural \u2192 plain",
+            examples = listOf(
+                "My brother **works** in a bank.",
+                "The books on that table **belong** to Sara.",
+                "Everyone **was** late again."
+            ),
+            short = "Match the verb to the real subject, not the nearest noun.",
+            wrong = "The box of chocolates are empty.",
+            right = "The box of chocolates is empty.",
+            why = "The subject is the box \u2014 of chocolates is only extra information.",
+            timeline = "",
+        ),
+        "B1:stative-verbs" to RuleSpec(
+            pattern = "know / like / want / believe / belong / understand \u2192 simple form only",
+            examples = listOf(
+                "I **know** the answer. (not am knowing)",
+                "She **wants** a new phone.",
+                "This bag **belongs** to me."
+            ),
+            short = "States are not actions \u2014 no -ing, even for right now.",
+            wrong = "I am believing you.",
+            right = "I believe you.",
+            why = "Believing is a state inside the head, not an action you can watch \u2014 simple form.",
+            timeline = "",
+        ),
+        "B2:collocations" to RuleSpec(
+            pattern = "make a decision / do a favour / take a photo / pay attention",
+            examples = listOf(
+                "We **made** a decision yesterday.",
+                "Can you **do** me a favour?",
+                "She **took** a photo of the sunset."
+            ),
+            short = "Learn verb + noun as one team \u2014 the team, not the word, is what natives store.",
+            wrong = "She did a mistake in the report.",
+            right = "She made a mistake in the report.",
+            why = "mistake teams with make; do teams with favour, homework, the washing up.",
+            timeline = "",
+        ),
+        "C1:hedging" to RuleSpec(
+            pattern = "may / might \u00b7 tend to \u00b7 likely \u00b7 somewhat \u2192 soften the claim",
+            examples = listOf(
+                "This **may** explain the results.",
+                "Prices **tend to** rise in winter.",
+                "The effect is **somewhat** stronger for beginners."
+            ),
+            short = "Careful writers lower the volume: may, tend to, likely, somewhat.",
+            wrong = "This obviously proves that all students always fail.",
+            right = "This suggests that many students often struggle.",
+            why = "Absolute words dare the reader to find one exception \u2014 hedged claims survive.",
+            timeline = "",
+        ),
+        "C1:nominalization" to RuleSpec(
+            pattern = "decide \u2192 decision \u00b7 fail \u2192 failure \u00b7 analyse \u2192 analysis \u00b7 improve \u2192 improvement",
+            examples = listOf(
+                "The **decision** to expand surprised everyone.",
+                "The **failure** of the engine delayed the launch.",
+                "The **analysis** of the samples took hours."
+            ),
+            short = "Pack the action into a noun to make the sentence dense and formal.",
+            wrong = "The analysation of the data was careful.",
+            right = "The analysis of the data was careful.",
+            why = "analyse makes analysis \u2014 there is no word analysation.",
+            timeline = "",
+        ),
     )
 
     fun forTopic(id: String): RuleSpec? = map[id]

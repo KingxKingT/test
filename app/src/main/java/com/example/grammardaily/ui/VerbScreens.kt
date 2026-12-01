@@ -700,7 +700,7 @@ fun AiTeacherCard(refresh: Int) {
                     Text(text = cloudStatus, style = MaterialTheme.typography.bodySmall)
                 }
                 Text(
-                    text = "Build 22 \u2014 big fix round: fairer checking, cleaner lessons, no dead ends. If you cannot see this line, you are running an older app.",
+                    text = "Build 23 \u2014 44 lessons, mistake clinic, mixed quiz, lesson search. If you cannot see this line, you are running an older app.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

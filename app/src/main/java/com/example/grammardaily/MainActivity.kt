@@ -145,6 +145,9 @@ fun AppRoot(verbCardRequest: MutableState<Boolean>) {
                             )
                         )
                     },
+                    onMixedQuiz = {
+                        screen = AppScreen.MixedQuiz(ExerciseEngine.mixedQuizSet())
+                    },
                     textScale = textScale,
                     onTextScale = { v ->
                         textScale = v
@@ -225,6 +228,22 @@ fun AppRoot(verbCardRequest: MutableState<Boolean>) {
                     failMessage = "Every miss is now scheduled to come back \u2014 misses are how memory grows.",
                     onDone = { results, _, _ ->
                         ProgressStore.recordQuickRecall(context, results)
+                        goHome()
+                    },
+                    onExit = { goHome() }
+                )
+
+                is AppScreen.MixedQuiz -> ExerciseRunner(
+                    title = "Mixed quiz",
+                    subtitle = "Ten questions from the whole course \u2014 how much sticks today?",
+                    exercises = current.exercises,
+                    passFraction = 0.0,
+                    showHints = true,
+                    passMessage = "Strong general grammar \u2014 keep the daily lessons going.",
+                    failMessage = "Every miss was noted \u2014 your reviews and weak spots will teach it again.",
+                    onDone = { results, _, _ ->
+                        ProgressStore.recordAnswers(context, results)
+                        ProgressStore.recordStreakOnly(context)
                         goHome()
                     },
                     onExit = { goHome() }

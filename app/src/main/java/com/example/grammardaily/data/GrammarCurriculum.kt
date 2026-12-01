@@ -115,6 +115,28 @@ object GrammarCurriculum {
                     "Don't worry, I will help you."
                 ),
                 tip = "Going to = plan already made. Will = decide now, or just predict."
+            ),
+            Topic(
+                id = "A2:negatives",
+                title = "Negative sentences (don\u2019t / doesn\u2019t / didn\u2019t)",
+                explanation = "To say no in English, the small helping word carries the not: don\u2019t/doesn\u2019t for now, didn\u2019t for the past. The main verb then goes back to its plain form \u2014 the helper already did the work.",
+                examples = listOf(
+                    "I don\u2019t like coffee.",
+                    "She doesn\u2019t work on Sundays.",
+                    "We didn\u2019t go out last night."
+                ),
+                tip = "One negative is enough: doesn\u2019t already has the s \u2014 the verb stays plain.",
+                discovery = Discovery(
+                    examples = listOf(
+                        "She likes tea.",
+                        "She doesn\u2019t likes tea.",
+                        "She doesn\u2019t like tea."
+                    ),
+                    question = "Which negative sentence is correct?",
+                    options = listOf("She doesn\u2019t likes tea.", "She doesn\u2019t like tea.", "She doesn\u2019t like likes tea.", "She not like tea."),
+                    correctIndex = 1,
+                    explanation = "The helper \u201Cdoesn\u2019t\u201D already carries the s. The main verb goes back to the plain form: like."
+                )
             )
         ))
 
@@ -425,6 +447,39 @@ object GrammarCurriculum {
                     "How long have you been waiting?"
                 ),
                 tip = "for + a length of time (for an hour), since + a starting point (since Monday)."
+            ),
+            Topic(
+                id = "B1:stative-verbs",
+                title = "Stative verbs: know, like, believe \u2014 no -ing",
+                explanation = "Some verbs describe states, not actions \u2014 know, like, want, believe, understand, belong, mean. They stay in the simple form, even for right now: \u201CI know\u201D, never \u201CI am knowing\u201D.",
+                examples = listOf(
+                    "I know the answer.",
+                    "She wants a new phone.",
+                    "This bag belongs to me."
+                ),
+                tip = "If you cannot watch it happen, it is a state \u2014 keep the verb simple."
+            ),
+            Topic(
+                id = "B1:subject-verb-agreement",
+                title = "Subject\u2013verb agreement (he/she/it takes -s)",
+                explanation = "The verb must match its true subject: I/you/we/they go, but he/she/it goes. Long phrases in between do not change this \u2014 in \u201Cthe box of chocolates is\u201D, it is the box that is.",
+                examples = listOf(
+                    "My brother works in a bank.",
+                    "The books on that table belong to Sara.",
+                    "Everyone was late again."
+                ),
+                tip = "Find the true subject first, then match the verb to it \u2014 ignore the words in between.",
+                discovery = Discovery(
+                    examples = listOf(
+                        "The box of chocolates is empty.",
+                        "The chocolates are finished.",
+                        "The box of chocolates are empty."
+                    ),
+                    question = "Which sentence is correct?",
+                    options = listOf("The box of chocolates are empty.", "The box of chocolates is empty.", "The box of chocolates were empty.", "The box of chocolates be empty."),
+                    correctIndex = 1,
+                    explanation = "The subject is \u201Cthe box\u201D (singular). \u201Cof chocolates\u201D is just extra information \u2014 the verb matches the box: is."
+                )
             )
         ))
 
@@ -683,6 +738,17 @@ object GrammarCurriculum {
                     explanation = "With it/them, the small word jumps after the object: give it up. With full nouns it stays: give up smoking."
                 )
             ),
+            Topic(
+                id = "B2:collocations",
+                title = "Collocations: words that live together",
+                explanation = "English pairs words in fixed teams \u2014 you make a decision (not do), take a photo (not make), pay attention (not give). Learning the whole team beats learning one word alone.",
+                examples = listOf(
+                    "We made a decision yesterday.",
+                    "She took a photo of the sunset.",
+                    "Can you do me a favour?"
+                ),
+                tip = "When you learn a new noun, learn its verb with it: make a mistake, do homework, take a break."
+            )
         ))
         put(Level.C1, listOf(
             Topic(
@@ -761,6 +827,28 @@ object GrammarCurriculum {
                     "Prices rose; consequently, sales fell."
                 ),
                 tip = "Swap them into a sentence you already know: but = nonetheless, so = consequently."
+            ),
+            Topic(
+                id = "C1:hedging",
+                title = "Hedging: may, tend to, somewhat \u2014 careful claims",
+                explanation = "Academic English avoids absolute claims. May/might soften possibility, tend to softens frequency, somewhat softens degree. Hedged writing sounds careful and credible, not weak.",
+                examples = listOf(
+                    "This may explain the results.",
+                    "Prices tend to rise in winter.",
+                    "The effect is somewhat stronger for beginners."
+                ),
+                tip = "In essays, trade always/never/obviously for often/likely/in many cases."
+            ),
+            Topic(
+                id = "C1:nominalization",
+                title = "Nominalization: verbs become nouns in formal writing",
+                explanation = "Formal writing often packs the action into a noun: decide \u2192 decision, fail \u2192 failure, analyse \u2192 analysis. \u201CAfter they analysed the data\u201D becomes \u201Cafter the analysis of the data\u201D \u2014 shorter and denser.",
+                examples = listOf(
+                    "The decision to expand surprised everyone.",
+                    "The failure of the engine delayed the launch.",
+                    "The analysis of the samples took hours."
+                ),
+                tip = "Nominalize to link ideas tightly; keep normal verbs when you want energy and people."
             )
         ))
     }

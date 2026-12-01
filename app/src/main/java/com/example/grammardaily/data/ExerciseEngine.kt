@@ -218,6 +218,10 @@ object ExerciseEngine {
         ).filterNotNull().randomOrNull()
     }
 
+    /** Ten mixed questions from the whole course \u2014 like a quick public quiz. */
+    fun mixedQuizSet(count: Int = 10): List<Exercise> =
+        QuestionBank.all.shuffled().take(count).map { mcqExercise(it) }
+
     fun quickRecallSet(learnedTopicIds: List<String>, weakTopicIds: List<String>): List<Exercise> {
         if (learnedTopicIds.isEmpty()) return emptyList()
         val weak = learnedTopicIds.filter { it in weakTopicIds }.shuffled()

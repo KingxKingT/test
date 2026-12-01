@@ -21,6 +21,7 @@ import androidx.compose.material3.CardColors
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -50,6 +51,7 @@ import com.example.grammardaily.data.ExerciseEngine
 import com.example.grammardaily.data.ExerciseResult
 import com.example.grammardaily.data.GrammarCurriculum
 import com.example.grammardaily.data.Level
+import com.example.grammardaily.data.MistakeBank
 import com.example.grammardaily.data.Placement
 import com.example.grammardaily.data.ProgressStore
 import com.example.grammardaily.data.ProgressState
@@ -72,6 +74,7 @@ sealed interface AppScreen {
     data object VerbExercise : AppScreen
     data object Essay : AppScreen
     data class QuickRecall(val exercises: List<Exercise>) : AppScreen
+    data class MixedQuiz(val exercises: List<Exercise>) : AppScreen
 }
 
 private data class ShownOption(val originalIndex: Int, val text: String, val isCorrect: Boolean)
@@ -96,6 +99,7 @@ fun HomeScreen(
     onOpenVerbSettings: () -> Unit,
     onOpenEssay: () -> Unit,
     onQuickRecall: () -> Unit,
+    onMixedQuiz: () -> Unit,
     textScale: Float,
     onTextScale: (Float) -> Unit
 ) {
@@ -306,6 +310,12 @@ fun HomeScreen(
                 active = openSection == "path",
                 onClick = { openSection = if (openSection == "path") null else "path" }
             )
+            Pill(
+                text = "\uD83D\uDEAB Mistakes",
+                active = openSection == "mistakes",
+                onClick = { openSection = if (openSection == "mistakes") null else "mistakes" }
+            )
+            Pill(text = "\uD83C\uDFB2 Quiz", onClick = { onMixedQuiz() })
             Pill(text = "\uD83D\uDCDD Essay", onClick = { onOpenEssay() })
             Pill(text = "\uD83D\uDCD8 Verbs", onClick = { onOpenVerbSettings() })
             Pill(
@@ -321,7 +331,86 @@ fun HomeScreen(
         }
 
         when (openSection) {
+            "mistakes" -> {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Text(
+                            text = "\uD83D\uDEAB The mistakes almost everyone makes",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onErrorContainer
+                        )
+                        MistakeBank.cards.forEach { card ->
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(
+                                    text = "\u2718 " + card.wrong,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onErrorContainer
+                                )
+                                Text(
+                                    text = "\u2714 " + card.right,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onErrorContainer
+                                )
+                                Text(
+                                    text = card.why,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onErrorContainer
+                                )
+                                ProgressStore.findTopicById(card.topicId)?.let { t ->
+                                    TextButton(onClick = { onExtraPractice(t) }) {
+                                        Text(
+                                            text = "Practice: " + t.title,
+                                            style = MaterialTheme.typography.bodySmall
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
             "path" -> {
+                var search by remember { mutableStateOf("") }
+                val allTopics = remember {
+                    Level.entries.flatMap { GrammarCurriculum.topicsByLevel[it].orEmpty() }
+                }
+                if (search.isNotBlank()) {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            val hits = allTopics.filter {
+                                it.title.contains(search, ignoreCase = true)
+                            }
+                            if (hits.isEmpty()) {
+                                Text(
+                                    text = "No lesson matches \u201C$search\u201D \u2014 try tenses, articles, conditional...",
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                            } else {
+                                hits.take(8).forEach { t ->
+                                    TextButton(onClick = { onOpenLesson(t) }) {
+                                        Text(
+                                            text = "\u2022 " + t.title + "  (" + t.id.substringBefore(":") + ")"
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
@@ -330,6 +419,13 @@ fun HomeScreen(
                         modifier = Modifier.padding(14.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
+                        OutlinedTextField(
+                            value = search,
+                            onValueChange = { search = it },
+                            modifier = Modifier.fillMaxWidth(),
+                            singleLine = true,
+                            label = { Text("\uD83D\uDD0E Search all lessons") }
+                        )
                         Text(
                             text = "Your path in ${current.level.code}",
                             style = MaterialTheme.typography.titleSmall,

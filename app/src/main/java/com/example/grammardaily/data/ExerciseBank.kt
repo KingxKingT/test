@@ -41,6 +41,12 @@ object ExerciseBank {
         "C1:verb-patterns" to "She insisted on paying for the whole meal",
         "C1:ellipsis" to "I have never tried surfing and neither has my brother",
         "C1:discourse-linkers" to "The results were poor consequently we changed the method",
+        "A2:negatives" to "She does not work on Sundays",
+        "B1:subject-verb-agreement" to "The key to the doors is on the table",
+        "B1:stative-verbs" to "I believe you are completely right about this",
+        "B2:collocations" to "We made a plan for the whole weekend",
+        "C1:hedging" to "The results may depend on the sample size",
+        "C1:nominalization" to "The decision to expand the factory surprised the workers",
     )
 
     val fix: Map<String, Pair<String, String>> = mapOf(
@@ -82,5 +88,11 @@ object ExerciseBank {
         "C1:verb-patterns" to Pair("They accused him for stealing the money.", "They accused him of stealing the money."),
         "C1:ellipsis" to Pair("I love jazz, and my wife loves too.", "I love jazz, and so does my wife."),
         "C1:discourse-linkers" to Pair("The trial was small; therefore, the results were promising.", "The trial was small; nonetheless, the results were promising."),
+        "A2:negatives" to Pair("She doesn\u2019t likes tea.", "She doesn\u2019t like tea."),
+        "B1:subject-verb-agreement" to Pair("The books on the shelf needs dusting.", "The books on the shelf need dusting."),
+        "B1:stative-verbs" to Pair("I am knowing the answer to your question.", "I know the answer to your question."),
+        "B2:collocations" to Pair("She did a mistake in the report.", "She made a mistake in the report."),
+        "C1:hedging" to Pair("This study proves that all learners always fail without grammar.", "This study suggests that many learners often struggle without grammar."),
+        "C1:nominalization" to Pair("The analysation of the data was careful.", "The analysis of the data was careful."),
     )
 }
