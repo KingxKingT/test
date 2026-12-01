@@ -707,6 +707,90 @@ object WriteBank {
                 "By the time we returned, the guests had gone home."
             )
         ),
+        "A1:imperatives" to listOf(
+            WriteTask(
+                "Give a friendly order. Start with: open ",
+                "Open the window \u2014 it is hot in here."
+            ),
+            WriteTask(
+                "Warn someone kindly. Start with: don't ",
+                "Don't touch the wet paint."
+            ),
+            WriteTask(
+                "Make a polite request. Start with: please ",
+                "Please bring your book tomorrow."
+            )
+        ),
+        "A1:possessives" to listOf(
+            WriteTask(
+                "Say whose thing it is. Start with: this is ",
+                "This is my sister's bike."
+            ),
+            WriteTask(
+                "Describe a family member's job. Start with: my ",
+                "My mother's shop opens at eight."
+            ),
+            WriteTask(
+                "Write about a friend's dream. Start with: my friend's ",
+                "My friend's dream is to open a caf\u00e9."
+            )
+        ),
+        "A2:conjunctions" to listOf(
+            WriteTask(
+                "Join two likes with and. Start with: I like ",
+                "I like reading and cooking on quiet Sundays."
+            ),
+            WriteTask(
+                "Give a reason with because. Start with: I stayed home because ",
+                "I stayed home because I was not feeling well."
+            ),
+            WriteTask(
+                "Show a result with so. Start with: it was late, so ",
+                "It was late, so I took a taxi home."
+            )
+        ),
+        "A2:countable-uncountable" to listOf(
+            WriteTask(
+                "Ask about a countable thing. Start with: how many ",
+                "How many hours do you sleep every night?"
+            ),
+            WriteTask(
+                "Ask about an uncountable thing. Start with: how much ",
+                "How much time do you spend on your phone?"
+            ),
+            WriteTask(
+                "Offer something politely. Start with: would you like some ",
+                "Would you like some tea and biscuits?"
+            )
+        ),
+        "B1:so-such" to listOf(
+            WriteTask(
+                "React to an experience with so. Start with: the film was so ",
+                "The film was so moving that I cried at the end."
+            ),
+            WriteTask(
+                "Recommend a place with such. Start with: it is such ",
+                "It is such a peaceful place that I visit every summer."
+            ),
+            WriteTask(
+                "Describe a person with so. Start with: she is so ",
+                "She is so generous that everyone loves visiting her."
+            )
+        ),
+        "B1:lend-borrow" to listOf(
+            WriteTask(
+                "Ask a friend nicely. Start with: can you lend me ",
+                "Can you lend me your charger for an hour?"
+            ),
+            WriteTask(
+                "Say what you took and from where. Start with: I borrowed ",
+                "I borrowed a ladder from my neighbour."
+            ),
+            WriteTask(
+                "Offer your own thing. Start with: I can lend you ",
+                "I can lend you my notes if you want."
+            )
+        ),
     )
 }
 object ChunkBank {
@@ -910,6 +994,30 @@ object ChunkBank {
         "B1:past-perfect" to listOf(
             "earlier action wears had \u00b7 later action = past simple.",
             "had + past participle: had left, had eaten, had seen."
+        ),
+        "A1:imperatives" to listOf(
+            "command = plain verb: Open, Listen, Come.",
+            "stop it with Don't: Don't worry, Don't be late."
+        ),
+        "A1:possessives" to listOf(
+            "owner + 's + thing: Maria's book, my dad's car.",
+            "'s answers Whose? \u2014 whose pen? Tom's."
+        ),
+        "A2:conjunctions" to listOf(
+            "and adds \u00b7 but flips \u00b7 so = result \u00b7 because = reason.",
+            "test it: so \u2192 what happened next \u00b7 because \u2192 why."
+        ),
+        "A2:countable-uncountable" to listOf(
+            "many + countable \u00b7 much + uncountable \u00b7 some/any both.",
+            "never plural: money, water, time, advice, information."
+        ),
+        "B1:so-such" to listOf(
+            "so + adjective: so tired \u00b7 such + noun: such a day.",
+            "such a + singular noun \u00b7 such + plural or uncountable."
+        ),
+        "B1:lend-borrow" to listOf(
+            "lend = give out \u00b7 borrow = take in.",
+            "lend to \u00b7 borrow from \u2014 the little words point the way."
         ),
     )
 }

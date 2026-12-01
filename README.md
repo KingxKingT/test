@@ -95,20 +95,24 @@ The main teaching path is **B1 → B2**: all 16 topics at those levels carry a g
 -discovery "Notice" step and richer, harder question sets, aligned with the CEFR
 B1/B2 grammar syllabus (British Council / English Grammar Profile).
 
-50 lessons · 280 practice questions + the 15-question optional placement test are bundled offline in
+56 lessons · 316 practice questions + the 15-question optional placement test are bundled offline in
 `app/src/main/java/com/example/grammardaily/data/GrammarCurriculum.kt` and
 `QuestionBank.kt`. Recent additions (benchmarked against englishgrammarpractice.com):
 negatives, subject–verb agreement, stative verbs, collocations, hedging, nominalization,
-pronouns, question forms, prepositions of time, adverbs of frequency, too/enough and
-past perfect — plus a **Mistake Clinic** (31 classic wrong→right cards with one-tap
+pronouns, question forms, prepositions of time, adverbs of frequency, too/enough,
+past perfect, imperatives, possessive ’s, and/but/so/because, countable vs uncountable,
+so vs such and lend vs borrow — plus a **Mistake Clinic** (34 classic wrong→right cards with one-tap
 practice), a **mixed quiz** (10 random questions from the whole course) and **lesson
 search**.
 
 The UI (Build 25) follows the patterns of the top learning apps: a **bottom tab bar**
 (Learn / Path / Practice / More), a **fully visible lesson path** — all 50 lessons grouped
 by CEFR level with per-level progress and today's lesson highlighted — a **Practice hub**
-tab (reviews, quick recall, mixed quiz, weak spots, mistake clinic), and a warm green
-**Material 3 theme** with full dark-mode support.
+tab (reviews, quick recall, mixed quiz, weak spots, mistake clinic), **level checkpoint
+nodes** between the CEFR levels (pass your level → the level-up test sits right on the
+path), smooth **tab transition animations**, a **celebration screen** when a practice round
+ends (scale-in score, perfect-round callout), and a warm green **Material 3 theme** with
+full dark-mode support.
 
 ## Tech
 

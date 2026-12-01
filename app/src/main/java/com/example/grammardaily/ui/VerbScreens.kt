@@ -700,7 +700,7 @@ fun AiTeacherCard(refresh: Int) {
                     Text(text = cloudStatus, style = MaterialTheme.typography.bodySmall)
                 }
                 Text(
-                    text = "Build 25 \u2014 new look: Learn / Path / Practice / More tabs. If you cannot see this line, you are running an older app.",
+                    text = "Build 26 \u2014 56 lessons, checkpoints, animations. If you cannot see this line, you are running an older app.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

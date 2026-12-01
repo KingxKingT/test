@@ -508,6 +508,78 @@ object Rules {
             why = "The starting was earlier than the arriving \u2014 the earlier action takes had.",
             timeline = "PAST \u2500\u2500\u2500\u25CF\u2500\u2500\u2500\u2500\u2500\u25CF\u2500\u2500\u2192 NOW\n (film had started) (we arrived)",
         ),
+        "A1:imperatives" to RuleSpec(
+            pattern = "plain verb + rest \u00b7 Don't + verb to stop it",
+            examples = listOf(
+                "**Open** your books.",
+                "**Listen** to this song.",
+                "**Don't worry** \u2014 it is easy."
+            ),
+            short = "Commands wear no subject \u2014 the plain verb is the sentence.",
+            wrong = "You open the door, please.",
+            right = "Open the door, please.",
+            why = "The imperative drops \u201Cyou\u201D; the plain verb alone gives the order."
+        ),
+        "A1:possessives" to RuleSpec(
+            pattern = "owner + 's + thing \u00b7 plural in s + ' + thing",
+            examples = listOf(
+                "**Maria's** book is new.",
+                "My **brother's** car is red.",
+                "The **students'** desks are clean."
+            ),
+            short = "Hang 's on the owner, right before the thing owned.",
+            wrong = "This is the book of Maria.",
+            right = "This is Maria's book.",
+            why = "English shows the owner with 's before the thing \u2014 not with \u201Cof\u201D."
+        ),
+        "A2:conjunctions" to RuleSpec(
+            pattern = "[reason], so + [result] \u00b7 [result] because + [reason]",
+            examples = listOf(
+                "It was raining, **so** we stayed in.",
+                "We stayed in **because** it was raining.",
+                "I like tea **and** coffee, **but** not together."
+            ),
+            short = "and adds \u00b7 but flips \u00b7 so = result \u00b7 because = reason.",
+            wrong = "I was tired because I went to bed early.",
+            right = "I was tired, so I went to bed early.",
+            why = "Going to bed is the result of being tired \u2014 results take so."
+        ),
+        "A2:countable-uncountable" to RuleSpec(
+            pattern = "many + countable \u00b7 much + uncountable \u00b7 some/any + both",
+            examples = listOf(
+                "How **many** brothers do you have?",
+                "How **much** time do we have?",
+                "There isn't **any** milk."
+            ),
+            short = "Count them? many. Pour them? much. some/any fit both.",
+            wrong = "How much brothers do you have?",
+            right = "How many brothers do you have?",
+            why = "Brothers can be counted one by one \u2014 many; sugar or time cannot \u2014 much."
+        ),
+        "B1:so-such" to RuleSpec(
+            pattern = "so + adjective \u00b7 such + (a/an) + adjective + noun",
+            examples = listOf(
+                "The film was **so** good.",
+                "It was **such a** good film.",
+                "We had **such** fun."
+            ),
+            short = "so before adjectives, such before nouns \u2014 with a/an for one single thing.",
+            wrong = "It was so good film.",
+            right = "It was such a good film.",
+            why = "Film is a singular noun, so it needs such a, not so alone."
+        ),
+        "B1:lend-borrow" to RuleSpec(
+            pattern = "lend + thing + to + person \u00b7 borrow + thing + from + person",
+            examples = listOf(
+                "Can you **lend** your pen **to** me?",
+                "I **borrowed** a book **from** the library.",
+                "She **lent** me her umbrella."
+            ),
+            short = "lend = give out \u00b7 borrow = take in \u2014 the small word points the way.",
+            wrong = "Can you borrow me your pen?",
+            right = "Can you lend me your pen?",
+            why = "The pen moves to me, so you lend it to me \u2014 I borrow it from you."
+        ),
     )
 
     fun forTopic(id: String): RuleSpec? = map[id]

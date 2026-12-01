@@ -53,6 +53,12 @@ object ExerciseBank {
         "A2:adverbs-frequency" to "She is always kind to her students",
         "A2:too-enough" to "This bag is too heavy for me",
         "B1:past-perfect" to "When I arrived she had already left the office",
+        "A1:imperatives" to "Open your books to page ten quietly",
+        "A1:possessives" to "That is my father's old car",
+        "A2:conjunctions" to "It was raining so we stayed inside",
+        "A2:countable-uncountable" to "There is not much milk in the fridge",
+        "B1:so-such" to "It was such a good film",
+        "B1:lend-borrow" to "I borrowed a book from the library",
     )
 
     val fix: Map<String, Pair<String, String>> = mapOf(
@@ -106,5 +112,11 @@ object ExerciseBank {
         "A2:adverbs-frequency" to Pair("I drink always coffee in the morning.", "I always drink coffee in the morning."),
         "A2:too-enough" to Pair("The flat is not enough big for us.", "The flat is not big enough for us."),
         "B1:past-perfect" to Pair("When we arrived, the film already started.", "When we arrived, the film had already started."),
+        "A1:imperatives" to Pair("You close the window, please.", "Close the window, please."),
+        "A1:possessives" to Pair("This is the car of my father.", "This is my father's car."),
+        "A2:conjunctions" to Pair("I was tired because I went to bed early.", "I was tired, so I went to bed early."),
+        "A2:countable-uncountable" to Pair("How much brothers do you have?", "How many brothers do you have?"),
+        "B1:so-such" to Pair("It was so good film.", "It was such a good film."),
+        "B1:lend-borrow" to Pair("Can you borrow me your phone?", "Can you lend me your phone?"),
     )
 }

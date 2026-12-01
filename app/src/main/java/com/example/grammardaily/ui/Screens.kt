@@ -1,5 +1,11 @@
 package com.example.grammardaily.ui
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -199,6 +205,15 @@ fun HomeScreen(
             }
         }
     ) { inner ->
+        AnimatedContent(
+            targetState = tab,
+            transitionSpec = {
+                val dir = if (targetState > initialState) 1 else -1
+                (slideInHorizontally { w -> dir * w } + fadeIn()) togetherWith
+                    (slideOutHorizontally { w -> -dir * w } + fadeOut())
+            },
+            label = "tabs"
+        ) { currentTab ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -207,7 +222,7 @@ fun HomeScreen(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            when (tab) {
+            when (currentTab) {
                 // ---------------- LEARN ----------------
                 0 -> {
                     Row(
@@ -469,6 +484,98 @@ fun HomeScreen(
                                                 style = MaterialTheme.typography.labelLarge,
                                                 fontWeight = FontWeight.Bold,
                                                 color = MaterialTheme.colorScheme.onPrimaryContainer
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                            val levelDone = GrammarCurriculum.levelIsMastered(level, current.masteredTopicIds)
+                            when {
+                                level.ordinal < current.level.ordinal -> {
+                                    Card(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        colors = CardDefaults.cardColors(
+                                            containerColor = MaterialTheme.colorScheme.secondaryContainer
+                                        )
+                                    ) {
+                                        Row(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(horizontal = 14.dp, vertical = 10.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                        ) {
+                                            Text(text = "\uD83C\uDFC5", style = MaterialTheme.typography.titleMedium)
+                                            Text(
+                                                text = "Level ${level.code} passed",
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                fontWeight = FontWeight.Bold,
+                                                color = MaterialTheme.colorScheme.onSecondaryContainer
+                                            )
+                                        }
+                                    }
+                                }
+                                level.ordinal == current.level.ordinal && levelDone -> {
+                                    Card(
+                                        onClick = {
+                                            current.level.next?.let {
+                                                onStartLevelUp(QuestionBank.levelUpQuestions(it))
+                                            }
+                                        },
+                                        colors = CardDefaults.cardColors(
+                                            containerColor = MaterialTheme.colorScheme.tertiaryContainer
+                                        )
+                                    ) {
+                                        Row(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(horizontal = 14.dp, vertical = 10.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                        ) {
+                                            Text(text = "\uD83C\uDF93", style = MaterialTheme.typography.titleMedium)
+                                            Column(modifier = Modifier.weight(1f)) {
+                                                Text(
+                                                    text = "Level ${level.code} is complete!",
+                                                    style = MaterialTheme.typography.bodyMedium,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = MaterialTheme.colorScheme.onTertiaryContainer
+                                                )
+                                                Text(
+                                                    text = "Take the short test and move up" +
+                                                        (current.level.next?.let { " to ${it.code}" } ?: ""),
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.onTertiaryContainer
+                                                )
+                                            }
+                                            Text(
+                                                text = "\u203A",
+                                                style = MaterialTheme.typography.headlineSmall,
+                                                fontWeight = FontWeight.Bold,
+                                                color = MaterialTheme.colorScheme.onTertiaryContainer
+                                            )
+                                        }
+                                    }
+                                }
+                                level.ordinal > current.level.ordinal -> {
+                                    Card(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        colors = CardDefaults.cardColors(
+                                            containerColor = MaterialTheme.colorScheme.surface
+                                        )
+                                    ) {
+                                        Row(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(horizontal = 14.dp, vertical = 10.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                        ) {
+                                            Text(text = "\uD83C\uDFAF", style = MaterialTheme.typography.titleMedium)
+                                            Text(
+                                                text = "Level ${level.code} ahead",
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant
                                             )
                                         }
                                     }
@@ -832,6 +939,7 @@ fun HomeScreen(
                     }
                 }
             }
+        }
         }
     }
 }

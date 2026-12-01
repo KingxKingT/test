@@ -2,6 +2,10 @@
 
 package com.example.grammardaily.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.scaleIn
 import android.content.Context
 import android.speech.tts.TextToSpeech
 import androidx.compose.foundation.rememberScrollState
@@ -582,16 +586,31 @@ fun ExerciseRunner(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Spacer(modifier = Modifier.weight(0.3f))
-            Text(
-                text = resultEmoji,
-                style = MaterialTheme.typography.displaySmall
-            )
-            Text(text = "$correct / ${exercises.size}", style = MaterialTheme.typography.displaySmall)
+            AnimatedVisibility(
+                visible = true,
+                enter = scaleIn(initialScale = 0.4f, animationSpec = tween(350)) + fadeIn()
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        text = resultEmoji,
+                        style = MaterialTheme.typography.displaySmall
+                    )
+                    Text(text = "$correct / ${exercises.size}", style = MaterialTheme.typography.displaySmall)
+                }
+            }
             Text(text = title, style = MaterialTheme.typography.titleLarge)
             Text(
                 text = if (passed) passMessage else failMessage,
                 style = MaterialTheme.typography.bodyMedium
             )
+            if (correct == exercises.size) {
+                Text(
+                    text = "Perfect round \u2014 every single answer right!",
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
             val wrongPairs = exercises.zip(results.value).filter { !it.second.correct }
             if (wrongPairs.isNotEmpty()) {
                 Card(

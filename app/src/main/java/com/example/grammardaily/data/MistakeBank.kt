@@ -201,6 +201,24 @@ object MistakeBank {
             right = "Can you lend me your pen?",
             why = "You lend TO someone; you borrow FROM someone.",
             topicId = "B2:collocations"
+        ),
+        MistakeCard(
+            wrong = "How much brothers do you have?",
+            right = "How many brothers do you have?",
+            why = "Brothers you can count \u2014 many; water or time you cannot \u2014 much.",
+            topicId = "A2:countable-uncountable"
+        ),
+        MistakeCard(
+            wrong = "It was so good film.",
+            right = "It was such a good film.",
+            why = "Before a noun use such \u2014 and film is singular, so add a.",
+            topicId = "B1:so-such"
+        ),
+        MistakeCard(
+            wrong = "I need some advices.",
+            right = "I need some advice.",
+            why = "Advice is uncountable \u2014 it never wears -s.",
+            topicId = "A2:countable-uncountable"
         )
     )
 }

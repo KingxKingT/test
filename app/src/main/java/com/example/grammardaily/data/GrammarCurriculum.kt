@@ -70,6 +70,51 @@ object GrammarCurriculum {
                     explanation = "The doer takes the subject form (he) and the receiver takes the object form (her)."
                 )
             )
+,
+            Topic(
+                id = "A1:imperatives",
+                title = "Imperatives: open, don't worry",
+                explanation = "An imperative is the plain verb with no subject: Open the door. To tell somebody NOT to do it, use Don't: Don't worry. Please makes it friendly.",
+                examples = listOf(
+                    "Open your books.",
+                    "Please sit down.",
+                    "Don't be late."
+                ),
+                tip = "The imperative has no \u201Cyou\u201D \u2014 the plain verb is the whole command.",
+                discovery = Discovery(
+                    examples = listOf(
+                        "You close the window, please.",
+                        "Close the window, please.",
+                        "Do close you the window."
+                    ),
+                    question = "Which sounds natural as a polite command?",
+                    options = listOf("You close the window, please.", "Close the window, please.", "Do close you the window.", "Closing the window, please."),
+                    correctIndex = 1,
+                    explanation = "The imperative drops \u201Cyou\u201D \u2014 the plain verb is the whole sentence."
+                )
+            ),
+            Topic(
+                id = "A1:possessives",
+                title = "Possessive 's: Maria's book",
+                explanation = "To say something belongs to somebody, add 's to the owner: Maria's book, my brother's car. For plurals ending in s, add only the apostrophe: the students' desks.",
+                examples = listOf(
+                    "This is Maria's book.",
+                    "My brother's car is red.",
+                    "The students' desks are new."
+                ),
+                tip = "'s answers \u201CWhose?\u201D \u2014 whose book? Maria's.",
+                discovery = Discovery(
+                    examples = listOf(
+                        "Anna's sister is a doctor.",
+                        "The sister of Anna is a doctor.",
+                        "Anna sister's is a doctor."
+                    ),
+                    question = "Which sentence sounds natural in English?",
+                    options = listOf("Anna's sister is a doctor.", "The sister of Anna is a doctor.", "Anna sister's is a doctor.", "Anna is sister a doctor."),
+                    correctIndex = 0,
+                    explanation = "English hangs the 's on the owner, right before the thing owned."
+                )
+            )
         ))
         put(Level.A2, listOf(
             Topic(
@@ -214,6 +259,50 @@ object GrammarCurriculum {
                     "We don\u2019t have enough time."
                 ),
                 tip = "too + adjective = problem \u00b7 adjective + enough = fine \u00b7 enough + noun."
+            )
+,
+            Topic(
+                id = "A2:conjunctions",
+                title = "And, but, so, because",
+                explanation = "Four small words join your ideas: and adds, but contrasts, so shows a result, because gives a reason. They make your speaking flow instead of short, choppy sentences.",
+                examples = listOf(
+                    "I like tea and coffee.",
+                    "It was late, but we kept walking.",
+                    "It was raining, so we stayed in.",
+                    "We stayed in because it was raining."
+                ),
+                tip = "because = why it happened \u00b7 so = what happened next.",
+                discovery = Discovery(
+                    examples = listOf(
+                        "I was hungry, so I made a sandwich.",
+                        "I made a sandwich because I was hungry."
+                    ),
+                    question = "\u201CI was tired, ___ I went to bed early.\u201D Which word fits?",
+                    options = listOf("so", "because", "but", "or"),
+                    correctIndex = 0,
+                    explanation = "Going to bed early is the RESULT of being tired \u2014 that needs so."
+                )
+            ),
+            Topic(
+                id = "A2:countable-uncountable",
+                title = "Countable and uncountable: much, many, some",
+                explanation = "Countable nouns have a plural: one apple, two apples. Uncountable nouns like water, money and advice stay singular. Use many with countable and much with uncountable; some and any fit both.",
+                examples = listOf(
+                    "How many brothers do you have?",
+                    "How much time do we have?",
+                    "Is there any milk?"
+                ),
+                tip = "Never plural these: money, water, time, advice, information.",
+                discovery = Discovery(
+                    examples = listOf(
+                        "How many chairs do we need?",
+                        "How much sugar do you want?"
+                    ),
+                    question = "\u201CHow ___ students are in your class?\u201D",
+                    options = listOf("many", "much", "much of", "some"),
+                    correctIndex = 0,
+                    explanation = "Students can be counted one by one \u2014 so many."
+                )
             )
         ))
 
@@ -578,6 +667,50 @@ object GrammarCurriculum {
                     options = listOf("The film started when we arrived.", "The film had started when we arrived.", "The film has started when we arrived.", "The film was started when we arrived."),
                     correctIndex = 1,
                     explanation = "The starting was earlier than the arriving \u2014 the earlier past action takes had + third form."
+                )
+            )
+,
+            Topic(
+                id = "B1:so-such",
+                title = "So and such: so tired, such a day",
+                explanation = "Use so before an adjective or adverb: so tired, so fast. Use such before a noun (with its adjective): such a good film. With a singular countable noun, put a/an after such.",
+                examples = listOf(
+                    "The film was so good.",
+                    "It was such a good film.",
+                    "We had such fun."
+                ),
+                tip = "so + adjective \u00b7 such + noun \u2014 and such a before one single thing.",
+                discovery = Discovery(
+                    examples = listOf(
+                        "The exam was so hard.",
+                        "It was such a hard exam."
+                    ),
+                    question = "\u201CIt was ___ boring film.\u201D",
+                    options = listOf("such a", "so", "such", "so a"),
+                    correctIndex = 0,
+                    explanation = "Film is a singular countable noun, so it needs such a + adjective + film."
+                )
+            ),
+            Topic(
+                id = "B1:lend-borrow",
+                title = "Lend or borrow?",
+                explanation = "You lend something TO somebody, and you borrow something FROM somebody. Lend is the giving direction, borrow is the taking direction \u2014 the object moves the same way, only your point of view changes.",
+                examples = listOf(
+                    "Can you lend me your pen?",
+                    "I borrowed a book from the library.",
+                    "She lent me her umbrella."
+                ),
+                tip = "lend = give for a while \u00b7 borrow = take for a while.",
+                discovery = Discovery(
+                    examples = listOf(
+                        "Can you lend me your pen?",
+                        "Can you borrow me your pen?",
+                        "Can you borrow to me your pen?"
+                    ),
+                    question = "You want to use somebody's pen for a second. What do you say?",
+                    options = listOf("Can you lend me your pen?", "Can you borrow me your pen?", "Can you borrow to me your pen?", "Can you owe me your pen?"),
+                    correctIndex = 0,
+                    explanation = "The pen travels to you, so the owner lends it \u2014 you borrow it from them."
                 )
             )
         ))
