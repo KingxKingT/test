@@ -775,8 +775,8 @@ fun HomeScreen(
                                     }
                                 }
                             }
-                        }
-                    )
+                        )
+                    }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
