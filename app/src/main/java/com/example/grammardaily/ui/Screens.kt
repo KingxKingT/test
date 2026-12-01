@@ -2,7 +2,7 @@ package com.example.grammardaily.ui
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.background
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -21,6 +21,9 @@ import androidx.compose.material3.CardColors
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -32,6 +35,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -110,20 +114,20 @@ fun HomeScreen(
     }
 
     val current = state ?: return
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        Text(
-            text = "Grammar Daily",
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold
-        )
 
-        if (!current.placementDone) {
+    if (!current.placementDone) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(
+                text = "Grammar Daily",
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold
+            )
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
@@ -149,561 +153,766 @@ fun HomeScreen(
                     }
                 }
             }
-            return@Column
         }
+        return
+    }
 
-        val levelTopics = GrammarCurriculum.topicsByLevel[current.level].orEmpty()
-        val masteredCount = levelTopics.count { it.id in current.masteredTopicIds }
-        val levelMastered = GrammarCurriculum.levelIsMastered(current.level, current.masteredTopicIds)
-        val todayTopic = current.todayLessonTopicId?.let { id ->
-            levelTopics.firstOrNull { it.id == id }
-        }
-        val doneTopic = current.lessonDoneTopicId?.let { ProgressStore.findTopicById(it) }
-        val weakTopics = current.weakTopicIds.mapNotNull { ProgressStore.findTopicById(it) }
+    val levelTopics = GrammarCurriculum.topicsByLevel[current.level].orEmpty()
+    val masteredCount = levelTopics.count { it.id in current.masteredTopicIds }
+    val levelMastered = GrammarCurriculum.levelIsMastered(current.level, current.masteredTopicIds)
+    val todayTopic = current.todayLessonTopicId?.let { id ->
+        levelTopics.firstOrNull { it.id == id }
+    }
+    val doneTopic = current.lessonDoneTopicId?.let { ProgressStore.findTopicById(it) }
+    val weakTopics = current.weakTopicIds.mapNotNull { ProgressStore.findTopicById(it) }
+    val learnedIds = current.activeBoxTopicIds + current.masteredTopicIds
 
-        val headline = when {
-            current.allMasteredFinished -> "You walked the whole path \uD83C\uDF89"
-            todayTopic != null && !current.todayLessonDone -> "Today's lesson"
-            levelMastered -> "Level ${current.level.code} is done!"
-            current.dueReviewTopics.isNotEmpty() -> "Reviews are due"
-            current.todayLessonDone -> "Today's lesson is done \u2705"
-            else -> "Keep the streak alive"
-        }
-        val subline = when {
-            current.allMasteredFinished -> "Every lesson is mastered. Keep reading real English every day."
-            todayTopic != null && !current.todayLessonDone -> todayTopic.title
-            levelMastered -> "All ${levelTopics.size} lessons mastered. Prove it and move up."
-            current.dueReviewTopics.isNotEmpty() -> "${current.dueReviewTopics.size} past lessons came back \u2014 pass them and they stay yours."
-            current.todayLessonDone -> "Same time tomorrow \u2014 the review is already scheduled."
-            else -> "One lesson today is enough. Little and often wins."
-        }
+    var tab by rememberSaveable { mutableIntStateOf(0) }
 
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+    Scaffold(
+        bottomBar = {
+            NavigationBar {
+                NavigationBarItem(
+                    selected = tab == 0,
+                    onClick = { tab = 0 },
+                    icon = { Text("\uD83C\uDFE0") },
+                    label = { Text("Learn") }
+                )
+                NavigationBarItem(
+                    selected = tab == 1,
+                    onClick = { tab = 1 },
+                    icon = { Text("\uD83D\uDCD6") },
+                    label = { Text("Path") }
+                )
+                NavigationBarItem(
+                    selected = tab == 2,
+                    onClick = { tab = 2 },
+                    icon = { Text("\uD83C\uDFCB\uFE0F") },
+                    label = { Text("Practice") }
+                )
+                NavigationBarItem(
+                    selected = tab == 3,
+                    onClick = { tab = 3 },
+                    icon = { Text("\u2699\uFE0F") },
+                    label = { Text("More") }
+                )
+            }
+        }
+    ) { inner ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(inner)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Column(
-                modifier = Modifier.padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = headline,
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
-                    )
+            when (tab) {
+                // ---------------- LEARN ----------------
+                0 -> {
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        if (current.streakDays > 0) {
+                        Text(
+                            text = "Grammar Daily",
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = "Level " + current.level.code,
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            modifier = Modifier
+                                .background(
+                                    MaterialTheme.colorScheme.secondaryContainer,
+                                    RoundedCornerShape(50)
+                                )
+                                .padding(horizontal = 12.dp, vertical = 6.dp)
+                        )
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        StatCard(
+                            modifier = Modifier.weight(1f),
+                            icon = "\uD83D\uDD25",
+                            value = current.streakDays.toString(),
+                            label = "day streak"
+                        )
+                        StatCard(
+                            modifier = Modifier.weight(1f),
+                            icon = "\u2B50",
+                            value = "$masteredCount",
+                            label = "mastered"
+                        )
+                        StatCard(
+                            modifier = Modifier.weight(1f),
+                            icon = "\uD83D\uDD01",
+                            value = current.dueReviewTopics.size.toString(),
+                            label = "to review"
+                        )
+                    }
+
+                    val headline = when {
+                        current.allMasteredFinished -> "You walked the whole path \uD83C\uDF89"
+                        todayTopic != null && !current.todayLessonDone -> "Today's lesson"
+                        levelMastered -> "Level ${current.level.code} is done!"
+                        current.dueReviewTopics.isNotEmpty() -> "Reviews are due"
+                        current.todayLessonDone -> "Today's lesson is done \u2705"
+                        else -> "Keep the streak alive"
+                    }
+                    val subline = when {
+                        current.allMasteredFinished -> "Every lesson is mastered. Keep reading real English every day."
+                        todayTopic != null && !current.todayLessonDone -> todayTopic.title
+                        levelMastered -> "All ${levelTopics.size} lessons mastered. Prove it and move up."
+                        current.dueReviewTopics.isNotEmpty() -> "${current.dueReviewTopics.size} past lessons came back \u2014 pass them and they stay yours."
+                        current.todayLessonDone -> "Same time tomorrow \u2014 the review is already scheduled."
+                        else -> "One lesson today is enough. Little and often wins."
+                    }
+
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(20.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
                             Text(
-                                text = "\uD83D\uDD25 ${current.streakDays}",
+                                text = headline,
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                            Text(
+                                text = subline,
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer
                             )
-                        }
-                        if (current.streakFreezes > 0) {
+                            Button(
+                                onClick = {
+                                    when {
+                                        current.allMasteredFinished ->
+                                            GrammarCurriculum.topicsByLevel[Level.A1]?.firstOrNull()?.let(onExtraPractice)
+                                        todayTopic != null && !current.todayLessonDone -> onOpenLesson(todayTopic)
+                                        levelMastered -> current.level.next?.let {
+                                            onStartLevelUp(QuestionBank.levelUpQuestions(it))
+                                        }
+                                        current.dueReviewTopics.isNotEmpty() -> onStartReview(current.dueReviewTopics)
+                                        current.todayLessonDone -> (doneTopic ?: todayTopic)?.let(onExtraPractice)
+                                        else -> levelTopics.firstOrNull {
+                                            it.id !in current.masteredTopicIds
+                                        }?.let(onExtraPractice)
+                                    }
+                                },
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text(
+                                    when {
+                                        current.allMasteredFinished -> "Keep practicing"
+                                        todayTopic != null && !current.todayLessonDone -> "Start today's lesson"
+                                        levelMastered -> "Take the level-up test"
+                                        current.dueReviewTopics.isNotEmpty() -> "Do the reviews"
+                                        current.todayLessonDone -> "Practice it once more"
+                                        else -> "Practice something from your level"
+                                    }
+                                )
+                            }
+                            if (learnedIds.isNotEmpty()) {
+                                TextButton(
+                                    onClick = onQuickRecall,
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text(
+                                        text = if (current.quickRecallDone)
+                                            "\u2713 Quick recall done \u2014 memory locked for today"
+                                        else
+                                            "\u26A1 Quick recall \u2014 1 minute, keeps the streak",
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                                    )
+                                }
+                            }
+                            LinearProgressIndicator(
+                                progress = {
+                                    if (levelTopics.isEmpty()) 0f else masteredCount.toFloat() / levelTopics.size
+                                },
+                                modifier = Modifier.fillMaxWidth()
+                            )
                             Text(
-                                text = "\uD83E\uDDCA",
-                                style = MaterialTheme.typography.bodyMedium,
+                                text = "$masteredCount of ${levelTopics.size} lessons mastered \u00b7 Level ${current.level.code}",
+                                style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer
                             )
                         }
                     }
-                }
-                Text(
-                    text = subline,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer
-                )
-                Button(
-                    onClick = {
-                        when {
-                            current.allMasteredFinished ->
-                                GrammarCurriculum.topicsByLevel[Level.A1]?.firstOrNull()?.let(onExtraPractice)
-                            todayTopic != null && !current.todayLessonDone -> onOpenLesson(todayTopic)
-                            levelMastered -> current.level.next?.let {
-                                onStartLevelUp(QuestionBank.levelUpQuestions(it))
-                            }
-                            current.dueReviewTopics.isNotEmpty() -> onStartReview(current.dueReviewTopics)
-                            current.todayLessonDone -> (doneTopic ?: todayTopic)?.let(onExtraPractice)
-                            else -> levelTopics.firstOrNull {
-                                it.id !in current.masteredTopicIds
-                            }?.let(onExtraPractice)
-                        }
-                    },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
                     Text(
-                        when {
-                            current.allMasteredFinished -> "Keep practicing"
-                            todayTopic != null && !current.todayLessonDone -> "Start today's lesson"
-                            levelMastered -> "Take the level-up test"
-                            current.dueReviewTopics.isNotEmpty() -> "Do the reviews"
-                            current.todayLessonDone -> "Practice it once more"
-                            else -> "Practice something from your level"
-                        }
+                        text = "Everything else lives in the tabs below \u2014 the full lesson path, the practice hub, and your settings.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-                val learnedIds = current.activeBoxTopicIds + current.masteredTopicIds
-                if (learnedIds.isNotEmpty()) {
-                    TextButton(
-                        onClick = onQuickRecall,
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(
-                            text = if (current.quickRecallDone)
-                                "\u2713 Quick recall done \u2014 memory locked for today"
-                            else
-                                "\u26A1 Quick recall \u2014 1 minute, keeps the streak",
-                            color = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
+
+                // ---------------- PATH ----------------
+                1 -> {
+                    var search by remember { mutableStateOf("") }
+                    val allTopics = remember {
+                        Level.entries.flatMap { GrammarCurriculum.topicsByLevel[it].orEmpty() }
                     }
-                }
-                LinearProgressIndicator(
-                    progress = {
-                        if (levelTopics.isEmpty()) 0f else masteredCount.toFloat() / levelTopics.size
-                    },
-                    modifier = Modifier.fillMaxWidth()
-                )
-                Text(
-                    text = "$masteredCount of ${levelTopics.size} lessons mastered \u00b7 Level ${current.level.code}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer
-                )
-            }
-        }
-
-        var openSection by remember { mutableStateOf<String?>(null) }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            if (current.dueReviewTopics.isNotEmpty()) {
-                Pill(
-                    text = "\uD83D\uDD01 Reviews \u00b7 ${current.dueReviewTopics.size}",
-                    onClick = { onStartReview(current.dueReviewTopics) }
-                )
-            }
-            if (weakTopics.isNotEmpty()) {
-                Pill(
-                    text = "\u26A0\uFE0F Weak \u00b7 ${weakTopics.size}",
-                    active = openSection == "weak",
-                    onClick = { openSection = if (openSection == "weak") null else "weak" }
-                )
-            }
-            Pill(
-                text = "\uD83D\uDCC8 Progress",
-                active = openSection == "progress",
-                onClick = { openSection = if (openSection == "progress") null else "progress" }
-            )
-            Pill(
-                text = "\uD83D\uDCD6 Path",
-                active = openSection == "path",
-                onClick = { openSection = if (openSection == "path") null else "path" }
-            )
-            Pill(
-                text = "\uD83D\uDEAB Mistakes",
-                active = openSection == "mistakes",
-                onClick = { openSection = if (openSection == "mistakes") null else "mistakes" }
-            )
-            Pill(text = "\uD83C\uDFB2 Quiz", onClick = { onMixedQuiz() })
-            Pill(text = "\uD83D\uDCDD Essay", onClick = { onOpenEssay() })
-            Pill(text = "\uD83D\uDCD8 Verbs", onClick = { onOpenVerbSettings() })
-            Pill(
-                text = "\uD83E\uDDE0 Laya",
-                active = openSection == "ai",
-                onClick = { openSection = if (openSection == "ai") null else "ai" }
-            )
-            Pill(
-                text = "\u2699\uFE0F Settings",
-                active = openSection == "settings",
-                onClick = { openSection = if (openSection == "settings") null else "settings" }
-            )
-        }
-
-        when (openSection) {
-            "mistakes" -> {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)
-                ) {
-                    Column(
-                        modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Text(
-                            text = "\uD83D\uDEAB The mistakes almost everyone makes",
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onErrorContainer
-                        )
-                        MistakeBank.cards.forEach { card ->
-                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                Text(
-                                    text = "\u2718 " + card.wrong,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onErrorContainer
-                                )
-                                Text(
-                                    text = "\u2714 " + card.right,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onErrorContainer
-                                )
-                                Text(
-                                    text = card.why,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onErrorContainer
-                                )
-                                ProgressStore.findTopicById(card.topicId)?.let { t ->
-                                    TextButton(onClick = { onExtraPractice(t) }) {
+                    OutlinedTextField(
+                        value = search,
+                        onValueChange = { search = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        label = { Text("\uD83D\uDD0E Search all lessons") }
+                    )
+                    if (search.isNotBlank()) {
+                        val hits = allTopics.filter {
+                            it.title.contains(search, ignoreCase = true)
+                        }
+                        if (hits.isEmpty()) {
+                            Text(
+                                text = "No lesson matches \u201C$search\u201D \u2014 try tenses, articles, conditional...",
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                        } else {
+                            hits.take(8).forEach { t ->
+                                Card(
+                                    onClick = { onOpenLesson(t) },
+                                    colors = CardDefaults.cardColors(
+                                        containerColor = MaterialTheme.colorScheme.surfaceVariant
+                                    )
+                                ) {
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
                                         Text(
-                                            text = "Practice: " + t.title,
-                                            style = MaterialTheme.typography.bodySmall
+                                            text = t.title,
+                                            modifier = Modifier.weight(1f),
+                                            style = MaterialTheme.typography.bodyMedium
                                         )
+                                        Text(
+                                            text = t.id.substringBefore(":"),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        Text(
+                            text = "Your whole journey \u2014 50 lessons from first words to fluent grammar. Tap any lesson to open it.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Level.entries.forEach { level ->
+                            val topics = GrammarCurriculum.topicsByLevel[level].orEmpty()
+                            val masteredIn = topics.count { it.id in current.masteredTopicIds }
+                            Text(
+                                text = level.code + " \u00b7 " + level.title +
+                                    " \u2014 $masteredIn of ${topics.size} mastered",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(top = 6.dp)
+                            )
+                            LinearProgressIndicator(
+                                progress = {
+                                    if (topics.isEmpty()) 0f else masteredIn.toFloat() / topics.size
+                                },
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                            topics.forEach { t ->
+                                val done = t.id in current.masteredTopicIds
+                                val isToday = t.id == todayTopic?.id
+                                Card(
+                                    onClick = { onOpenLesson(t) },
+                                    colors = CardDefaults.cardColors(
+                                        containerColor = when {
+                                            isToday -> MaterialTheme.colorScheme.primaryContainer
+                                            done -> MaterialTheme.colorScheme.surfaceVariant
+                                            else -> MaterialTheme.colorScheme.surface
+                                        }
+                                    )
+                                ) {
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                    ) {
+                                        Text(
+                                            text = if (done) "\u2713" else if (isToday) "\u2192" else "\u25CB",
+                                            style = MaterialTheme.typography.titleMedium,
+                                            fontWeight = FontWeight.Bold,
+                                            color = if (isToday) MaterialTheme.colorScheme.onPrimaryContainer
+                                                    else MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                        Text(
+                                            text = t.title,
+                                            modifier = Modifier.weight(1f),
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            fontWeight = if (done || isToday) FontWeight.Bold else FontWeight.Normal,
+                                            color = if (isToday) MaterialTheme.colorScheme.onPrimaryContainer
+                                                    else MaterialTheme.colorScheme.onSurface
+                                        )
+                                        if (isToday) {
+                                            Text(
+                                                text = "Start",
+                                                style = MaterialTheme.typography.labelLarge,
+                                                fontWeight = FontWeight.Bold,
+                                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                                            )
+                                        }
                                     }
                                 }
                             }
                         }
                     }
                 }
-            }
-            "path" -> {
-                var search by remember { mutableStateOf("") }
-                val allTopics = remember {
-                    Level.entries.flatMap { GrammarCurriculum.topicsByLevel[it].orEmpty() }
+
+                // ---------------- PRACTICE ----------------
+                2 -> {
+                    Text(
+                        text = "Practice hub",
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = "Keep what you learned. One small round a day is enough.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    if (current.dueReviewTopics.isNotEmpty()) {
+                        ActionCard(
+                            icon = "\uD83D\uDD01",
+                            title = "Reviews \u2014 ${current.dueReviewTopics.size} due",
+                            subtitle = "Past lessons came back. Pass them and they stay yours.",
+                            highlight = true,
+                            onClick = { onStartReview(current.dueReviewTopics) }
+                        )
+                    }
+                    if (learnedIds.isNotEmpty()) {
+                        ActionCard(
+                            icon = "\u26A1",
+                            title = if (current.quickRecallDone)
+                                "Quick recall \u2014 done today \u2713"
+                            else
+                                "Quick recall \u2014 1 minute",
+                            subtitle = "Five mixed questions from what you learned. Keeps the streak.",
+                            highlight = false,
+                            onClick = { onQuickRecall() }
+                        )
+                    }
+                    ActionCard(
+                        icon = "\uD83C\uDFB2",
+                        title = "Mixed quiz",
+                        subtitle = "Ten random questions from the whole course \u2014 how much sticks today?",
+                        highlight = false,
+                        onClick = { onMixedQuiz() }
+                    )
+                    if (weakTopics.isNotEmpty()) {
+                        var showWeak by remember { mutableStateOf(false) }
+                        Card(
+                            onClick = { showWeak = !showWeak },
+                            colors = CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.errorContainer
+                            )
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Text(
+                                    text = "\u26A0\uFE0F Weak spots \u2014 ${weakTopics.size}",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onErrorContainer
+                                )
+                                Text(
+                                    text = "Topics you slipped on. Practice one until it feels easy.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onErrorContainer
+                                )
+                                if (showWeak) {
+                                    weakTopics.forEach { weak ->
+                                        TextButton(onClick = { onExtraPractice(weak) }) {
+                                            Text(
+                                                text = "\u2022 ${weak.title}",
+                                                color = MaterialTheme.colorScheme.onErrorContainer
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    var showMistakes by remember { mutableStateOf(false) }
+                    Card(
+                        onClick = { showMistakes = !showMistakes },
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.errorContainer
+                        )
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(
+                                text = "\uD83D\uDEAB Mistake clinic \u2014 ${MistakeBank.cards.size} classics",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onErrorContainer
+                            )
+                            Text(
+                                text = "The mistakes almost everyone makes. Read them once a week.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onErrorContainer
+                            )
+                            if (showMistakes) {
+                                MistakeBank.cards.forEach { card ->
+                                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                        Text(
+                                            text = "\u2718 " + card.wrong,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            color = MaterialTheme.colorScheme.onErrorContainer
+                                        )
+                                        Text(
+                                            text = "\u2714 " + card.right,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.onErrorContainer
+                                        )
+                                        Text(
+                                            text = card.why,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onErrorContainer
+                                        )
+                                        ProgressStore.findTopicById(card.topicId)?.let { t ->
+                                            TextButton(onClick = { onExtraPractice(t) }) {
+                                                Text(
+                                                    text = "Practice: " + t.title,
+                                                    style = MaterialTheme.typography.bodySmall
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
-                if (search.isNotBlank()) {
+
+                // ---------------- MORE ----------------
+                else -> {
+                    Text(
+                        text = "Your progress",
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    val stats = remember(refresh) { ProgressStore.studyStats(context) }
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
                     ) {
                         Column(
                             modifier = Modifier.padding(14.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            val hits = allTopics.filter {
-                                it.title.contains(search, ignoreCase = true)
-                            }
-                            if (hits.isEmpty()) {
+                            Text(
+                                text = "Your last 30 days",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold
+                            )
+                            if (stats.answered == 0) {
                                 Text(
-                                    text = "No lesson matches \u201C$search\u201D \u2014 try tenses, articles, conditional...",
+                                    text = "Answer questions and your mistake patterns appear here \u2014 which grammar families slip and how often.",
                                     style = MaterialTheme.typography.bodyMedium
                                 )
                             } else {
-                                hits.take(8).forEach { t ->
-                                    TextButton(onClick = { onOpenLesson(t) }) {
+                                val pct = stats.correct * 100 / stats.answered.coerceAtLeast(1)
+                                Text(
+                                    text = "${stats.answered} answers checked \u00b7 $pct% right on first try",
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                                if (stats.topFamilies.isNotEmpty()) {
+                                    Text(
+                                        text = "Where you slip most:",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    stats.topFamilies.forEach { (family, n) ->
                                         Text(
-                                            text = "\u2022 " + t.title + "  (" + t.id.substringBefore(":") + ")"
+                                            text = "\u2022 $family \u2014 $n slips",
+                                            style = MaterialTheme.typography.bodySmall
                                         )
                                     }
-                                }
-                            }
-                        }
-                    }
-                }
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
-                ) {
-                    Column(
-                        modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        OutlinedTextField(
-                            value = search,
-                            onValueChange = { search = it },
-                            modifier = Modifier.fillMaxWidth(),
-                            singleLine = true,
-                            label = { Text("\uD83D\uDD0E Search all lessons") }
-                        )
-                        Text(
-                            text = "Your path in ${current.level.code}",
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold
-                        )
-                        val upcoming = levelTopics.filter {
-                            it.id !in current.masteredTopicIds && it.id != todayTopic?.id
-                        }
-                        if (todayTopic != null) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                Text(text = "\u2192", style = MaterialTheme.typography.bodyMedium)
-                                Text(
-                                    text = todayTopic.title,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = FontWeight.Bold
-                                )
-                            }
-                        }
-                        upcoming.take(3).forEachIndexed { i, t ->
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                Text(text = "${i + 1}.", style = MaterialTheme.typography.bodyMedium)
-                                Text(text = t.title, style = MaterialTheme.typography.bodyMedium)
-                            }
-                        }
-                        val more = upcoming.size - 3
-                        if (more > 0) {
-                            Text(
-                                text = "+ $more more lessons in your path",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
-            }
-            "weak" -> {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)
-                ) {
-                    Column(
-                        modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(2.dp)
-                    ) {
-                        Text(
-                            text = "\u26A0\uFE0F Weak spots \u2014 practice one:",
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onErrorContainer
-                        )
-                        weakTopics.forEach { weak ->
-                            TextButton(onClick = { onExtraPractice(weak) }) {
-                                Text("\u2022 ${weak.title}")
-                            }
-                        }
-                    }
-                }
-            }
-            "ai" -> AiTeacherCard(refresh = refresh)
-            "progress" -> {
-                val stats = remember(refresh) { ProgressStore.studyStats(context) }
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
-                ) {
-                    Column(
-                        modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Text(
-                            text = "Your last 30 days",
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold
-                        )
-                        if (stats.answered == 0) {
-                            Text(
-                                text = "Answer questions and your mistake patterns appear here \u2014 which grammar families slip and how often.",
-                                style = MaterialTheme.typography.bodyMedium
-                            )
-                        } else {
-                            val pct = stats.correct * 100 / stats.answered.coerceAtLeast(1)
-                            Text(
-                                text = "${stats.answered} answers checked \u00b7 $pct% right on first try",
-                                style = MaterialTheme.typography.bodyMedium
-                            )
-                            if (stats.topFamilies.isNotEmpty()) {
-                                Text(
-                                    text = "Where you slip most:",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = FontWeight.Bold
-                                )
-                                stats.topFamilies.forEach { (family, n) ->
                                     Text(
-                                        text = "\u2022 $family \u2014 $n slips",
-                                        style = MaterialTheme.typography.bodySmall
+                                        text = "Topics you slip on now come back tomorrow, not in a week \u2014 until they stick.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                } else {
+                                    Text(
+                                        text = "No repeated slips in the last 30 days \u2014 weak topics stay in the review rotation anyway.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
-                                Text(
-                                    text = "Topics you slip on now come back tomorrow, not in a week \u2014 until they stick.",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            } else {
-                                Text(
-                                    text = "No repeated slips in the last 30 days \u2014 weak topics stay in the review rotation anyway.",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
                             }
                         }
                     }
-                }
-            }
-            "settings" -> {
-                var showLangPicker by remember { mutableStateOf(false) }
-                var backupMsg by remember { mutableStateOf("") }
-                val backupScope = rememberCoroutineScope()
-                val backupLauncher = rememberLauncherForActivityResult(
-                    ActivityResultContracts.CreateDocument("application/json")
-                ) { uri ->
-                    if (uri != null) {
-                        backupScope.launch(Dispatchers.IO) {
-                            val ok = runCatching {
-                                context.contentResolver.openOutputStream(uri)?.use {
-                                    it.write(ProgressStore.exportJson(context).toByteArray(Charsets.UTF_8))
-                                } != null
-                            }.getOrDefault(false)
-                            kotlinx.coroutines.withContext(Dispatchers.Main) {
-                                backupMsg = if (ok)
-                                    "Saved. Keep that file somewhere safe \u2014 restoring it brings back your whole journey."
-                                else "Could not save the file."
-                            }
-                        }
-                    }
-                }
-                val restoreLauncher = rememberLauncherForActivityResult(
-                    ActivityResultContracts.OpenDocument()
-                ) { uri ->
-                    if (uri != null) {
-                        backupScope.launch(Dispatchers.IO) {
-                            val ok = runCatching {
-                                val text = context.contentResolver.openInputStream(uri)
-                                    ?.bufferedReader()?.use { it.readText() }
-                                if (text != null) ProgressStore.importJson(context, text) else false
-                            }.getOrDefault(false)
-                            kotlinx.coroutines.withContext(Dispatchers.Main) {
-                                backupMsg = if (ok) {
-                                    state = ProgressStore.readState(context)
-                                    "Restored \u2014 your streak, level, and lessons are back."
-                                } else "That file could not be read as a Grammar Daily backup."
-                            }
-                        }
-                    }
-                }
-                val translateLang = remember { mutableStateOf(ProgressStore.translateLang(context)) }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "Translate exercises",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    ActionCard(
+                        icon = "\uD83D\uDCDD",
+                        title = "Essay coach",
+                        subtitle = "Write a short essay \u2014 the AI gives honest feedback.",
+                        highlight = false,
+                        onClick = { onOpenEssay() }
                     )
-                    TextButton(onClick = { showLangPicker = true }) {
-                        Text(
-                            text = translateLang.value?.let { TranslateBank.languageName(it) } ?: "Off",
-                            fontWeight = FontWeight.Bold
-                        )
+                    ActionCard(
+                        icon = "\uD83D\uDCD8",
+                        title = "Verb of the day",
+                        subtitle = "The verb that rotates on your home-screen widget.",
+                        highlight = false,
+                        onClick = { onOpenVerbSettings() }
+                    )
+                    AiTeacherCard(refresh = refresh)
+
+                    Text(
+                        text = "Settings",
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    var showLangPicker by remember { mutableStateOf(false) }
+                    var backupMsg by remember { mutableStateOf("") }
+                    val backupScope = rememberCoroutineScope()
+                    val backupLauncher = rememberLauncherForActivityResult(
+                        ActivityResultContracts.CreateDocument("application/json")
+                    ) { uri ->
+                        if (uri != null) {
+                            backupScope.launch(Dispatchers.IO) {
+                                val ok = runCatching {
+                                    context.contentResolver.openOutputStream(uri)?.use {
+                                        it.write(ProgressStore.exportJson(context).toByteArray(Charsets.UTF_8))
+                                    } != null
+                                }.getOrDefault(false)
+                                kotlinx.coroutines.withContext(Dispatchers.Main) {
+                                    backupMsg = if (ok)
+                                        "Saved. Keep that file somewhere safe \u2014 restoring it brings back your whole journey."
+                                    else "Could not save the file."
+                                }
+                            }
+                        }
                     }
-                }
-                if (showLangPicker) {
-                    AlertDialog(
-                        onDismissRequest = { showLangPicker = false },
-                        confirmButton = {},
-                        title = { Text("Translate from your language") },
-                        text = {
-                            Column {
-                                TextButton(onClick = {
-                                    ProgressStore.setTranslateLang(context, null)
-                                    translateLang.value = null
-                                    showLangPicker = false
-                                }) { Text(if (translateLang.value == null) "Off \u2713" else "Off") }
-                                TranslateBank.languages.forEach { (code, name) ->
+                    val restoreLauncher = rememberLauncherForActivityResult(
+                        ActivityResultContracts.OpenDocument()
+                    ) { uri ->
+                        if (uri != null) {
+                            backupScope.launch(Dispatchers.IO) {
+                                val ok = runCatching {
+                                    val text = context.contentResolver.openInputStream(uri)
+                                        ?.bufferedReader()?.use { it.readText() }
+                                    if (text != null) ProgressStore.importJson(context, text) else false
+                                }.getOrDefault(false)
+                                kotlinx.coroutines.withContext(Dispatchers.Main) {
+                                    backupMsg = if (ok) {
+                                        state = ProgressStore.readState(context)
+                                        "Restored \u2014 your streak, level, and lessons are back."
+                                    } else "That file could not be read as a Grammar Daily backup."
+                                }
+                            }
+                        }
+                    }
+                    val translateLang = remember { mutableStateOf(ProgressStore.translateLang(context)) }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Translate exercises",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        TextButton(onClick = { showLangPicker = true }) {
+                            Text(
+                                text = translateLang.value?.let { TranslateBank.languageName(it) } ?: "Off",
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                    if (showLangPicker) {
+                        AlertDialog(
+                            onDismissRequest = { showLangPicker = false },
+                            confirmButton = {},
+                            title = { Text("Translate from your language") },
+                            text = {
+                                Column {
                                     TextButton(onClick = {
-                                        ProgressStore.setTranslateLang(context, code)
-                                        translateLang.value = code
+                                        ProgressStore.setTranslateLang(context, null)
+                                        translateLang.value = null
                                         showLangPicker = false
-                                    }) {
-                                        Text(if (translateLang.value == code) "$name \u2713" else name)
+                                    }) { Text(if (translateLang.value == null) "Off \u2713" else "Off") }
+                                    TranslateBank.languages.forEach { (code, name) ->
+                                        TextButton(onClick = {
+                                            ProgressStore.setTranslateLang(context, code)
+                                            translateLang.value = code
+                                            showLangPicker = false
+                                        }) {
+                                            Text(if (translateLang.value == code) "$name \u2713" else name)
+                                        }
                                     }
                                 }
                             }
                         }
                     )
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "Text size",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Row(horizontalArrangement = Arrangement.spacedBy(0.dp)) {
-                        listOf(1f to "A", 1.25f to "A+", 1.5f to "A++").forEach { (value, label) ->
-                            TextButton(onClick = { onTextScale(value) }) {
-                                Text(
-                                    text = if (textScale == value) label + " \u2713" else label,
-                                    fontWeight = FontWeight.Bold
-                                )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Text size",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(0.dp)) {
+                            listOf(1f to "A", 1.25f to "A+", 1.5f to "A++").forEach { (value, label) ->
+                                TextButton(onClick = { onTextScale(value) }) {
+                                    Text(
+                                        text = if (textScale == value) label + " \u2713" else label,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
                             }
                         }
                     }
-                }
-                TextButton(onClick = onStartPlacement, modifier = Modifier.fillMaxWidth()) {
-                    Text("Retake the level test")
-                }
-                Text(
-                    text = "Backup \u2014 never lose your streak again",
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    text = "Save one small file with your streak, level, and lessons. After reinstalling the app, restore it and everything is back.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Button(
-                    onClick = { backupLauncher.launch("grammar-daily-backup.json") },
-                    modifier = Modifier.fillMaxWidth()
-                ) { Text("\u2b06 Save my progress to a file") }
-                OutlinedButton(
-                    onClick = {
-                        restoreLauncher.launch(
-                            arrayOf("application/json", "text/plain", "application/octet-stream")
-                        )
-                    },
-                    modifier = Modifier.fillMaxWidth()
-                ) { Text("\u2b07 Restore from a file") }
-                if (backupMsg.isNotBlank()) {
+                    TextButton(onClick = onStartPlacement, modifier = Modifier.fillMaxWidth()) {
+                        Text("Retake the level test")
+                    }
                     Text(
-                        text = backupMsg,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.tertiary
+                        text = "Backup \u2014 never lose your streak again",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold
                     )
+                    Text(
+                        text = "Save one small file with your streak, level, and lessons. After reinstalling the app, restore it and everything is back.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Button(
+                        onClick = { backupLauncher.launch("grammar-daily-backup.json") },
+                        modifier = Modifier.fillMaxWidth()
+                    ) { Text("\u2b06 Save my progress to a file") }
+                    OutlinedButton(
+                        onClick = {
+                            restoreLauncher.launch(
+                                arrayOf("application/json", "text/plain", "application/octet-stream")
+                            )
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) { Text("\u2b07 Restore from a file") }
+                    if (backupMsg.isNotBlank()) {
+                        Text(
+                            text = backupMsg,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.tertiary
+                        )
+                    }
                 }
             }
-            else -> {}
         }
     }
 }
 
 @Composable
-private fun Pill(text: String, active: Boolean = false, onClick: () -> Unit) {
+private fun StatCard(modifier: Modifier, icon: String, value: String, label: String) {
+    Card(
+        modifier = modifier,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            Text(text = icon, style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = value,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+@Composable
+private fun ActionCard(
+    icon: String,
+    title: String,
+    subtitle: String,
+    highlight: Boolean,
+    onClick: () -> Unit
+) {
     Card(
         onClick = onClick,
-        shape = RoundedCornerShape(50),
         colors = CardDefaults.cardColors(
-            containerColor = if (active) MaterialTheme.colorScheme.secondaryContainer
+            containerColor = if (highlight) MaterialTheme.colorScheme.primaryContainer
             else MaterialTheme.colorScheme.surfaceVariant
         )
     ) {
-        Text(
-            text = text,
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-            style = MaterialTheme.typography.bodyMedium,
-            fontWeight = FontWeight.Bold
-        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(text = icon, style = MaterialTheme.typography.headlineSmall)
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = if (highlight) MaterialTheme.colorScheme.onPrimaryContainer
+                            else MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (highlight) MaterialTheme.colorScheme.onPrimaryContainer
+                            else MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Text(
+                text = "\u203A",
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+                color = if (highlight) MaterialTheme.colorScheme.onPrimaryContainer
+                        else MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
     }
 }
 

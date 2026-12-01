@@ -37,6 +37,7 @@ import com.example.grammardaily.data.QuestionBank
 import com.example.grammardaily.notify.ReminderWorker
 import com.example.grammardaily.notify.VerbRotationWorker
 import com.example.grammardaily.ui.AppScreen
+import com.example.grammardaily.ui.GrammarDailyTheme
 import com.example.grammardaily.ui.HomeScreen
 import com.example.grammardaily.ui.ExerciseRunner
 import com.example.grammardaily.ui.LessonScreen
@@ -57,7 +58,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         verbCardRequest.value = intent?.getBooleanExtra("verb_card", false) == true
         setContent {
-            MaterialTheme {
+            GrammarDailyTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     AppRoot(verbCardRequest)
                 }

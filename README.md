@@ -102,7 +102,13 @@ negatives, subject–verb agreement, stative verbs, collocations, hedging, nomin
 pronouns, question forms, prepositions of time, adverbs of frequency, too/enough and
 past perfect — plus a **Mistake Clinic** (31 classic wrong→right cards with one-tap
 practice), a **mixed quiz** (10 random questions from the whole course) and **lesson
-search** in the Path section.
+search**.
+
+The UI (Build 25) follows the patterns of the top learning apps: a **bottom tab bar**
+(Learn / Path / Practice / More), a **fully visible lesson path** — all 50 lessons grouped
+by CEFR level with per-level progress and today's lesson highlighted — a **Practice hub**
+tab (reviews, quick recall, mixed quiz, weak spots, mistake clinic), and a warm green
+**Material 3 theme** with full dark-mode support.
 
 ## Tech
 
