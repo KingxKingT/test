@@ -35,6 +35,7 @@ data class Topic(
     val explanation: String,
     val examples: List<String>,
     val tip: String,
+    val icon: String = "",
     val discovery: Discovery? = null
 )
 

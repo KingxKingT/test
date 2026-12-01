@@ -13,7 +13,18 @@ object GrammarCurriculum {
                     "She is my sister.",
                     "They are at home."
                 ),
-                tip = "For questions, just flip it: \u201CYou are late.\u201D \u2192 \u201CAre you late?\u201D"
+                tip = "For questions, just flip it: \u201CYou are late.\u201D \u2192 \u201CAre you late?\u201D",
+                icon = "\uD83D\uDE4B",
+                discovery = Discovery(
+                    examples = listOf(
+                        "I am tired.",
+                        "They are at home.",
+                    ),
+                    question = "Which sentence is correct?",
+                    options = listOf("He is my brother.", "He are my brother.", "He am my brother."),
+                    correctIndex = 0,
+                    explanation = "With he, she or it we always use is."
+                )
             ),
             Topic(
                 id = "A1:present-simple",
@@ -24,7 +35,18 @@ object GrammarCurriculum {
                     "He works in a bank.",
                     "Do you like coffee?"
                 ),
-                tip = "Only one -s per sentence: it goes on \u201Cworks\u201D or in \u201Cdoesn't\u201D, never both."
+                tip = "Only one -s per sentence: it goes on \u201Cworks\u201D or in \u201Cdoesn't\u201D, never both.",
+                icon = "\u23F0",
+                discovery = Discovery(
+                    examples = listOf(
+                        "I play tennis.",
+                        "She plays tennis.",
+                    ),
+                    question = "She ___ in a bank. Which is right?",
+                    options = listOf("works", "work", "working"),
+                    correctIndex = 0,
+                    explanation = "After she, he or it the verb takes an -s."
+                )
             ),
             Topic(
                 id = "A1:articles",
@@ -35,7 +57,18 @@ object GrammarCurriculum {
                     "She is an engineer.",
                     "The sun is bright today."
                 ),
-                tip = "\u201CAn hour\u201D is correct because the h is silent \u2014 it is about the sound, not the letter."
+                tip = "\u201CAn hour\u201D is correct because the h is silent \u2014 it is about the sound, not the letter.",
+                icon = "\uD83D\uDD24",
+                discovery = Discovery(
+                    examples = listOf(
+                        "She is an engineer.",
+                        "I have a dog.",
+                    ),
+                    question = "___ apple a day keeps the doctor away.",
+                    options = listOf("An", "A", "The"),
+                    correctIndex = 0,
+                    explanation = "Apple starts with a vowel sound, so we use an."
+                )
             ),
             Topic(
                 id = "A1:plurals-there",
@@ -46,7 +79,18 @@ object GrammarCurriculum {
                     "There is a park near my house.",
                     "There are three cars in the street."
                 ),
-                tip = "For questions use \u201CIs there\u2026?\u201D or \u201CAre there\u2026?\u201D, and for negatives \u201Cthere isn't / there aren't\u201D."
+                tip = "For questions use \u201CIs there\u2026?\u201D or \u201CAre there\u2026?\u201D, and for negatives \u201Cthere isn't / there aren't\u201D.",
+                icon = "\uD83D\uDC15",
+                discovery = Discovery(
+                    examples = listOf(
+                        "There is a park near my house.",
+                        "There are three cars outside.",
+                    ),
+                    question = "Two dogs ___ outside. Which is right?",
+                    options = listOf("are", "is", "be"),
+                    correctIndex = 0,
+                    explanation = "Two dogs is more than one, so we say are."
+                )
             ),
             Topic(
                 id = "A1:pronouns",
@@ -68,7 +112,8 @@ object GrammarCurriculum {
                     options = listOf("Him loves she.", "He loves her.", "Him loves her.", "He loves she."),
                     correctIndex = 1,
                     explanation = "The doer takes the subject form (he) and the receiver takes the object form (her)."
-                )
+                ),
+                icon = "\uD83D\uDC65"
             )
 ,
             Topic(
@@ -91,7 +136,8 @@ object GrammarCurriculum {
                     options = listOf("You close the window, please.", "Close the window, please.", "Do close you the window.", "Closing the window, please."),
                     correctIndex = 1,
                     explanation = "The imperative drops \u201Cyou\u201D \u2014 the plain verb is the whole sentence."
-                )
+                ),
+                icon = "\uD83D\uDCE3"
             ),
             Topic(
                 id = "A1:possessives",
@@ -113,7 +159,8 @@ object GrammarCurriculum {
                     options = listOf("Anna's sister is a doctor.", "The sister of Anna is a doctor.", "Anna sister's is a doctor.", "Anna is sister a doctor."),
                     correctIndex = 0,
                     explanation = "English hangs the 's on the owner, right before the thing owned."
-                )
+                ),
+                icon = "\uD83D\uDD11"
             )
         ))
         put(Level.A2, listOf(
@@ -126,7 +173,18 @@ object GrammarCurriculum {
                     "Look! It is raining.",
                     "They aren't sleeping; they are studying."
                 ),
-                tip = "Verbs like know, like, want and need are almost never continuous: say \u201CI know\u201D, not \u201CI am knowing\u201D."
+                tip = "Verbs like know, like, want and need are almost never continuous: say \u201CI know\u201D, not \u201CI am knowing\u201D.",
+                icon = "\uD83C\uDFC3",
+                discovery = Discovery(
+                    examples = listOf(
+                        "It is raining now.",
+                        "They are studying.",
+                    ),
+                    question = "Look! The baby ___. Which is right?",
+                    options = listOf("is sleeping", "sleeps", "sleep"),
+                    correctIndex = 0,
+                    explanation = "Something happening right now uses am/is/are plus -ing."
+                )
             ),
             Topic(
                 id = "A2:past-simple",
@@ -137,7 +195,18 @@ object GrammarCurriculum {
                     "I went to London in 2020.",
                     "Did you call her last night?"
                 ),
-                tip = "After \u201Cdid\u201D, always use the base form: \u201CDid you went\u201D is wrong, say \u201CDid you go\u201D."
+                tip = "After \u201Cdid\u201D, always use the base form: \u201CDid you went\u201D is wrong, say \u201CDid you go\u201D.",
+                icon = "\u23EA",
+                discovery = Discovery(
+                    examples = listOf(
+                        "We watched a film yesterday.",
+                        "I went to London in 2020.",
+                    ),
+                    question = "I ___ her last night. Which is right?",
+                    options = listOf("called", "call", "am calling"),
+                    correctIndex = 0,
+                    explanation = "Last night is finished time, so we use the past simple."
+                )
             ),
             Topic(
                 id = "A2:comparatives",
@@ -148,7 +217,18 @@ object GrammarCurriculum {
                     "She is the tallest girl in the class.",
                     "This phone is more expensive than mine."
                 ),
-                tip = "Never mix the two forms: \u201Cmore taller\u201D and \u201Cmost fastest\u201D are wrong."
+                tip = "Never mix the two forms: \u201Cmore taller\u201D and \u201Cmost fastest\u201D are wrong.",
+                icon = "\uD83D\uDCCA",
+                discovery = Discovery(
+                    examples = listOf(
+                        "This car is faster than that one.",
+                        "A laptop is more expensive than a book.",
+                    ),
+                    question = "My brother is ___ than me. Which is right?",
+                    options = listOf("older", "more old", "old"),
+                    correctIndex = 0,
+                    explanation = "Old is a short word, so it takes -er."
+                )
             ),
             Topic(
                 id = "A2:going-to",
@@ -159,7 +239,18 @@ object GrammarCurriculum {
                     "Look at those clouds \u2014 it's going to rain.",
                     "We are going to paint the kitchen next week."
                 ),
-                tip = "Questions flip \u201Cbe\u201D: \u201CAre you going to come tonight?\u201D"
+                tip = "Questions flip \u201Cbe\u201D: \u201CAre you going to come tonight?\u201D",
+                icon = "\uD83D\uDDD3",
+                discovery = Discovery(
+                    examples = listOf(
+                        "I am going to start a course.",
+                        "It is going to rain.",
+                    ),
+                    question = "I have the ticket, so I ___ visit my grandma tomorrow.",
+                    options = listOf("am going to", "go to", "will going"),
+                    correctIndex = 0,
+                    explanation = "A plan you made before now uses am/is/are going to."
+                )
             ),
             Topic(
                 id = "A2:past-continuous",
@@ -170,7 +261,18 @@ object GrammarCurriculum {
                     "They were playing football all afternoon.",
                     "What were you doing at ten last night?"
                 ),
-                tip = "Long background action = was/were + -ing. The short action that interrupts it = past simple."
+                tip = "Long background action = was/were + -ing. The short action that interrupts it = past simple.",
+                icon = "\uD83D\uDCFC",
+                discovery = Discovery(
+                    examples = listOf(
+                        "I was cooking when he called.",
+                        "They were studying all evening.",
+                    ),
+                    question = "At 8 pm I ___ dinner. Which is right?",
+                    options = listOf("was making", "made", "make"),
+                    correctIndex = 0,
+                    explanation = "An action in progress at a past time uses was/were plus -ing."
+                )
             ),
             Topic(
                 id = "A2:will-future",
@@ -181,7 +283,18 @@ object GrammarCurriculum {
                     "It will be cold tomorrow.",
                     "Don't worry, I will help you."
                 ),
-                tip = "Going to = plan already made. Will = decide now, or just predict."
+                tip = "Going to = plan already made. Will = decide now, or just predict.",
+                icon = "\uD83D\uDD2E",
+                discovery = Discovery(
+                    examples = listOf(
+                        "I will call you later.",
+                        "It will be cold tomorrow.",
+                    ),
+                    question = "Don't worry, I ___ help you.",
+                    options = listOf("will", "am will", "will to"),
+                    correctIndex = 0,
+                    explanation = "A promise or a decision made right now uses will plus the plain verb."
+                )
             ),
             Topic(
                 id = "A2:negatives",
@@ -203,7 +316,8 @@ object GrammarCurriculum {
                     options = listOf("She doesn\u2019t likes tea.", "She doesn\u2019t like tea.", "She doesn\u2019t like likes tea.", "She not like tea."),
                     correctIndex = 1,
                     explanation = "The helper \u201Cdoesn\u2019t\u201D already carries the s. The main verb goes back to the plain form: like."
-                )
+                ),
+                icon = "\u274C"
             ),
             Topic(
                 id = "A2:question-forms",
@@ -225,7 +339,8 @@ object GrammarCurriculum {
                     options = listOf("Where you live?", "Where do you live?", "Where you do live?", "Where live you?"),
                     correctIndex = 1,
                     explanation = "The helper do jumps in front of the subject: Where do you live?"
-                )
+                ),
+                icon = "\u2753"
             ),
             Topic(
                 id = "A2:prepositions-time",
@@ -236,7 +351,18 @@ object GrammarCurriculum {
                     "We meet on Friday.",
                     "She was born in 1998."
                 ),
-                tip = "at a point \u00b7 on a day \u00b7 in a period."
+                tip = "at a point \u00b7 on a day \u00b7 in a period.",
+                icon = "\u23F3",
+                discovery = Discovery(
+                    examples = listOf(
+                        "I wake up at 7 o'clock.",
+                        "We meet on Monday in July.",
+                    ),
+                    question = "My birthday is ___ May. Which is right?",
+                    options = listOf("in", "on", "at"),
+                    correctIndex = 0,
+                    explanation = "Months take in: in May, in summer, in 2020."
+                )
             ),
             Topic(
                 id = "A2:adverbs-frequency",
@@ -247,7 +373,18 @@ object GrammarCurriculum {
                     "He is never late.",
                     "We usually eat at home."
                 ),
-                tip = "Before the verb, after be \u2014 and never needs no not."
+                tip = "Before the verb, after be \u2014 and never needs no not.",
+                icon = "\uD83D\uDD01",
+                discovery = Discovery(
+                    examples = listOf(
+                        "I always drink coffee.",
+                        "She never eats meat.",
+                    ),
+                    question = "He ___ late for work. Which is right?",
+                    options = listOf("is never", "never is", "never not"),
+                    correctIndex = 0,
+                    explanation = "Always/never go after am/is/are but before other verbs."
+                )
             ),
             Topic(
                 id = "A2:too-enough",
@@ -258,7 +395,18 @@ object GrammarCurriculum {
                     "The room is big enough for two.",
                     "We don\u2019t have enough time."
                 ),
-                tip = "too + adjective = problem \u00b7 adjective + enough = fine \u00b7 enough + noun."
+                tip = "too + adjective = problem \u00b7 adjective + enough = fine \u00b7 enough + noun.",
+                icon = "\u2696\uFE0F",
+                discovery = Discovery(
+                    examples = listOf(
+                        "It is too hot to run.",
+                        "He is tall enough to ride.",
+                    ),
+                    question = "This bag is ___ heavy - I can't carry it.",
+                    options = listOf("too", "enough", "very much"),
+                    correctIndex = 0,
+                    explanation = "Too much of a bad thing: too plus the adjective."
+                )
             )
 ,
             Topic(
@@ -281,7 +429,8 @@ object GrammarCurriculum {
                     options = listOf("so", "because", "but", "or"),
                     correctIndex = 0,
                     explanation = "Going to bed early is the RESULT of being tired \u2014 that needs so."
-                )
+                ),
+                icon = "\uD83D\uDD17"
             ),
             Topic(
                 id = "A2:countable-uncountable",
@@ -302,7 +451,8 @@ object GrammarCurriculum {
                     options = listOf("many", "much", "much of", "some"),
                     correctIndex = 0,
                     explanation = "Students can be counted one by one \u2014 so many."
-                )
+                ),
+                icon = "\uD83E\uDD64"
             )
         ))
 
@@ -335,7 +485,8 @@ object GrammarCurriculum {
                     ),
                     correctIndex = 0,
                     explanation = "\u201CSince 2017\u201D + \u201Chave lived\u201D means the living there continues now. \u201CIn 2017\u201D is a closed box in the past \u2192 past simple."
-                )
+                ),
+                icon = "\u2705"
             ),
             Topic(
                 id = "B1:gerunds-infinitives",
@@ -364,7 +515,8 @@ object GrammarCurriculum {
                     ),
                     correctIndex = 0,
                     explanation = "The first verb is the boss: avoid and finished demand -ing; want and hoped demand to. The tense doesn't matter."
-                )
+                ),
+                icon = "\u270D\uFE0F"
             ),
             Topic(
                 id = "B1:conditionals-1-2",
@@ -393,7 +545,8 @@ object GrammarCurriculum {
                     ),
                     correctIndex = 0,
                     explanation = "Wings and being a pro singer are imaginary \u2192 If + past, would. Rain tomorrow and exam results are real possibilities \u2192 If + present, will."
-                )
+                ),
+                icon = "\uD83C\uDF26\uFE0F"
             ),
             Topic(
                 id = "B1:modals",
@@ -422,7 +575,8 @@ object GrammarCurriculum {
                     ),
                     correctIndex = 0,
                     explanation = "Mustn't = prohibited. Don't have to = allowed but not necessary. Have to = required. Should = advice."
-                )
+                ),
+                icon = "\uD83C\uDFAB"
             ),
             Topic(
                 id = "B1:used-to",
@@ -451,7 +605,8 @@ object GrammarCurriculum {
                     ),
                     correctIndex = 0,
                     explanation = "\u201CUsed to\u201D always signals: true before, not true (or unknown) now. No exact past time \u2014 that's why there is no \u201CI used to see him yesterday\u201D."
-                )
+                ),
+                icon = "\uD83D\uDD70\uFE0F"
             ),
             Topic(
                 id = "B1:future-forms",
@@ -480,7 +635,8 @@ object GrammarCurriculum {
                     ),
                     correctIndex = 0,
                     explanation = "The milk news is new information, so the decision is born right then \u2192 will. An existing plan would use going to, a fixed appointment the present continuous."
-                )
+                ),
+                icon = "\uD83E\uDDED"
             ),
             Topic(
                 id = "B1:question-tags",
@@ -506,7 +662,8 @@ object GrammarCurriculum {
                     ),
                     correctIndex = 0,
                     explanation = "Statement is positive \u2192 negative tag; with no helper verb \u2192 borrow does; subject \u201Cshe\u201D \u2192 she. Positive \u2192 she works, tag \u2192 doesn't she."
-                )
+                ),
+                icon = "\u2757"
             ),
             Topic(
                 id = "B1:connectors",
@@ -535,7 +692,8 @@ object GrammarCurriculum {
                     ),
                     correctIndex = 0,
                     explanation = "\u201CSo\u201D points forward to the RESULT. \u201CBecause\u201D looks backward to the CAUSE. However/Although build contrast, not cause-effect."
-                )
+                ),
+                icon = "\uD83C\uDF09"
             ),
             Topic(
                 id = "B1:quantifiers",
@@ -557,7 +715,8 @@ object GrammarCurriculum {
                     options = listOf("much", "many", "few", "several"),
                     correctIndex = 0,
                     explanation = "Money is one mass, like water \u2014 no count \u2192 much. Many only joins things you can count: coins, bills."
-                )
+                ),
+                icon = "\uD83E\uDDEE"
             ),
             Topic(
                 id = "B1:prepositions",
@@ -579,7 +738,8 @@ object GrammarCurriculum {
                     options = listOf("for", "at", "of", "on"),
                     correctIndex = 0,
                     explanation = "Wait always carries \u201Cfor\u201D before the thing you wait for. The pair is fixed."
-                )
+                ),
+                icon = "\uD83D\uDCCC"
             ),
             Topic(
                 id = "B1:articles-deep",
@@ -601,7 +761,8 @@ object GrammarCurriculum {
                     options = listOf("(no word)", "The", "A", "One"),
                     correctIndex = 0,
                     explanation = "All villages in general \u2192 no word at all: \u201CVillages are noisy.\u201D The/A would point at special villages."
-                )
+                ),
+                icon = "\uD83C\uDD70\uFE0F"
             ),
             Topic(
                 id = "B1:present-perfect-continuous",
@@ -612,7 +773,18 @@ object GrammarCurriculum {
                     "She is tired because she has been working all day.",
                     "How long have you been waiting?"
                 ),
-                tip = "for + a length of time (for an hour), since + a starting point (since Monday)."
+                tip = "for + a length of time (for an hour), since + a starting point (since Monday).",
+                icon = "\u23F1\uFE0F",
+                discovery = Discovery(
+                    examples = listOf(
+                        "I have been learning English for two years.",
+                        "She has been working since morning.",
+                    ),
+                    question = "They ___ football for an hour. Which is right?",
+                    options = listOf("have been playing", "are playing", "play"),
+                    correctIndex = 0,
+                    explanation = "An action that started before and is still going: have been plus -ing."
+                )
             ),
             Topic(
                 id = "B1:stative-verbs",
@@ -623,7 +795,18 @@ object GrammarCurriculum {
                     "She wants a new phone.",
                     "This bag belongs to me."
                 ),
-                tip = "If you cannot watch it happen, it is a state \u2014 keep the verb simple."
+                tip = "If you cannot watch it happen, it is a state \u2014 keep the verb simple.",
+                icon = "\uD83E\uDDE0",
+                discovery = Discovery(
+                    examples = listOf(
+                        "I know the answer.",
+                        "I like this song.",
+                    ),
+                    question = "Which sentence is correct?",
+                    options = listOf("I understand you.", "I am understanding you.", "I am know you."),
+                    correctIndex = 0,
+                    explanation = "Know, like and understand are states, so they have no -ing form."
+                )
             ),
             Topic(
                 id = "B1:subject-verb-agreement",
@@ -645,7 +828,8 @@ object GrammarCurriculum {
                     options = listOf("The box of chocolates are empty.", "The box of chocolates is empty.", "The box of chocolates were empty.", "The box of chocolates be empty."),
                     correctIndex = 1,
                     explanation = "The subject is \u201Cthe box\u201D (singular). \u201Cof chocolates\u201D is just extra information \u2014 the verb matches the box: is."
-                )
+                ),
+                icon = "\uD83C\uDFAF"
             ),
             Topic(
                 id = "B1:past-perfect",
@@ -667,7 +851,8 @@ object GrammarCurriculum {
                     options = listOf("The film started when we arrived.", "The film had started when we arrived.", "The film has started when we arrived.", "The film was started when we arrived."),
                     correctIndex = 1,
                     explanation = "The starting was earlier than the arriving \u2014 the earlier past action takes had + third form."
-                )
+                ),
+                icon = "\u23EE\uFE0F"
             )
 ,
             Topic(
@@ -689,7 +874,8 @@ object GrammarCurriculum {
                     options = listOf("such a", "so", "such", "so a"),
                     correctIndex = 0,
                     explanation = "Film is a singular countable noun, so it needs such a + adjective + film."
-                )
+                ),
+                icon = "\u26A1\uFE0F"
             ),
             Topic(
                 id = "B1:lend-borrow",
@@ -711,7 +897,8 @@ object GrammarCurriculum {
                     options = listOf("Can you lend me your pen?", "Can you borrow me your pen?", "Can you borrow to me your pen?", "Can you owe me your pen?"),
                     correctIndex = 0,
                     explanation = "The pen travels to you, so the owner lends it \u2014 you borrow it from them."
-                )
+                ),
+                icon = "\uD83E\uDD32"
             )
         ))
 
@@ -743,7 +930,8 @@ object GrammarCurriculum {
                     ),
                     correctIndex = 0,
                     explanation = "Two past moments: her eating, then my arrival. English marks the earlier one with had + the after-have form (eaten, seen) \u2014 the earlier action, the flashback."
-                )
+                ),
+                icon = "\uD83D\uDCD6"
             ),
             Topic(
                 id = "B2:reported-speech",
@@ -772,7 +960,8 @@ object GrammarCurriculum {
                     ),
                     correctIndex = 0,
                     explanation = "will\u2192would, I\u2192he/she, tomorrow\u2192the next day. All three shift together because you're describing the world from a later point of view."
-                )
+                ),
+                icon = "\uD83D\uDCAC"
             ),
             Topic(
                 id = "B2:passive",
@@ -801,7 +990,8 @@ object GrammarCurriculum {
                     ),
                     correctIndex = 0,
                     explanation = "\u201Chave + object + the after-have form\u201D (have the kitchen painted) means you arranged and (usually) paid for the service \u2014 perfect for mechanics, painters, hairdressers."
-                )
+                ),
+                icon = "\uD83D\uDD04"
             ),
             Topic(
                 id = "B2:relative-clauses",
@@ -830,7 +1020,8 @@ object GrammarCurriculum {
                     ),
                     correctIndex = 0,
                     explanation = "Commas = brackets around extra news. \u201CMy brother is a chef\u201D still stands alone. No commas = we NEED the clause to know which brother/film."
-                )
+                ),
+                icon = "\uD83E\uDDE9"
             ),
             Topic(
                 id = "B2:future-perfect",
@@ -859,7 +1050,8 @@ object GrammarCurriculum {
                     ),
                     correctIndex = 0,
                     explanation = "\u201CBy 2030\u201D = deadline; finished from the future's point of view \u2192 will have finished. Sentences 2-3 paint an action in mid-air \u2192 will be + -ing."
-                )
+                ),
+                icon = "\uD83D\uDE80"
             ),
             Topic(
                 id = "B2:modals-deduction",
@@ -888,7 +1080,8 @@ object GrammarCurriculum {
                     ),
                     correctIndex = 0,
                     explanation = "Can't = \u201Cimpossible, the evidence says no\u201D. Mustn't kills permission, not logic. Might = maybe; must = almost certain yes."
-                )
+                ),
+                icon = "\uD83D\uDD0D"
             ),
             Topic(
                 id = "B2:unreal-past",
@@ -917,7 +1110,8 @@ object GrammarCurriculum {
                     ),
                     correctIndex = 0,
                     explanation = "Past perfect (had bought) reaches back to a finished chance. Past simple (had, could) repaints the present; wish + would complains about others' habits."
-                )
+                ),
+                icon = "\uD83D\uDCAD"
             ),
             Topic(
                 id = "B2:conditionals-advanced",
@@ -946,7 +1140,8 @@ object GrammarCurriculum {
                     ),
                     correctIndex = 0,
                     explanation = "You pack the spare key now as insurance (in case). If you lose the first one, you take the spare only afterwards. in case = pre-empt, if = react."
-                )
+                ),
+                icon = "\uD83E\uDDEA"
             ),
             Topic(
                 id = "B2:phrasal-verbs",
@@ -968,7 +1163,8 @@ object GrammarCurriculum {
                     options = listOf("Don\u2019t give up it.", "Don\u2019t give it up.", "Don\u2019t it give up.", "Don\u2019t up give it."),
                     correctIndex = 1,
                     explanation = "With it/them, the small word jumps after the object: give it up. With full nouns it stays: give up smoking."
-                )
+                ),
+                icon = "\uD83D\uDEE0\uFE0F"
             ),
             Topic(
                 id = "B2:collocations",
@@ -979,7 +1175,18 @@ object GrammarCurriculum {
                     "She took a photo of the sunset.",
                     "Can you do me a favour?"
                 ),
-                tip = "When you learn a new noun, learn its verb with it: make a mistake, do homework, take a break."
+                tip = "When you learn a new noun, learn its verb with it: make a mistake, do homework, take a break.",
+                icon = "\uD83E\uDDF2",
+                discovery = Discovery(
+                    examples = listOf(
+                        "make a decision",
+                        "do homework",
+                    ),
+                    question = "Can you ___ me a favour? Which is right?",
+                    options = listOf("do", "make", "give"),
+                    correctIndex = 0,
+                    explanation = "Fixed word pairs: we say do a favour, not make a favour."
+                )
             )
         ))
         put(Level.C1, listOf(
@@ -992,7 +1199,18 @@ object GrammarCurriculum {
                     "Hardly had I arrived home when it started to rain.",
                     "Not only was he late, he also forgot the tickets."
                 ),
-                tip = "The helper verb moves in front of the subject: \u201CNever I have seen\u201D is wrong; \u201CNever have I seen\u201D is right."
+                tip = "The helper verb moves in front of the subject: \u201CNever I have seen\u201D is wrong; \u201CNever have I seen\u201D is right.",
+                icon = "\uD83D\uDE43",
+                discovery = Discovery(
+                    examples = listOf(
+                        "Never have I seen such a mess.",
+                        "Rarely does she complain.",
+                    ),
+                    question = "___ had we left when it started to rain.",
+                    options = listOf("Hardly", "Hardly ever we", "We hardly"),
+                    correctIndex = 0,
+                    explanation = "After hardly/never/rarely at the front, the verb comes before the subject."
+                )
             ),
             Topic(
                 id = "C1:third-mixed",
@@ -1003,7 +1221,18 @@ object GrammarCurriculum {
                     "Had I known, I would have come earlier.",
                     "If she had saved money then, she would be comfortable now."
                 ),
-                tip = "Check the time of each half: past condition + present result needs no \u201Chave\u201D in the main clause."
+                tip = "Check the time of each half: past condition + present result needs no \u201Chave\u201D in the main clause.",
+                icon = "\uD83C\uDFAD",
+                discovery = Discovery(
+                    examples = listOf(
+                        "If I had studied, I would have passed.",
+                        "If I had taken the map, we would be there now.",
+                    ),
+                    question = "If I had slept more, I ___ tired now.",
+                    options = listOf("wouldn't be", "wouldn't have been", "won't be"),
+                    correctIndex = 0,
+                    explanation = "Past cause (had slept), present result (would not be now)."
+                )
             ),
             Topic(
                 id = "C1:cleft",
@@ -1014,7 +1243,18 @@ object GrammarCurriculum {
                     "It was money that motivated him, not passion.",
                     "The reason why she left was the constant noise."
                 ),
-                tip = "In \u201CIt was\u2026 that\u2026\u201D clefts, don't replace that with where: \u201CIt was this morning that we met.\u201D"
+                tip = "In \u201CIt was\u2026 that\u2026\u201D clefts, don't replace that with where: \u201CIt was this morning that we met.\u201D",
+                icon = "\uD83D\uDD26",
+                discovery = Discovery(
+                    examples = listOf(
+                        "It was Anna who called.",
+                        "What I need is time.",
+                    ),
+                    question = "___ who broke the window. Which is right?",
+                    options = listOf("It was Tom", "Tom was it", "There was Tom"),
+                    correctIndex = 0,
+                    explanation = "It is/was plus the person plus who/that puts the focus on them."
+                )
             ),
             Topic(
                 id = "C1:participle-clauses",
@@ -1025,7 +1265,18 @@ object GrammarCurriculum {
                     "The man standing by the window is my uncle.",
                     "Built in 1990, the bridge is now under repair."
                 ),
-                tip = "The participle's subject must match the main clause subject \u2014 \u201CWalking down the street, the trees\u2026\u201D wrongly says the trees were walking."
+                tip = "The participle's subject must match the main clause subject \u2014 \u201CWalking down the street, the trees\u2026\u201D wrongly says the trees were walking.",
+                icon = "\u2728",
+                discovery = Discovery(
+                    examples = listOf(
+                        "Walking home, I saw an accident.",
+                        "Written in 1920, the book is still popular.",
+                    ),
+                    question = "___ the address, I got lost.",
+                    options = listOf("Not knowing", "Not known", "Didn't know"),
+                    correctIndex = 0,
+                    explanation = "Two actions with the same person: the first verb can become -ing."
+                )
             ),
             Topic(
                 id = "C1:verb-patterns",
@@ -1036,7 +1287,18 @@ object GrammarCurriculum {
                     "She insisted on paying for dinner.",
                     "Nothing can prevent us from trying."
                 ),
-                tip = "Learn the whole chain as one block: accuse of, insist on, prevent from \u2014 the next verb always ends in -ing."
+                tip = "Learn the whole chain as one block: accuse of, insist on, prevent from \u2014 the next verb always ends in -ing.",
+                icon = "\uD83E\uDDEC",
+                discovery = Discovery(
+                    examples = listOf(
+                        "I enjoy reading.",
+                        "I decided to leave.",
+                    ),
+                    question = "She avoids ___ at night. Which is right?",
+                    options = listOf("eating", "to eat", "eat"),
+                    correctIndex = 0,
+                    explanation = "Some verbs take -ing (enjoy, avoid), others take to (decide, hope)."
+                )
             ),
             Topic(
                 id = "C1:ellipsis",
@@ -1047,7 +1309,18 @@ object GrammarCurriculum {
                     "\"I haven't finished.\" \u2014 Neither have I.",
                     "Will it rain? \u2014 I hope not."
                 ),
-                tip = "Agreeing with a positive: so + helper + subject. Agreeing with a negative: neither + helper + subject."
+                tip = "Agreeing with a positive: so + helper + subject. Agreeing with a negative: neither + helper + subject.",
+                icon = "\u23ED\uFE0F",
+                discovery = Discovery(
+                    examples = listOf(
+                        "I can come, and she can too.",
+                        "Are you ready? - I think so.",
+                    ),
+                    question = "I love coffee. Which short answer agrees?",
+                    options = listOf("So do I.", "So I do.", "Also I love."),
+                    correctIndex = 0,
+                    explanation = "To agree, use so + helper + I. No need to repeat the whole sentence."
+                )
             ),
             Topic(
                 id = "C1:discourse-linkers",
@@ -1058,7 +1331,18 @@ object GrammarCurriculum {
                     "The odds were low; nonetheless, she tried.",
                     "Prices rose; consequently, sales fell."
                 ),
-                tip = "Swap them into a sentence you already know: but = nonetheless, so = consequently."
+                tip = "Swap them into a sentence you already know: but = nonetheless, so = consequently.",
+                icon = "\uD83C\uDF10",
+                discovery = Discovery(
+                    examples = listOf(
+                        "However, we arrived on time.",
+                        "Therefore, we stayed home.",
+                    ),
+                    question = "It was raining. ___, we went out.",
+                    options = listOf("Nevertheless", "Because", "So that"),
+                    correctIndex = 0,
+                    explanation = "Nevertheless means despite that - it links two surprising facts."
+                )
             ),
             Topic(
                 id = "C1:hedging",
@@ -1069,7 +1353,18 @@ object GrammarCurriculum {
                     "Prices tend to rise in winter.",
                     "The effect is somewhat stronger for beginners."
                 ),
-                tip = "In essays, trade always/never/obviously for often/likely/in many cases."
+                tip = "In essays, trade always/never/obviously for often/likely/in many cases.",
+                icon = "\uD83D\uDEE1\uFE0F",
+                discovery = Discovery(
+                    examples = listOf(
+                        "The results seem to suggest a link.",
+                        "This may indicate a change.",
+                    ),
+                    question = "Which claim sounds careful and academic?",
+                    options = listOf("The findings appear to support this.", "The findings totally support this!!", "Everyone knows this is true."),
+                    correctIndex = 0,
+                    explanation = "Careful writing softens claims: appears to, may, tends to."
+                )
             ),
             Topic(
                 id = "C1:nominalization",
@@ -1080,7 +1375,18 @@ object GrammarCurriculum {
                     "The failure of the engine delayed the launch.",
                     "The analysis of the samples took hours."
                 ),
-                tip = "Nominalize to link ideas tightly; keep normal verbs when you want energy and people."
+                tip = "Nominalize to link ideas tightly; keep normal verbs when you want energy and people.",
+                icon = "\uD83C\uDFDB\uFE0F",
+                discovery = Discovery(
+                    examples = listOf(
+                        "They decided quickly - their quick decision.",
+                        "The prices increased - the increase in prices.",
+                    ),
+                    question = "Which is the noun form of 'explain'?",
+                    options = listOf("explanation", "explainly", "explainness"),
+                    correctIndex = 0,
+                    explanation = "Formal writing turns verbs into nouns: explain becomes explanation."
+                )
             )
         ))
     }

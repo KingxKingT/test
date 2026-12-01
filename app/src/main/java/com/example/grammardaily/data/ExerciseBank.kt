@@ -65,7 +65,7 @@ object ExerciseBank {
         "A1:be" to Pair("They is very happy today.", "They are very happy today."),
         "A1:present-simple" to Pair("My brother work in a bank.", "My brother works in a bank."),
         "A1:articles" to Pair("She is a engineer and he is a artist.", "She is an engineer and he is an artist."),
-        "A1:plurals-there" to Pair("There are a big park near my house.", "There is a big park near my house."),
+        "A1:plurals-there" to Pair("There is two cats in the garden.", "There are two cats in the garden."),
         "A2:present-continuous" to Pair("I am knowing the answer.", "I know the answer."),
         "A2:past-simple" to Pair("Did you went to the party?", "Did you go to the party?"),
         "A2:comparatives" to Pair("This bag is more heavy than that one.", "This bag is heavier than that one."),
@@ -76,7 +76,7 @@ object ExerciseBank {
         "B1:modals" to Pair("You should to visit your grandmother.", "You should visit your grandmother."),
         "B1:used-to" to Pair("She use to dance every weekend.", "She used to dance every weekend."),
         "B1:future-forms" to Pair("I will to help you tomorrow.", "I will help you tomorrow."),
-        "B1:question-tags" to Pair("You are tired, isn\u2019t it?", "You are tired, aren\u2019t you?"),
+        "B1:question-tags" to Pair("She works here, does she?", "She works here, doesn\u2019t she?"),
         "B1:connectors" to Pair("Despite it was raining, we walked to school.", "Although it was raining, we walked to school."),
         "B2:past-narrative" to Pair("I cooked dinner when the lights was going out.", "I was cooking dinner when the lights went out."),
         "B2:reported-speech" to Pair("She said me that she would call.", "She told me that she would call."),
@@ -96,7 +96,7 @@ object ExerciseBank {
         "B2:phrasal-verbs" to Pair("Please turn off it.", "Please turn it off."),
         "A2:past-continuous" to Pair("She was watch TV when I arrived.", "She was watching TV when I arrived."),
         "A2:will-future" to Pair("We will to visit grandma on Sunday.", "We will visit grandma on Sunday."),
-        "B1:present-perfect-continuous" to Pair("I am learning English since two years.", "I have been learning English for two years."),
+        "B1:present-perfect-continuous" to Pair("He is waiting here since morning.", "He has been waiting here since morning."),
         "C1:verb-patterns" to Pair("They accused him for stealing the money.", "They accused him of stealing the money."),
         "C1:ellipsis" to Pair("I love jazz, and my wife loves too.", "I love jazz, and so does my wife."),
         "C1:discourse-linkers" to Pair("The trial was small; therefore, the results were promising.", "The trial was small; nonetheless, the results were promising."),
@@ -111,12 +111,12 @@ object ExerciseBank {
         "A2:prepositions-time" to Pair("I will visit you in Saturday morning.", "I will visit you on Saturday morning."),
         "A2:adverbs-frequency" to Pair("I drink always coffee in the morning.", "I always drink coffee in the morning."),
         "A2:too-enough" to Pair("The flat is not enough big for us.", "The flat is not big enough for us."),
-        "B1:past-perfect" to Pair("When we arrived, the film already started.", "When we arrived, the film had already started."),
+        "B1:past-perfect" to Pair("The train left before we reached the station.", "The train had left before we reached the station."),
         "A1:imperatives" to Pair("You close the window, please.", "Close the window, please."),
         "A1:possessives" to Pair("This is the car of my father.", "This is my father's car."),
         "A2:conjunctions" to Pair("I was tired because I went to bed early.", "I was tired, so I went to bed early."),
-        "A2:countable-uncountable" to Pair("How much brothers do you have?", "How many brothers do you have?"),
-        "B1:so-such" to Pair("It was so good film.", "It was such a good film."),
+        "A2:countable-uncountable" to Pair("I need some informations about the course.", "I need some information about the course."),
+        "B1:so-such" to Pair("They were so nice people.", "They were such nice people."),
         "B1:lend-borrow" to Pair("Can you borrow me your phone?", "Can you lend me your phone?"),
     )
 
@@ -128,7 +128,7 @@ object ExerciseBank {
             "As I was tired, I went to bed early.",
             "I went to bed early because I was tired."
         ),
-        "B1:past-perfect" to listOf("When we arrived, the film already had started.")
+        "B1:past-perfect" to listOf("The train already had left before we reached the station.")
     )
 
     /** Other word orders that build the same correct sentence. */

@@ -57,6 +57,7 @@ import com.example.grammardaily.data.ExerciseResult
 import com.example.grammardaily.data.Placement
 import com.example.grammardaily.data.PlacementResult
 import com.example.grammardaily.data.ProgressStore
+import com.example.grammardaily.data.Rules
 import com.example.grammardaily.data.Topic
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -655,12 +656,32 @@ fun ExerciseRunner(
                             color = MaterialTheme.colorScheme.onSecondaryContainer
                         )
                         topics.take(3).forEach { t ->
+                            val rule = Rules.forTopic(t.id)
                             Text(
-                                text = "\u2022 " + t.title + " \u2014 " +
-                                    t.explanation.take(110).substringBeforeLast(" ") + "\u2026",
-                                style = MaterialTheme.typography.bodySmall,
+                                text = "\u2022 " + t.title,
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer
                             )
+                            if (rule != null) {
+                                Text(
+                                    text = "\uD83D\uDCCC Remember: " + rule.short,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                                )
+                                Text(
+                                    text = rule.pattern,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.75f)
+                                )
+                                rule.examples.firstOrNull()?.let { ex ->
+                                    Text(
+                                        text = "Example: " + ex.replace("**", ""),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.85f)
+                                    )
+                                }
+                            }
                         }
                     }
                 }

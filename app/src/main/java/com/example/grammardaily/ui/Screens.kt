@@ -408,7 +408,7 @@ fun HomeScreen(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Text(
-                                            text = t.title,
+                                            text = if (t.icon.isNotBlank()) t.icon + "  " + t.title else t.title,
                                             modifier = Modifier.weight(1f),
                                             style = MaterialTheme.typography.bodyMedium
                                         )
@@ -471,7 +471,7 @@ fun HomeScreen(
                                                     else MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                         Text(
-                                            text = t.title,
+                                            text = if (t.icon.isNotBlank()) t.icon + "  " + t.title else t.title,
                                             modifier = Modifier.weight(1f),
                                             style = MaterialTheme.typography.bodyMedium,
                                             fontWeight = if (done || isToday) FontWeight.Bold else FontWeight.Normal,
@@ -1046,7 +1046,7 @@ fun LessonScreen(
     ) {
         TextButton(onClick = onExit) { Text("\u2190 Back") }
         Text(
-            text = topic.title,
+            text = if (topic.icon.isNotBlank()) topic.icon + "  " + topic.title else topic.title,
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold
         )

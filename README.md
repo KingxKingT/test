@@ -121,6 +121,12 @@ cloud API key (Kilo, cheapllm.shop, etc.) the cloud AI arbitrates close near-mis
 hard local rule rejecting them; and typed/type/listen exercises work with plain exact-match even
 when **no** AI is configured at all.
 
+**Understand, don't memorize (Build 28).** Every one of the 56 lessons now opens with a
+"Notice" step (a small real-life contrast the learner answers before seeing the rule), each
+lesson carries a small pictogram in the path and lesson header, the 6 fix-the-mistake
+exercises that reused the taught sentence were replaced with fresh ones, and every practice
+round now ends with a "Remember" card: the plain-words rule, the pattern, and one example.
+
 ## Tech
 
 - Kotlin + Jetpack Compose (Material 3), single Activity
