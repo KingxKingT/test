@@ -59,6 +59,7 @@ data class Exercise(
     val accepted: List<String> = emptyList(),
     val words: List<String> = emptyList(),
     val answer: String = "",
+    val alts: List<String> = emptyList(),
     val explanation: String = "",
     val hint: String = ""
 )

@@ -320,14 +320,19 @@ object AiJudge {
         val input = ExerciseEngine.normalize(given)
         if (input.isBlank()) return null
 
-        if (ExerciseEngine.closeEnough(given, exercise.answer)) {
+        val allTargets = listOf(exercise.answer) + exercise.alts
+
+        if (allTargets.any { it.isNotBlank() && ExerciseEngine.closeEnough(given, it) }) {
             return JudgeResult(true, "Exact match.", false)
         }
 
         val givenTokens = tokens(given)
         val answerTokens = tokens(exercise.answer)
 
-        if (multiset(givenTokens) == multiset(answerTokens) && givenTokens.isNotEmpty()) {
+        if (allTargets.any { t ->
+                val tTok = tokens(t)
+                tTok.isNotEmpty() && multiset(givenTokens) == multiset(tTok)
+            } && givenTokens.isNotEmpty()) {
             return JudgeResult(true, "Same words, different order \u2014 the grammar pieces are all there.", false)
         }
 
@@ -460,8 +465,12 @@ object AiJudge {
         heuristic(context, exercise, given)?.let { return it }
 
         // Clear, provably wrong answers are settled locally \u2014 the small
-        // on-device model never gets to accept them.
-        if (Feedback.deterministicallyWrong(exercise, given)) {
+        // on-device model never gets to accept them. When a cloud key is set,
+        // TYPE/FIX near-misses go to the cloud instead of being rejected here.
+        val cloudUsable = CloudAi.usableNow(context)
+        if (Feedback.deterministicallyWrong(exercise, given) &&
+            (exercise.kind == ExKind.LISTEN || !cloudUsable)
+        ) {
             return JudgeResult(false, "", false)
         }
 
@@ -543,6 +552,8 @@ object AiJudge {
             append("Student answer: ").append(given.trim()).append("\n")
             append("Does the student answer complete the task with correct grammar, ")
             append("even if the wording is different? ")
+            append("Accept any wording a good English teacher would accept with the same meaning. ")
+            append("Answer NO only when the grammar is really wrong or the meaning changed. ")
             append("Reply with exactly one word: YES or NO.")
         }
         var raw: String? = null
@@ -570,7 +581,7 @@ object AiJudge {
             else -> "NO"
         }
         val localMatch = exercise.kind != ExKind.WRITE &&
-            ExerciseEngine.closeEnough(given.trim(), target)
+            (listOf(target) + exercise.alts).any { ExerciseEngine.closeEnough(given.trim(), it) }
         return when {
             verdictWord == "YES" -> JudgeResult(true, "Laya accepted your answer.", true)
             verdictWord == null && localMatch -> JudgeResult(

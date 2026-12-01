@@ -119,4 +119,20 @@ object ExerciseBank {
         "B1:so-such" to Pair("It was so good film.", "It was such a good film."),
         "B1:lend-borrow" to Pair("Can you borrow me your phone?", "Can you lend me your phone?"),
     )
+
+    /** A second wording that is just as correct as the canonical fix. */
+    val fixAlts: Map<String, List<String>> = mapOf(
+        "A1:pronouns" to listOf("She loves him."),
+        "A1:imperatives" to listOf("Please close the window."),
+        "A2:conjunctions" to listOf(
+            "As I was tired, I went to bed early.",
+            "I went to bed early because I was tired."
+        ),
+        "B1:past-perfect" to listOf("When we arrived, the film already had started.")
+    )
+
+    /** Other word orders that build the same correct sentence. */
+    val reorderAlts: Map<String, List<String>> = mapOf(
+        "A1:pronouns" to listOf("Yesterday she called me after the meeting")
+    )
 }

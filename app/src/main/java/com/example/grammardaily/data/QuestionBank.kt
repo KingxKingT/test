@@ -1283,7 +1283,7 @@ object QuestionBank {
             "Cars can be counted \u2014 many.",
             "count it \u2192 many"),
         QuizQuestion("A2:countable-uncountable", "She gave me some good ___.",
-            listOf("advice", "advices", "advices.", "advises"), 0,
+            listOf("advice", "advices", "a advice", "advises"), 0,
             "Advice is uncountable \u2014 it never takes -s.",
             "advice stays singular"),
         QuizQuestion("A2:countable-uncountable", "Is there ___ milk in the fridge?",

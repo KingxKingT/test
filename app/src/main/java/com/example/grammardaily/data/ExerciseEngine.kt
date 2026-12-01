@@ -78,6 +78,7 @@ object ExerciseEngine {
                     prompt = "Type the missing word or words",
                     sentence = q.question,
                     accepted = listOf(q.options[q.correctIndex]),
+                    answer = q.options[q.correctIndex],
                     explanation = q.explanation,
                     hint = q.hint
                 )
@@ -101,6 +102,7 @@ object ExerciseEngine {
             prompt = "Tap the words to build the sentence",
             words = scrambled,
             answer = sentence,
+            alts = ExerciseBank.reorderAlts[topicId].orEmpty(),
             explanation = "",
             hint = ""
         )
@@ -114,6 +116,8 @@ object ExerciseEngine {
             prompt = "Fix the mistake \u2014 type the whole sentence again, corrected",
             sentence = pair.first,
             accepted = listOf(pair.second),
+            answer = pair.second,
+            alts = ExerciseBank.fixAlts[topicId].orEmpty(),
             explanation = "",
             hint = ""
         )
@@ -144,6 +148,7 @@ object ExerciseEngine {
                 prompt = "Listen and type what you hear",
                 sentence = sentence,
                 accepted = listOf(sentence),
+                answer = sentence,
                 explanation = "",
                 hint = "This sentence practices the lesson\u2019s pattern."
             )

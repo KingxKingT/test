@@ -268,7 +268,8 @@ fun ExerciseItem(
                     Button(
                         onClick = {
                             val built = placedIdx.joinToString(" ") { exercise.words[it] }
-                            val ok = ExerciseEngine.closeEnough(built, exercise.answer)
+                            val ok = ExerciseEngine.closeEnough(built, exercise.answer) ||
+                                exercise.alts.any { ExerciseEngine.closeEnough(built, it) }
                             if (ok || attempts > 0) {
                                 checked = true
                                 wasCorrect = ok

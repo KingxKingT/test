@@ -114,6 +114,13 @@ path), smooth **tab transition animations**, a **celebration screen** when a pra
 ends (scale-in score, perfect-round callout), and a warm green **Material 3 theme** with
 full dark-mode support.
 
+**Fairer answer checking (Build 27).** Sometimes more than one answer is right, and the app now
+knows that: fix-the-mistake and reorder exercises carry a list of alternate correct wordings
+(`fixAlts` / `reorderAlts`) that are accepted exactly like the canonical answer; when you paste a
+cloud API key (Kilo, cheapllm.shop, etc.) the cloud AI arbitrates close near-misses instead of the
+hard local rule rejecting them; and typed/type/listen exercises work with plain exact-match even
+when **no** AI is configured at all.
+
 ## Tech
 
 - Kotlin + Jetpack Compose (Material 3), single Activity
