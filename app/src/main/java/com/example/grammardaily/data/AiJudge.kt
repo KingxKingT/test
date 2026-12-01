@@ -299,9 +299,7 @@ object AiJudge {
     }
 
     private fun tokens(text: String): List<String> =
-        ExerciseEngine.normalize(text)
-            .split(" ")
-            .filter { it.isNotBlank() }
+        ExerciseEngine.tokensOf(text)
 
     private fun multiset(words: List<String>): Map<String, Int> =
         words.groupingBy { it }.eachCount()

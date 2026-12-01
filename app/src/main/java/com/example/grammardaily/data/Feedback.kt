@@ -9,7 +9,7 @@ package com.example.grammardaily.data
 object Feedback {
 
     private fun tokens(s: String): List<String> =
-        ExerciseEngine.normalize(s).split(" ").filter { it.isNotBlank() }
+        ExerciseEngine.tokensOf(s)
 
     /**
      * What exactly is wrong with this answer, in one short line, or null when

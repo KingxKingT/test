@@ -27,7 +27,6 @@ object ProgressStore {
     private const val KEY_LEVEL = "level_index"
     private const val KEY_BOXES = "topic_boxes"
     private const val KEY_DUE = "topic_due"
-    private const val KEY_MASTERED = "mastered_topics"
     private const val KEY_LESSON_DATE = "lesson_date"
     private const val KEY_LESSON_TOPIC = "lesson_topic_id"
     private const val KEY_STREAK = "streak_days"
@@ -94,7 +93,6 @@ object ProgressStore {
             .putInt(KEY_LEVEL, level.ordinal)
             .remove(KEY_BOXES)
             .remove(KEY_DUE)
-            .remove(KEY_MASTERED)
             .remove(KEY_LESSON_DATE)
             .remove(KEY_LESSON_TOPIC)
             .apply()
@@ -104,7 +102,7 @@ object ProgressStore {
         val p = prefs(context)
         val today = LocalDate.now()
         val boxes = readBoxes(p).toMutableMap()
-        boxes[topicId] = 1
+        boxes[topicId] = maxOf(boxes[topicId] ?: 0, 1)
         val due = readDue(p).toMutableMap()
         due[topicId] = today.plusDays(1)
         applyStreak(p, today)
@@ -116,18 +114,13 @@ object ProgressStore {
             .apply()
     }
 
-    fun markReviewCorrect(context: Context, topicId: String): Boolean {
+    fun markReviewCorrect(context: Context, topicId: String) {
         val p = prefs(context)
+        // Mastery is derived from the box count everywhere \u2014 no second list to drift.
         val boxes = readBoxes(p).toMutableMap()
         val newBox = (boxes[topicId] ?: 0) + 1
         boxes[topicId] = newBox
         val due = readDue(p).toMutableMap()
-        val mastered = p.getStringSet(KEY_MASTERED, emptySet())?.toSet() ?: emptySet()
-        var becameMastered = false
-        if (newBox == MASTERY_BOX) {
-            p.edit().putStringSet(KEY_MASTERED, mastered + topicId).apply()
-            becameMastered = true
-        }
         due[topicId] = LocalDate.now().plusDays(REVIEW_INTERVALS[newBox] ?: 14L)
         val today = LocalDate.now()
         applyStreak(p, today)
@@ -135,7 +128,6 @@ object ProgressStore {
             .putStringSet(KEY_BOXES, boxes.map { "${it.key}:${it.value}" }.toSet())
             .putStringSet(KEY_DUE, due.map { "${it.key}:${it.value}" }.toSet())
             .apply()
-        return becameMastered
     }
 
     fun recordStreakOnly(context: Context) {
@@ -174,9 +166,9 @@ object ProgressStore {
         var earned = p.getInt(KEY_FREEZE_EARN, 0)
         if (last != today) {
             earned += 1
-            if (earned >= 5 && freezes < 1) {
-                freezes += 1
+            if (earned >= 5) {
                 earned = 0
+                if (freezes < 1) freezes += 1
             }
         }
         p.edit()
@@ -331,9 +323,10 @@ object ProgressStore {
             if (parts.size != 3) return@forEach
             val day = runCatching { LocalDate.parse(parts[0]) }.getOrNull() ?: return@forEach
             val ok = parts[2].toIntOrNull() ?: return@forEach
+            if (day < cutoff) return@forEach
             answered += 1
             if (ok == 1) correct += 1
-            if (ok == 0 && day >= cutoff) {
+            if (ok == 0) {
                 val family = TopicFamily.familyOf(parts[1])
                 familyWrong[family] = (familyWrong[family] ?: 0) + 1
             }

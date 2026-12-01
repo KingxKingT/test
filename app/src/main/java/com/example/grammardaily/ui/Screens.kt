@@ -482,9 +482,10 @@ fun HomeScreen(
                                 if (text != null) ProgressStore.importJson(context, text) else false
                             }.getOrDefault(false)
                             kotlinx.coroutines.withContext(Dispatchers.Main) {
-                                backupMsg = if (ok)
+                                backupMsg = if (ok) {
+                                    state = ProgressStore.readState(context)
                                     "Restored \u2014 your streak, level, and lessons are back."
-                                else "That file could not be read as a Grammar Daily backup."
+                                } else "That file could not be read as a Grammar Daily backup."
                             }
                         }
                     }
@@ -870,7 +871,7 @@ fun LessonScreen(
         }
 
         if (ruleUnlocked) {
-            val tryExercise = remember(topic.id) { ExerciseEngine.tryExercise(topic.id) }
+            val tryExercise = remember(topic.id) { ExerciseEngine.tryExercise(topic.id, skipFirst = true) }
             var tryDone by remember(topic.id) { mutableStateOf(tryExercise == null) }
             if (tryExercise != null && !tryDone) {
                 Text(
@@ -1109,11 +1110,11 @@ fun ReviewScreen(
     }
 
     if (exercise == null) {
-        val next = topicIndex + 1
-        if (next >= topics.size) {
-            done = true
-        } else {
-            topicIndex = next
+        // No exercise can be built for this topic \u2014 skip it from an effect,
+        // never by writing state during composition.
+        LaunchedEffect(topicIndex, attempt) {
+            val next = topicIndex + 1
+            if (next >= topics.size) done = true else topicIndex = next
         }
         return
     }

@@ -415,7 +415,7 @@ fun ExerciseItem(
 
         if (checked) {
             val shownCorrect = when (exercise.kind) {
-                ExKind.MCQ -> exercise.options[exercise.correctIndex]
+                ExKind.MCQ -> exercise.options.getOrNull(exercise.correctIndex) ?: target
                 ExKind.REORDER -> exercise.answer
                 else -> target
             }
@@ -557,7 +557,12 @@ fun ExerciseRunner(
     val results = remember(exercises) { mutableStateOf(listOf<ExerciseResult>()) }
 
     if (exercises.isEmpty()) {
-        Text(text = "Nothing to practice yet.", modifier = Modifier.padding(20.dp))
+        Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
+            Text(text = "Nothing to practice yet.")
+            if (onExit != null) {
+                TextButton(onClick = onExit) { Text("\u2190 Back") }
+            }
+        }
         return
     }
 

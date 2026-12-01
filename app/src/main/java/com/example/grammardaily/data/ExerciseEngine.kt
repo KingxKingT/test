@@ -27,9 +27,31 @@ object ExerciseEngine {
         return dp[a.length][b.length]
     }
 
+    /** did not <-> didn't, cannot <-> can't, ... — so the same words always compare equal. */
+    private val contractions = mapOf(
+        "don't" to "do not", "doesn't" to "does not", "didn't" to "did not",
+        "isn't" to "is not", "aren't" to "are not", "wasn't" to "was not",
+        "weren't" to "were not", "won't" to "will not", "can't" to "cannot",
+        "wouldn't" to "would not", "shouldn't" to "should not",
+        "couldn't" to "could not", "mustn't" to "must not",
+        "hasn't" to "has not", "haven't" to "have not", "hadn't" to "had not",
+        "i'm" to "i am", "i've" to "i have", "i'll" to "i will", "i'd" to "i would",
+        "you're" to "you are", "you've" to "you have", "you'll" to "you will", "you'd" to "you would",
+        "we're" to "we are", "we've" to "we have", "we'll" to "we will", "we'd" to "we would",
+        "they're" to "they are", "they've" to "they have", "they'll" to "they will", "they'd" to "they would",
+        "it's" to "it is", "that's" to "that is", "there's" to "there is",
+        "what's" to "what is", "who's" to "who is", "let's" to "let us"
+    )
+
+    fun expandContractions(s: String): String =
+        s.split(" ").joinToString(" ") { contractions[it] ?: it }
+
+    fun tokensOf(s: String): List<String> =
+        expandContractions(normalize(s)).split(" ").filter { it.isNotBlank() }
+
     fun closeEnough(given: String, target: String): Boolean {
-        val g = normalize(given)
-        val t = normalize(target)
+        val g = expandContractions(normalize(given))
+        val t = expandContractions(normalize(target))
         if (g == t) return true
         return g.length >= 5 && levenshtein(g, t) <= 1
     }
@@ -127,10 +149,15 @@ object ExerciseEngine {
             )
         }
 
-    fun tryExercise(topicId: String): Exercise? =
-        typePool(topicId).firstOrNull()
+    /** One easy question. skipFirst=true gives a different one than the warm-up. */
+    fun tryExercise(topicId: String, skipFirst: Boolean = false): Exercise? {
+        val types = typePool(topicId)
+        val typePick = if (skipFirst) types.getOrNull(1) else types.firstOrNull()
+        return typePick
             ?: reorderExercise(topicId)
-            ?: mcqPool(topicId).firstOrNull()?.let { mcqExercise(it) }
+            ?: (if (skipFirst) mcqPool(topicId).getOrNull(1) else mcqPool(topicId).firstOrNull())
+                ?.let { mcqExercise(it) }
+    }
 
     fun translateExercise(lang: String): Exercise? {
         val pool = TranslateBank.sentences[lang].orEmpty()
