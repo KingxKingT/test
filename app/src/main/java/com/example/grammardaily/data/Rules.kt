@@ -430,6 +430,84 @@ object Rules {
             why = "analyse makes analysis \u2014 there is no word analysation.",
             timeline = "",
         ),
+        "A1:pronouns" to RuleSpec(
+            pattern = "[subject: I/you/he/she/it/we/they] + verb + [object: me/you/him/her/it/us/them]",
+            examples = listOf(
+                "**I** know **him**.",
+                "**She** calls **us** every week.",
+                "**They** invited **me** to dinner."
+            ),
+            short = "Doer before the verb, receiver after it.",
+            wrong = "Her loves he.",
+            right = "She loves him.",
+            why = "The doer takes he/she; the receiver takes him/her.",
+            timeline = "",
+        ),
+        "A2:question-forms" to RuleSpec(
+            pattern = "[Wh- word] + [do/does/did] + [subject] + [plain verb]?",
+            examples = listOf(
+                "**Where do** you live?",
+                "**What did** she say?",
+                "**Does** he like football?"
+            ),
+            short = "Every question flips: helper first, then subject, then plain verb.",
+            wrong = "Where you live?",
+            right = "Where do you live?",
+            why = "The helper do jumps in front of the subject \u2014 sentence order never survives a question.",
+            timeline = "",
+        ),
+        "A2:prepositions-time" to RuleSpec(
+            pattern = "at + clock time \u00b7 on + day/date \u00b7 in + month/year/season",
+            examples = listOf(
+                "The train leaves **at** 6:30.",
+                "We meet **on** Friday.",
+                "She was born **in** 1998."
+            ),
+            short = "at a point, on a day, in a period.",
+            wrong = "I will see you in Monday.",
+            right = "I will see you on Monday.",
+            why = "Days take on; only long periods take in.",
+            timeline = "",
+        ),
+        "A2:adverbs-frequency" to RuleSpec(
+            pattern = "subject + [always/usually/often/sometimes/never] + main verb   but   subject + be + [frequency word]",
+            examples = listOf(
+                "I **always** drink tea in the morning.",
+                "He is **never** late.",
+                "We **usually** eat at home."
+            ),
+            short = "Before the main verb, after be.",
+            wrong = "I drink always tea in the morning.",
+            right = "I always drink tea in the morning.",
+            why = "The frequency word sits before the main verb, not after it.",
+            timeline = "",
+        ),
+        "A2:too-enough" to RuleSpec(
+            pattern = "too + adjective = problem \u00b7 adjective + enough = fine \u00b7 enough + noun",
+            examples = listOf(
+                "This tea is **too hot** to drink.",
+                "The room is **big enough** for two.",
+                "We don\u2019t have **enough time**."
+            ),
+            short = "enough follows an adjective but leads a noun: big enough, enough money.",
+            wrong = "This bag is not enough big.",
+            right = "This bag is not big enough.",
+            why = "enough goes after the adjective; before a noun it goes first: enough money.",
+            timeline = "",
+        ),
+        "B1:past-perfect" to RuleSpec(
+            pattern = "[earlier action] + had + third form, then [later action] + past simple",
+            examples = listOf(
+                "When we arrived, the film **had started**.",
+                "She **had finished** lunch before he came.",
+                "I couldn\u2019t enter because I **had lost** my key."
+            ),
+            short = "The flashback tense: the earlier of two past actions wears had.",
+            wrong = "When we arrived, the film already started.",
+            right = "When we arrived, the film had already started.",
+            why = "The starting was earlier than the arriving \u2014 the earlier action takes had.",
+            timeline = "PAST \u2500\u2500\u2500\u25CF\u2500\u2500\u2500\u2500\u2500\u25CF\u2500\u2500\u2192 NOW\n (film had started) (we arrived)",
+        ),
     )
 
     fun forTopic(id: String): RuleSpec? = map[id]

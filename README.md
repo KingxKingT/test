@@ -95,12 +95,14 @@ The main teaching path is **B1 → B2**: all 16 topics at those levels carry a g
 -discovery "Notice" step and richer, harder question sets, aligned with the CEFR
 B1/B2 grammar syllabus (British Council / English Grammar Profile).
 
-44 lessons · 244 practice questions + the 15-question optional placement test are bundled offline in
+50 lessons · 280 practice questions + the 15-question optional placement test are bundled offline in
 `app/src/main/java/com/example/grammardaily/data/GrammarCurriculum.kt` and
-`QuestionBank.kt`. Recent additions: negatives, subject–verb agreement, stative verbs,
-collocations, hedging and nominalization — plus a **Mistake Clinic** (24 classic
-wrong→right cards with one-tap practice), a **mixed quiz** (10 random questions from the
-whole course) and **lesson search** in the Path section.
+`QuestionBank.kt`. Recent additions (benchmarked against englishgrammarpractice.com):
+negatives, subject–verb agreement, stative verbs, collocations, hedging, nominalization,
+pronouns, question forms, prepositions of time, adverbs of frequency, too/enough and
+past perfect — plus a **Mistake Clinic** (31 classic wrong→right cards with one-tap
+practice), a **mixed quiz** (10 random questions from the whole course) and **lesson
+search** in the Path section.
 
 ## Tech
 

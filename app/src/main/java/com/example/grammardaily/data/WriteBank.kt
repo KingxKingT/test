@@ -623,6 +623,90 @@ object WriteBank {
                 "The analysis of the survey shows that most students study late at night."
             )
         ),
+        "A1:pronouns" to listOf(
+            WriteTask(
+                "Describe your family with he and she. Start with: my mother ",
+                "My mother works in a hospital, and she loves her job."
+            ),
+            WriteTask(
+                "Write about you and a friend. Start with: my friend and I ",
+                "My friend and I play football together every weekend."
+            ),
+            WriteTask(
+                "Say who you help. Start with: I help ",
+                "I help him with his English, and he helps me with maths."
+            )
+        ),
+        "A2:question-forms" to listOf(
+            WriteTask(
+                "Ask about a friend's new job. Start with: where does ",
+                "Where does your sister work now?"
+            ),
+            WriteTask(
+                "Ask about the past. Start with: what did ",
+                "What did you do last weekend?"
+            ),
+            WriteTask(
+                "Ask about a plan. Start with: are you ",
+                "Are you going to visit your family this summer?"
+            )
+        ),
+        "A2:prepositions-time" to listOf(
+            WriteTask(
+                "Write your morning with clock times. Start with: I wake up at ",
+                "I wake up at seven in the morning and start work at nine."
+            ),
+            WriteTask(
+                "Describe your weekend days. Start with: on Saturdays ",
+                "On Saturdays I visit my grandmother in the afternoon."
+            ),
+            WriteTask(
+                "Write about a month or season. Start with: in ",
+                "In December my whole family comes together for the holidays."
+            )
+        ),
+        "A2:adverbs-frequency" to listOf(
+            WriteTask(
+                "Describe your week honestly. Start with: I usually ",
+                "I usually cook dinner at home, but I sometimes eat out on Fridays."
+            ),
+            WriteTask(
+                "Write about someone's habits. Start with: my father always ",
+                "My father always reads the news before breakfast."
+            ),
+            WriteTask(
+                "Write about something you never do. Start with: I never ",
+                "I never drink coffee late at night because I cannot sleep."
+            )
+        ),
+        "A2:too-enough" to listOf(
+            WriteTask(
+                "Complain politely about a problem. Start with: this soup is too ",
+                "This soup is too salty, so I cannot eat it."
+            ),
+            WriteTask(
+                "Describe when something is just right. Start with: the room is ",
+                "The room is big enough for all of us."
+            ),
+            WriteTask(
+                "Explain why you cannot do something. Start with: I am not ",
+                "I am not tall enough to reach the top shelf."
+            )
+        ),
+        "B1:past-perfect" to listOf(
+            WriteTask(
+                "Tell a story about arriving late. Start with: when I got to the station ",
+                "When I got to the station, the train had already left."
+            ),
+            WriteTask(
+                "Explain a misunderstanding. Start with: she was upset because ",
+                "She was upset because nobody had told her about the meeting."
+            ),
+            WriteTask(
+                "Look back after a trip. Start with: by the time we returned ",
+                "By the time we returned, the guests had gone home."
+            )
+        ),
     )
 }
 object ChunkBank {
@@ -802,6 +886,30 @@ object ChunkBank {
         "C1:nominalization" to listOf(
             "decide \u2192 decision \u00b7 fail \u2192 failure \u00b7 analyse \u2192 analysis.",
             "the + noun + of = formal, dense, essay-ready."
+        ),
+        "A1:pronouns" to listOf(
+            "doer = I / he / she / we / they \u00b7 receiver = me / him / her / us / them.",
+            "he \u2192 him, she \u2192 her \u2014 the word changes shape when it receives."
+        ),
+        "A2:question-forms" to listOf(
+            "wh- \u2192 do/does/did \u2192 subject \u2192 plain verb.",
+            "no helper? borrow do \u2014 Where do you live? not Where you live?"
+        ),
+        "A2:prepositions-time" to listOf(
+            "at a point (at 9) \u00b7 on a day (on Monday) \u00b7 in a period (in May).",
+            "at night, at the weekend \u2014 but in the morning."
+        ),
+        "A2:adverbs-frequency" to listOf(
+            "before the main verb, after be: I always eat \u00b7 I am always late.",
+            "100% always \u2192 usually \u2192 often \u2192 sometimes \u2192 never 0%."
+        ),
+        "A2:too-enough" to listOf(
+            "too + adjective = problem \u00b7 adjective + enough = fine.",
+            "enough + noun: enough money \u2014 but tall enough."
+        ),
+        "B1:past-perfect" to listOf(
+            "earlier action wears had \u00b7 later action = past simple.",
+            "had + past participle: had left, had eaten, had seen."
         ),
     )
 }

@@ -159,6 +159,48 @@ object MistakeBank {
             right = "She doesn\u2019t like tea.",
             why = "The helper doesn\u2019t already carries the s \u2014 the main verb goes plain.",
             topicId = "A2:negatives"
+        ),
+        MistakeCard(
+            wrong = "I don\u2019t know nothing.",
+            right = "I don\u2019t know anything.",
+            why = "One negative per verb \u2014 two make a positive.",
+            topicId = "A2:negatives"
+        ),
+        MistakeCard(
+            wrong = "She can to swim.",
+            right = "She can swim.",
+            why = "After can/could/must/should the verb goes plain \u2014 no to.",
+            topicId = "B1:modals"
+        ),
+        MistakeCard(
+            wrong = "He suggested to go.",
+            right = "He suggested going.",
+            why = "suggest takes -ing; want and decide take to + verb.",
+            topicId = "C1:verb-patterns"
+        ),
+        MistakeCard(
+            wrong = "I look forward to see you.",
+            right = "I look forward to seeing you.",
+            why = "After look forward to the verb wears -ing \u2014 to is a small word here, not part of to go.",
+            topicId = "B2:phrasal-verbs"
+        ),
+        MistakeCard(
+            wrong = "This is more better than that.",
+            right = "This is better than that.",
+            why = "Better is already comparative \u2014 never add more to it.",
+            topicId = "A2:comparatives"
+        ),
+        MistakeCard(
+            wrong = "I have 20 years.",
+            right = "I am 20 years old.",
+            why = "Age uses be: I am 20 years old.",
+            topicId = "A1:be"
+        ),
+        MistakeCard(
+            wrong = "Can you borrow me your pen?",
+            right = "Can you lend me your pen?",
+            why = "You lend TO someone; you borrow FROM someone.",
+            topicId = "B2:collocations"
         )
     )
 }

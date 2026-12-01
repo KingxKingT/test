@@ -47,6 +47,12 @@ object ExerciseBank {
         "B2:collocations" to "We made a plan for the whole weekend",
         "C1:hedging" to "The results may depend on the sample size",
         "C1:nominalization" to "The decision to expand the factory surprised the workers",
+        "A1:pronouns" to "She called me after the meeting yesterday",
+        "A2:question-forms" to "Where do you usually go on Fridays",
+        "A2:prepositions-time" to "The meeting starts at nine in the morning",
+        "A2:adverbs-frequency" to "She is always kind to her students",
+        "A2:too-enough" to "This bag is too heavy for me",
+        "B1:past-perfect" to "When I arrived she had already left the office",
     )
 
     val fix: Map<String, Pair<String, String>> = mapOf(
@@ -94,5 +100,11 @@ object ExerciseBank {
         "B2:collocations" to Pair("She did a mistake in the report.", "She made a mistake in the report."),
         "C1:hedging" to Pair("This study proves that all learners always fail without grammar.", "This study suggests that many learners often struggle without grammar."),
         "C1:nominalization" to Pair("The analysation of the data was careful.", "The analysis of the data was careful."),
+        "A1:pronouns" to Pair("Her loves he very much.", "She loves him very much."),
+        "A2:question-forms" to Pair("Where you live in this city?", "Where do you live in this city?"),
+        "A2:prepositions-time" to Pair("I will visit you in Saturday morning.", "I will visit you on Saturday morning."),
+        "A2:adverbs-frequency" to Pair("I drink always coffee in the morning.", "I always drink coffee in the morning."),
+        "A2:too-enough" to Pair("The flat is not enough big for us.", "The flat is not big enough for us."),
+        "B1:past-perfect" to Pair("When we arrived, the film already started.", "When we arrived, the film had already started."),
     )
 }

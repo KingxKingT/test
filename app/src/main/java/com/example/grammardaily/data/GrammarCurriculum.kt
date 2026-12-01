@@ -47,6 +47,28 @@ object GrammarCurriculum {
                     "There are three cars in the street."
                 ),
                 tip = "For questions use \u201CIs there\u2026?\u201D or \u201CAre there\u2026?\u201D, and for negatives \u201Cthere isn't / there aren't\u201D."
+            ),
+            Topic(
+                id = "A1:pronouns",
+                title = "Pronouns: I, me, he, him",
+                explanation = "Subject pronouns do the action: I, you, he, she, it, we, they. Object pronouns receive it: me, you, him, her, it, us, them. The doer goes before the verb, the receiver after it.",
+                examples = listOf(
+                    "I know him.",
+                    "She calls us every week.",
+                    "They invited me to dinner."
+                ),
+                tip = "Does the word do the verb? Subject form. Comes after the verb or a small word? Object form.",
+                discovery = Discovery(
+                    examples = listOf(
+                        "Him loves she.",
+                        "He loves her.",
+                        "Him loves her."
+                    ),
+                    question = "Which sentence is correct?",
+                    options = listOf("Him loves she.", "He loves her.", "Him loves her.", "He loves she."),
+                    correctIndex = 1,
+                    explanation = "The doer takes the subject form (he) and the receiver takes the object form (her)."
+                )
             )
         ))
         put(Level.A2, listOf(
@@ -137,6 +159,61 @@ object GrammarCurriculum {
                     correctIndex = 1,
                     explanation = "The helper \u201Cdoesn\u2019t\u201D already carries the s. The main verb goes back to the plain form: like."
                 )
+            ),
+            Topic(
+                id = "A2:question-forms",
+                title = "Questions: do/does/did + wh- word order",
+                explanation = "English questions move the helper in front: Do you like tea? Wh- questions add the question word first: Where do you live? Sentence order never survives \u2014 \u201CWhere you live?\u201D is wrong.",
+                examples = listOf(
+                    "Do you like tea?",
+                    "Where do you live?",
+                    "What did she say?"
+                ),
+                tip = "wh- word \u2192 helper (do/does/did) \u2192 subject \u2192 plain verb.",
+                discovery = Discovery(
+                    examples = listOf(
+                        "Where you live?",
+                        "Where do you live?",
+                        "Where you do live?"
+                    ),
+                    question = "Which question is correct?",
+                    options = listOf("Where you live?", "Where do you live?", "Where you do live?", "Where live you?"),
+                    correctIndex = 1,
+                    explanation = "The helper do jumps in front of the subject: Where do you live?"
+                )
+            ),
+            Topic(
+                id = "A2:prepositions-time",
+                title = "Prepositions of time: in, on, at",
+                explanation = "at is for clock times and points (at 6, at night, at lunch). on is for days and dates (on Monday, on 5 May). in is for months, years, seasons and long periods (in July, in 2020, in winter).",
+                examples = listOf(
+                    "The train leaves at 6:30.",
+                    "We meet on Friday.",
+                    "She was born in 1998."
+                ),
+                tip = "at a point \u00b7 on a day \u00b7 in a period."
+            ),
+            Topic(
+                id = "A2:adverbs-frequency",
+                title = "Adverbs of frequency: always, usually, never",
+                explanation = "These words say how often. They sit before the main verb (I always walk) but after be (He is always late). Never is already negative \u2014 never add not next to it.",
+                examples = listOf(
+                    "I always drink tea in the morning.",
+                    "He is never late.",
+                    "We usually eat at home."
+                ),
+                tip = "Before the verb, after be \u2014 and never needs no not."
+            ),
+            Topic(
+                id = "A2:too-enough",
+                title = "Too and enough",
+                explanation = "too + adjective means more than you want: too hot. adjective + enough means as much as you need: big enough. With a noun, enough comes first: enough money. Too marks a problem; enough says it is fine.",
+                examples = listOf(
+                    "This tea is too hot to drink.",
+                    "The room is big enough for two.",
+                    "We don\u2019t have enough time."
+                ),
+                tip = "too + adjective = problem \u00b7 adjective + enough = fine \u00b7 enough + noun."
             )
         ))
 
@@ -479,6 +556,28 @@ object GrammarCurriculum {
                     options = listOf("The box of chocolates are empty.", "The box of chocolates is empty.", "The box of chocolates were empty.", "The box of chocolates be empty."),
                     correctIndex = 1,
                     explanation = "The subject is \u201Cthe box\u201D (singular). \u201Cof chocolates\u201D is just extra information \u2014 the verb matches the box: is."
+                )
+            ),
+            Topic(
+                id = "B1:past-perfect",
+                title = "Past perfect: had + third form",
+                explanation = "For two past actions, the earlier one takes had + the third form, the later one the past simple: \u201CThe film had started when we arrived.\u201D It is the flashback tense \u2014 it steps back before the story time.",
+                examples = listOf(
+                    "When we arrived, the film had started.",
+                    "She had finished lunch before he came.",
+                    "I couldn\u2019t enter because I had lost my key."
+                ),
+                tip = "Ask \u201Cwhich happened FIRST?\u201D \u2014 the earlier action wears had.",
+                discovery = Discovery(
+                    examples = listOf(
+                        "The film started when we arrived. (we saw it from the middle)",
+                        "The film had started when we arrived.",
+                        "The film has started when we arrived."
+                    ),
+                    question = "We missed the beginning. Which sentence says that?",
+                    options = listOf("The film started when we arrived.", "The film had started when we arrived.", "The film has started when we arrived.", "The film was started when we arrived."),
+                    correctIndex = 1,
+                    explanation = "The starting was earlier than the arriving \u2014 the earlier past action takes had + third form."
                 )
             )
         ))
