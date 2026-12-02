@@ -272,7 +272,7 @@ object GrammarCurriculum {
                     explanation = "After can the verb stays plain: can cook, never can to cook."
                 )
             ),
-        )),
+        ))
         put(Level.A2, listOf(
             Topic(
                 id = "A2:past-simple",
@@ -1199,7 +1199,7 @@ object GrammarCurriculum {
                     explanation = "Fixed word pairs: we say do a favour, not make a favour."
                 )
             )
-        )),
+        ))
         put(Level.C1, listOf(
             Topic(
                 id = "C1:inversion",
