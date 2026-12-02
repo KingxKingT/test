@@ -35,6 +35,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -509,6 +510,24 @@ fun ExerciseItem(
                                 color = MaterialTheme.colorScheme.onErrorContainer
                             )
                         }
+                        // Teach, don't just correct: show the actual rule behind the miss.
+                        Rules.forTopic(exercise.topicId)?.let { rule ->
+                            if (rule.pattern.isNotBlank()) {
+                                Text(
+                                    text = "\uD83D\uDCD6 The rule: " + rule.pattern,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onErrorContainer
+                                )
+                                if (rule.wrong.isNotBlank() && rule.right.isNotBlank()) {
+                                    Text(
+                                        text = "\u2718 " + rule.wrong + "  \u2192  \u2714 " + rule.right,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onErrorContainer
+                                    )
+                                }
+                            }
+                        }
                         if (judgedNote != null) {
                             Text(
                                 text = judgedNote!!,
@@ -566,10 +585,13 @@ fun ExerciseRunner(
     failMessage: String,
     onDone: (results: List<ExerciseResult>, correct: Int, total: Int) -> Unit,
     onExit: (() -> Unit)?,
-    stopWhen: ((List<ExerciseResult>) -> Boolean)? = null
+    stopWhen: ((List<ExerciseResult>) -> Boolean)? = null,
+    onOpenLessonTopic: ((Topic) -> Unit)? = null
 ) {
+    var queue by remember(exercises) { mutableStateOf(exercises) }
     var index by remember(exercises) { mutableIntStateOf(0) }
     val results = remember(exercises) { mutableStateOf(listOf<ExerciseResult>()) }
+    val followUps = remember(exercises) { mutableStateListOf<Int>() }
 
     if (exercises.isEmpty()) {
         Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
@@ -581,7 +603,7 @@ fun ExerciseRunner(
         return
     }
 
-    if (index >= exercises.size) {
+    if (index >= queue.size) {
         val correct = results.value.count { it.correct }
         val answered = maxOf(results.value.size, 1)
         val passed = correct.toDouble() / answered >= passFraction
@@ -633,7 +655,19 @@ fun ExerciseRunner(
                     color = MaterialTheme.colorScheme.primary
                 )
             }
-            val wrongPairs = exercises.zip(results.value).filter { !it.second.correct }
+            val wrongPairs = queue.zip(results.value).filter { !it.second.correct }
+            val worstTopicId = wrongPairs.groupBy { it.first.topicId }
+                .maxByOrNull { it.value.size }?.key
+            if (onOpenLessonTopic != null && worstTopicId != null) {
+                ProgressStore.findTopicById(worstTopicId)?.let { worst ->
+                    TextButton(onClick = { onOpenLessonTopic(worst) }) {
+                        Text(
+                            text = "\uD83D\uDCD6 Teach me \u201c" + worst.title + "\u201d again",
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
             if (wrongPairs.isNotEmpty()) {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
@@ -720,7 +754,7 @@ fun ExerciseRunner(
         return
     }
 
-    val exercise = exercises[index]
+    val exercise = queue[index]
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -739,13 +773,21 @@ fun ExerciseRunner(
             }
         }
         LinearProgressIndicator(
-            progress = { (index + 1).toFloat() / exercises.size },
+            progress = { (index + 1).toFloat() / queue.size },
             modifier = Modifier.fillMaxWidth()
         )
         Text(
-            text = "Question ${index + 1} of ${exercises.size} \u00b7 $subtitle",
+            text = "Question ${index + 1} of ${queue.size} \u00b7 $subtitle",
             style = MaterialTheme.typography.bodySmall
         )
+        if (index in followUps) {
+            Text(
+                text = "\uD83C\uDFAF Same rule, different question \u2014 this is the one that proves you learned it.",
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary
+            )
+        }
         ExerciseItem(
             exercise = exercise,
             showHint = showHints,
@@ -762,9 +804,29 @@ fun ExerciseRunner(
             },
             onNext = {
                 if (stopWhen != null && stopWhen.invoke(results.value)) {
-                    index = exercises.size
+                    index = queue.size
                 } else {
-                    index = index + 1
+                    var next = index + 1
+                    // Teach-by-transfer: after a wrong answer (and only in teaching
+                    // sessions \u2014 never in the adaptive placement test), insert a
+                    // different question on the same rule before moving on.
+                    val res = results.value.getOrNull(index)
+                    if (res != null && !res.correct && index !in followUps) {
+                        val exclude = buildSet {
+                            queue.forEach { e ->
+                                add(e.prompt)
+                                if (e.sentence.isNotBlank()) add(e.sentence)
+                                if (e.answer.isNotBlank()) add(e.answer)
+                            }
+                        }
+                        val followUp = ExerciseEngine.followUpExercise(res.topicId, exclude)
+                        if (followUp != null) {
+                            queue = queue.toMutableList().also { it.add(next, followUp) }
+                            followUps.add(next)
+                            next += 1
+                        }
+                    }
+                    index = next
                 }
             },
             nextLabel = if (index + 1 >= exercises.size) "See my result" else "Next question",

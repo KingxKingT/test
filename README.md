@@ -26,7 +26,7 @@ teaches you one grammar lesson every day until you have mastered the whole path.
 3. **Real exercises, not just picking** — multiple choice is capped at ~20% of any
    set. The rest: **type the missing word**, **rebuild the sentence** (tap the words
    in order), **fix the mistake** and **listen & type** (offline text-to-speech).
-   Wrong answer → the right answer plus a one-line why.
+   Wrong answer → the right answer plus a one-line why, **the rule behind the miss**, and then a **different question on the same rule** you must answer before moving on — so you prove the rule transfers instead of memorizing one sentence. Mastery is variety-gated: repeating the same question never fills a mastery box.
 4. **AI judge for written answers (offline, open source)** — typed answers are not
    graded by rigid string matching. A layered checker accepts typos, free word
    order and different wording that carries the target grammar; you can import a

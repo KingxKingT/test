@@ -202,7 +202,8 @@ fun AppRoot(verbCardRequest: MutableState<Boolean>) {
                         }
                         goHome()
                     },
-                    onExit = { goHome() }
+                    onExit = { goHome() },
+                    onOpenLessonTopic = { topic -> screen = AppScreen.Lesson(topic) }
                 )
 
                 is AppScreen.LevelUpTest -> QuizScreen(
@@ -237,7 +238,8 @@ fun AppRoot(verbCardRequest: MutableState<Boolean>) {
                         ProgressStore.recordQuickRecall(context, results)
                         goHome()
                     },
-                    onExit = { goHome() }
+                    onExit = { goHome() },
+                    onOpenLessonTopic = { topic -> screen = AppScreen.Lesson(topic) }
                 )
 
                 is AppScreen.MixedQuiz -> ExerciseRunner(
@@ -253,7 +255,8 @@ fun AppRoot(verbCardRequest: MutableState<Boolean>) {
                         ProgressStore.recordStreakOnly(context)
                         goHome()
                     },
-                    onExit = { goHome() }
+                    onExit = { goHome() },
+                    onOpenLessonTopic = { topic -> screen = AppScreen.Lesson(topic) }
                 )
 
                 AppScreen.Coach -> CoachScreen(
@@ -274,7 +277,8 @@ fun AppRoot(verbCardRequest: MutableState<Boolean>) {
                         ProgressStore.recordStreakOnly(context)
                         goHome()
                     },
-                    onExit = { goHome() }
+                    onExit = { goHome() },
+                    onOpenLessonTopic = { topic -> screen = AppScreen.Lesson(topic) }
                 )
 
                 AppScreen.VerbSettings -> VerbSettingsScreen(

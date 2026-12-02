@@ -1806,7 +1806,13 @@ fun ReviewScreen(
                         ProgressStore.markReviewWrong(context, topic.id)
                         reTeach = true
                     } else {
-                        ProgressStore.markReviewCorrect(context, topic.id)
+                        // Variety-gated mastery: only a question different from the last
+                        // correct one on this topic moves the box forward.
+                        ProgressStore.markReviewCorrect(
+                            context,
+                            topic.id,
+                            exercise.sentence.ifBlank { exercise.answer.ifBlank { exercise.prompt } }
+                        )
                         val next = topicIndex + 1
                         if (next >= topics.size) {
                             done = true

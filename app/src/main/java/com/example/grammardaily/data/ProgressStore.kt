@@ -37,6 +37,7 @@ object ProgressStore {
     private const val KEY_FREEZE_EARN = "freeze_earned"
     private const val KEY_LOG = "activity_log"
     private const val KEY_MISTAKES = "mistake_log"
+    private const val KEY_LASTQ = "last_correct_question"
 
     private const val MASTERY_BOX = 4
     private val REVIEW_INTERVALS = mapOf(1 to 1L, 2 to 3L, 3 to 7L, 4 to 14L)
@@ -96,6 +97,7 @@ object ProgressStore {
             .remove(KEY_DUE)
             .remove(KEY_LESSON_DATE)
             .remove(KEY_LESSON_TOPIC)
+            .remove(KEY_LASTQ)
             .apply()
     }
 
@@ -115,11 +117,36 @@ object ProgressStore {
             .apply()
     }
 
-    fun markReviewCorrect(context: Context, topicId: String) {
+    /** Last correctly-answered question per topic ("topicId:hash") \u2014 variety-gates mastery. */
+    private fun readLastQ(prefs: android.content.SharedPreferences): Map<String, String> {
+        val map = linkedMapOf<String, String>()
+        prefs.getStringSet(KEY_LASTQ, emptySet()).orEmpty().forEach { entry ->
+            val idx = entry.indexOf(':')
+            if (idx > 0) map[entry.substring(0, idx)] = entry.substring(idx + 1)
+        }
+        return map
+    }
+
+    /**
+     * A passed review moves the topic one box forward \u2014 but only if the question was
+     * DIFFERENT from the last one answered correctly on this topic. Repeating the
+     * same sentence proves memory of one item, not knowledge of the rule, so it
+     * keeps the review schedule moving without granting a box.
+     */
+    fun markReviewCorrect(context: Context, topicId: String, questionKey: String? = null) {
         val p = prefs(context)
         // Mastery is derived from the box count everywhere \u2014 no second list to drift.
         val boxes = readBoxes(p).toMutableMap()
-        val newBox = (boxes[topicId] ?: 0) + 1
+        val lastQ = readLastQ(p).toMutableMap()
+        var newBox = (boxes[topicId] ?: 0) + 1
+        if (questionKey != null) {
+            val hash = Integer.toHexString(questionKey.hashCode())
+            if (lastQ[topicId] == hash) {
+                newBox = boxes[topicId] ?: 1
+            } else {
+                lastQ[topicId] = hash
+            }
+        }
         boxes[topicId] = newBox
         val due = readDue(p).toMutableMap()
         due[topicId] = LocalDate.now().plusDays(REVIEW_INTERVALS[newBox] ?: 14L)
@@ -128,6 +155,7 @@ object ProgressStore {
         p.edit()
             .putStringSet(KEY_BOXES, boxes.map { "${it.key}:${it.value}" }.toSet())
             .putStringSet(KEY_DUE, due.map { "${it.key}:${it.value}" }.toSet())
+            .putStringSet(KEY_LASTQ, lastQ.map { "${it.key}:${it.value}" }.toSet())
             .apply()
     }
 

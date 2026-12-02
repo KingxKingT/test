@@ -700,7 +700,7 @@ fun AiTeacherCard(refresh: Int) {
                     Text(text = cloudStatus, style = MaterialTheme.typography.bodySmall)
                 }
                 Text(
-                    text = "Build 31.0 \u2014 fixes: the result page after the full test can no longer trap you (its button is now always reachable), the test now starts easy and gets hard with a company-style ending, and you can connect your AI key right on the first screen. If you cannot see this line, you are running an older app.",
+                    text = "Build 31.1 \u2014 the app now teaches instead of just correcting: every wrong answer shows the rule behind it and is followed by a different question on the same rule, and repeating the same question no longer counts toward mastery. If you cannot see this line, you are running an older app.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

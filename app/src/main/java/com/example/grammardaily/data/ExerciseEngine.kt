@@ -248,6 +248,31 @@ object ExerciseEngine {
         }
     }
 
+    /**
+     * A DIFFERENT question on the SAME rule \u2014 served right after a wrong answer
+     * so the learner proves the rule transfers instead of memorizing one sentence.
+     * Excludes every prompt/sentence/answer already seen in the running set.
+     */
+    fun followUpExercise(topicId: String, excludeKeys: Set<String>): Exercise? {
+        val candidates = mutableListOf<Exercise>()
+        typePool(topicId).forEach { e ->
+            if (e.sentence !in excludeKeys && e.answer !in excludeKeys) candidates.add(e)
+        }
+        mcqPool(topicId).forEach { q ->
+            val e = mcqExercise(q)
+            if (e.prompt !in excludeKeys &&
+                e.options.getOrNull(e.correctIndex) !in excludeKeys
+            ) candidates.add(e)
+        }
+        reorderExercise(topicId)?.let { e ->
+            if (e.answer !in excludeKeys) candidates.add(e)
+        }
+        fixExercise(topicId)?.let { e ->
+            if (e.answer !in excludeKeys) candidates.add(e)
+        }
+        return candidates.randomOrNull()
+    }
+
     fun placementTest(): List<Exercise> {
         val test = mutableListOf<Exercise>()
         val kindOrder = listOf(ExKind.TYPE, ExKind.REORDER, ExKind.FIX, ExKind.MCQ)
