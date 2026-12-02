@@ -987,7 +987,6 @@ private fun StatCard(modifier: Modifier, icon: String, value: String, label: Str
 }
 
 @Composable
-@Composable
 fun CoachScreen(
     onExit: () -> Unit,
     onStartPlan: (List<Exercise>) -> Unit
@@ -1127,6 +1126,7 @@ fun CoachScreen(
     }
 }
 
+@Composable
 private fun ActionCard(
     icon: String,
     title: String,
