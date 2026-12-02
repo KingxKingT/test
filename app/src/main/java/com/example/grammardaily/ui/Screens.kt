@@ -1193,6 +1193,10 @@ fun LessonScreen(
     var discoveryAnswered by remember(topic.id) { mutableStateOf(false) }
     var discoveryCorrect by remember(topic.id) { mutableStateOf(false) }
     var picked by remember(topic.id) { mutableStateOf(-1) }
+    val discoveryOptions = remember(topic.id) { discovery?.options?.shuffled().orEmpty() }
+    val discoveryCorrectIdx = remember(topic.id) {
+        discovery?.let { d -> discoveryOptions.indexOf(d.options[d.correctIndex]) } ?: -1
+    }
     val context = LocalContext.current
 
     Column(
@@ -1232,12 +1236,12 @@ fun LessonScreen(
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.Bold
                     )
-                    discovery.options.forEachIndexed { index, option ->
+                    discoveryOptions.forEachIndexed { index, option ->
                         OutlinedButton(
                             onClick = {
                                 picked = index
                                 discoveryAnswered = true
-                                discoveryCorrect = index == discovery.correctIndex
+                                discoveryCorrect = index == discoveryCorrectIdx
                             },
                             modifier = Modifier.fillMaxWidth()
                         ) {

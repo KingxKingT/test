@@ -675,7 +675,7 @@ suspend fun coachPlanBlocking(context: Context): CoachPlan {
 
     val raw = AiJudge.askAiBlocking(context, prompt)
     if (!raw.isNullOrBlank()) {
-        val ids = Regex("[ABC][12]:[a-z\\-]+").findAll(raw)
+        val ids = Regex("[ABC][12]:[a-z0-9\\-]+").findAll(raw)
             .map { it.value }
             .filter { id -> allTopics.any { it.id == id } }
             .distinct()
