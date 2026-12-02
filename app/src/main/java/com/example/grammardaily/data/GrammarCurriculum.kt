@@ -158,7 +158,7 @@ object GrammarCurriculum {
                     explanation = "The doer takes the subject form (he) and the receiver takes the object form (her)."
                 ),
                 icon = "\uD83D\uDC65"
-            )
+            ),
             Topic(
                 id = "A1:possessive-adjectives",
                 title = "my, your, his, her",
@@ -181,7 +181,6 @@ object GrammarCurriculum {
                     explanation = "For a man we use his before the thing: his car."
                 )
             ),
-,
             Topic(
                 id = "A1:imperatives",
                 title = "Imperatives: open, don't worry",
@@ -250,7 +249,7 @@ object GrammarCurriculum {
                     explanation = "English hangs the 's on the owner, right before the thing owned."
                 ),
                 icon = "\uD83D\uDD11"
-            )
+            ),
             Topic(
                 id = "A1:can",
                 title = "can and can't",
@@ -273,7 +272,7 @@ object GrammarCurriculum {
                     explanation = "After can the verb stays plain: can cook, never can to cook."
                 )
             ),
-        ))
+        )),
         put(Level.A2, listOf(
             Topic(
                 id = "A2:past-simple",
@@ -1200,7 +1199,7 @@ object GrammarCurriculum {
                     explanation = "Fixed word pairs: we say do a favour, not make a favour."
                 )
             )
-        ))
+        )),
         put(Level.C1, listOf(
             Topic(
                 id = "C1:inversion",
