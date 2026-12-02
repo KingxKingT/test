@@ -126,6 +126,10 @@ fun AppRoot(verbCardRequest: MutableState<Boolean>) {
                         ProgressStore.markPlacement(com.example.grammardaily.data.Level.B1, context)
                         goHome()
                     },
+                    onBeginner = {
+                        ProgressStore.markPlacement(com.example.grammardaily.data.Level.A1, context)
+                        goHome()
+                    },
                     onOpenLesson = { topic -> screen = AppScreen.Lesson(topic) },
                     onStartLevelUp = { questions -> screen = AppScreen.LevelUpTest(questions) },
                     onExtraPractice = { topic ->

@@ -87,7 +87,13 @@ object ExerciseEngine {
     fun reorderSentence(topicId: String): String? = ExerciseBank.reorder[topicId]
 
     fun reorderExercise(topicId: String): Exercise? {
-        val sentence = reorderSentence(topicId) ?: return null
+        val canonical = ExerciseBank.reorder[topicId]
+        val options = buildList {
+            canonical?.let { add(it) }
+            addAll(ExerciseBank.reorderMore[topicId].orEmpty())
+        }
+        if (options.isEmpty()) return null
+        val sentence = options.random()
         val words = sentence.split(" ")
         if (words.size < 3) return null
         var scrambled = words.shuffled()
@@ -102,14 +108,20 @@ object ExerciseEngine {
             prompt = "Tap the words to build the sentence",
             words = scrambled,
             answer = sentence,
-            alts = ExerciseBank.reorderAlts[topicId].orEmpty(),
+            alts = if (sentence == canonical) ExerciseBank.reorderAlts[topicId].orEmpty() else emptyList(),
             explanation = "",
             hint = ""
         )
     }
 
     fun fixExercise(topicId: String): Exercise? {
-        val pair = ExerciseBank.fix[topicId] ?: return null
+        val canonicalPair = ExerciseBank.fix[topicId]
+        val pairs = buildList {
+            canonicalPair?.let { add(it) }
+            addAll(ExerciseBank.fixMore[topicId].orEmpty())
+        }
+        if (pairs.isEmpty()) return null
+        val pair = pairs.random()
         return Exercise(
             topicId = topicId,
             kind = ExKind.FIX,
@@ -117,7 +129,7 @@ object ExerciseEngine {
             sentence = pair.first,
             accepted = listOf(pair.second),
             answer = pair.second,
-            alts = ExerciseBank.fixAlts[topicId].orEmpty(),
+            alts = if (pair == canonicalPair) ExerciseBank.fixAlts[topicId].orEmpty() else emptyList(),
             explanation = "",
             hint = ""
         )

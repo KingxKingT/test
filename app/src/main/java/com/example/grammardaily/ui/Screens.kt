@@ -116,6 +116,7 @@ fun HomeScreen(
     onOpenEssay: () -> Unit,
     onQuickRecall: () -> Unit,
     onMixedQuiz: () -> Unit,
+    onBeginner: () -> Unit,
     onCoach: () -> Unit,
     textScale: Float,
     onTextScale: (Float) -> Unit
@@ -163,6 +164,9 @@ fun HomeScreen(
                     }
                     OutlinedButton(onClick = onStartPlacement, modifier = Modifier.fillMaxWidth()) {
                         Text("Check my level first (15 questions)")
+                    }
+                    TextButton(onClick = onBeginner, modifier = Modifier.fillMaxWidth()) {
+                        Text("I\u2019m a complete beginner \u2014 start from A1")
                     }
                 }
             }

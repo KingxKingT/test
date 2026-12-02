@@ -105,7 +105,7 @@ object WriteBank {
                 "On my birthday, we cooked together and told old stories."
             )
         ),
-        "A2:present-continuous" to listOf(
+        "A1:present-continuous" to listOf(
             WriteTask(
                 "Write what is happening in your home right now. Start with: I am ",
                 "I am sitting by the window, and my mother is cooking."
@@ -791,10 +791,82 @@ object WriteBank {
                 "I can lend you my notes if you want."
             )
         ),
+        "A1:be-questions" to listOf(
+            WriteTask(
+                "Ask a friend if they are ready. Start with: Are ",
+                "Are you ready for the trip?"
+            ),
+            WriteTask(
+                "Ask about a family member. Start with: Is ",
+                "Is your brother still a student?"
+            ),
+            WriteTask(
+                "Ask about places. Start with: Are ",
+                "Are the shops open on Sunday?"
+            )
+        ),
+        "A1:possessive-adjectives" to listOf(
+            WriteTask(
+                "Say something your mother does well. Start with: My mother ",
+                "My mother cooks better than anyone I know."
+            ),
+            WriteTask(
+                "Describe something a boy owns. Start with: His ",
+                "His bike is old but very fast."
+            ),
+            WriteTask(
+                "Say what a girl wants. Start with: Her ",
+                "Her dream is to open a small cafe."
+            )
+        ),
+        "A1:question-words" to listOf(
+            WriteTask(
+                "Ask about a thing and a time in one question. Start with: What ",
+                "What music do you like, and when do you listen to it?"
+            ),
+            WriteTask(
+                "Ask about a place. Start with: Where ",
+                "Where would you go if you had a free week?"
+            ),
+            WriteTask(
+                "Ask about a person. Start with: Who ",
+                "Who makes the best food in your family?"
+            )
+        ),
+        "A1:can" to listOf(
+            WriteTask(
+                "Say two things you are able to do. Start with: I can ",
+                "I can cook rice, and I can fix a bicycle."
+            ),
+            WriteTask(
+                "Say one thing you cannot do yet. Start with: I can't ",
+                "I can't drive a car yet, but I am learning."
+            ),
+            WriteTask(
+                "Ask a friend about an ability. Start with: Can ",
+                "Can you play any instrument?"
+            )
+        ),
     )
 }
 object ChunkBank {
     val byTopic: Map<String, List<String>> = mapOf(
+        "A1:be-questions" to listOf(
+            "Am I late? \u2014 flip am/is/are to the front of the sentence.",
+            "Short answers: Yes, she is. / No, they aren\u2019t."
+        ),
+        "A1:possessive-adjectives" to listOf(
+            "his car = he owns it \u00b7 her car = she owns it.",
+            "my/your/his/her + noun \u2014 the noun never takes the."
+        ),
+        "A1:question-words" to listOf(
+            "What = thing \u00b7 Where = place \u00b7 Who = person \u00b7 When = time \u00b7 How = way.",
+            "How old / How many / How much \u2014 how teams up a lot."
+        ),
+        "A1:can" to listOf(
+            "can + plain verb \u2014 no to, no -s, no -ing.",
+            "Requests: Can you open the window?"
+        ),
         "A1:be" to listOf(
             "I'm hungry \u2014 in chat say I'm; I am is for careful writing.",
             "She's / They're \u2014 's and 're glue who to is/are."
@@ -811,7 +883,7 @@ object ChunkBank {
             "one dog \u2192 two dogs (just add s).",
             "There's a dog \u00b7 but two dogs \u2192 there are"
         ),
-        "A2:present-continuous" to listOf(
+        "A1:present-continuous" to listOf(
             "I am + verb-ing \u00b7 we/you/they are \u00b7 he/she/it is",
             "Right now = am/is/are + -ing."
         ),

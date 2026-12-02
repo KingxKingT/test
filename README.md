@@ -85,8 +85,8 @@ What the app does because of it:
 
 | Level | Topics |
 |---|---|
-| A1 Beginner | verb to be · present simple · a/an/the · plurals + there is/are |
-| A2 Elementary | present continuous · past simple · past continuous · comparatives/superlatives · going to · will |
+| A1 Beginner | verb to be · be-questions · present simple · present continuous · a/an/the · plurals + there is/are · pronouns · possessive adjectives · imperatives · question words · possessive 's · can |
+| A2 Elementary | past simple · past continuous · comparatives/superlatives · going to · will |
 | B1 Intermediate | present perfect vs past simple · present perfect continuous · used to & would · future forms · question tags · gerunds & infinitives · 1st/2nd conditionals · modals · connectors (although/however/despite) |
 | B2 Upper-Intermediate | narrative tenses · reported speech · passive · relative clauses · future perfect & continuous · modals of deduction · unreal past (wish/if only) · advanced conditionals (inverted/mixed) |
 | C1 Advanced | inversion · third/mixed conditionals · cleft sentences · participle clauses · verb + preposition + -ing patterns · short answers (so do I / neither have I) · formal linkers (furthermore, nonetheless, consequently) |
@@ -95,7 +95,7 @@ The main teaching path is **B1 → B2**: all 16 topics at those levels carry a g
 -discovery "Notice" step and richer, harder question sets, aligned with the CEFR
 B1/B2 grammar syllabus (British Council / English Grammar Profile).
 
-56 lessons · 316 practice questions + the 15-question optional placement test are bundled offline in
+60 lessons · 336 practice questions + the 15-question optional placement test are bundled offline in
 `app/src/main/java/com/example/grammardaily/data/GrammarCurriculum.kt` and
 `QuestionBank.kt`. Recent additions (benchmarked against englishgrammarpractice.com):
 negatives, subject–verb agreement, stative verbs, collocations, hedging, nominalization,
@@ -138,6 +138,15 @@ Practice tab sends those real mistakes to the AI (cloud key first, on-device mod
 and gets back a personal plan: which lessons to focus on and why, in plain words, plus a
 ready-made "Practice my plan" exercise set built from the AI-chosen lessons. With no AI at all
 it still produces a sensible offline plan from the mistake log.
+
+**Real beginner path (Build 30).** The first screen now offers three honest doors: "I'm a
+complete beginner — start from A1", "Check my level first", and "Start learning — from B1".
+Choosing beginner starts a 12-lesson A1 path in true teaching order (be → be-questions →
+present simple → present continuous → articles → plurals → pronouns → possessive
+adjectives → imperatives → question words → possessive 's → can). Present continuous now
+lives in A1 where it belongs. Every one of the 60 lessons also got a **second fix pair and a
+second reorder sentence**, so reviews rotate between different sentences instead of repeating
+the same one. 60 lessons · 336 questions · 120 fix pairs · 120 reorder sentences, all offline.
 
 ## Tech
 

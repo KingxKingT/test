@@ -45,7 +45,7 @@ object Rules {
             right = "There is a park near my house.",
             why = "\u201cA park\u201d is one thing, so \u201cthere is\u201d."
         ),
-        "A2:present-continuous" to RuleSpec(
+        "A1:present-continuous" to RuleSpec(
             pattern = "[am/is/are] + [verb-ing]",
             examples = listOf("I **am reading** now.", "Look! It **is raining**.", "They **are studying**."),
             short = "Actions happening right now use am/is/are plus -ing.",
@@ -579,6 +579,38 @@ object Rules {
             wrong = "Can you borrow me your pen?",
             right = "Can you lend me your pen?",
             why = "The pen moves to me, so you lend it to me \u2014 I borrow it from you."
+        ),
+        "A1:be-questions" to RuleSpec(
+            pattern = "[Am/Is/Are] + [person] + [the rest]?",
+            examples = listOf("You **are** late. \u2192 **Are** you late?", "**Is** she a doctor?", "**Are** they at home?"),
+            short = "Flip the verb to the front to ask. Am I? Is he? Are they? Never do/does here.",
+            wrong = "Does she is tired?",
+            right = "Is she tired?",
+            why = "With am/is/are we never use do/does \u2014 just flip the verb."
+        ),
+        "A1:possessive-adjectives" to RuleSpec(
+            pattern = "[my/your/his/her/its/our/their] + [thing]",
+            examples = listOf("This is **my** desk.", "**Her** son is six.", "**Their** dog is friendly."),
+            short = "his for he, her for she \u2014 the word sits right before the thing owned.",
+            wrong = "She loves him car.",
+            right = "She loves his car.",
+            why = "Before a noun use his (he owns it) or her (she owns it), never him."
+        ),
+        "A1:question-words" to RuleSpec(
+            pattern = "[What/Where/Who/When/How] + [is/are/do/does] + ...?",
+            examples = listOf("**What** is this?", "**Where** do you live?", "**Who** is she?"),
+            short = "Each word asks for a different missing piece: thing, place, person, time, way.",
+            wrong = "What do you live?",
+            right = "Where do you live?",
+            why = "A place needs Where, not What."
+        ),
+        "A1:can" to RuleSpec(
+            pattern = "[I/You/She/They] + [can / can't] + [plain verb]",
+            examples = listOf("I **can swim**.", "She **can't drive**.", "**Can** you help me?"),
+            short = "can never changes, and the verb stays plain \u2014 can swim, never can to swim.",
+            wrong = "He can plays guitar.",
+            right = "He can play guitar.",
+            why = "After can the verb is always the plain form: no -s, no to, no -ing."
         ),
     )
 

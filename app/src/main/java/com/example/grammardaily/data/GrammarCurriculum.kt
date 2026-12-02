@@ -27,6 +27,28 @@ object GrammarCurriculum {
                 )
             ),
             Topic(
+                id = "A1:be-questions",
+                title = "Questions with am / is / are",
+                explanation = "To ask with am/is/are, move the verb to the front: You are tired. becomes Are you tired?. We ask Am I..., Is he/she/it..., Are you/we/they... and never use do or does.",
+                examples = listOf(
+                    "Are you ready?",
+                    "Is she your sister?",
+                    "Are they at work?",
+                ),
+                tip = "Short answers: Yes, I am. / No, she is not. Never Yes, I do.",
+                icon = "\u2754",
+                discovery = Discovery(
+                    examples = listOf(
+                        "You are late.",
+                        "Are you hungry?",
+                    ),
+                    question = "It is cold. Which question is right?",
+                    options = listOf("Is it cold?", "Does it is cold?", "It is cold?"),
+                    correctIndex = 0,
+                    explanation = "Flip is to the front: Is it cold? No do/does with am/is/are."
+                )
+            ),
+            Topic(
                 id = "A1:present-simple",
                 title = "Present simple for habits and facts",
                 explanation = "Use the base verb for I/you/we/they, and add -s or -es for he/she/it. \u201CDon't\u201D and \u201Cdoesn't\u201D make negatives, \u201Cdo/does\u201D makes questions.",
@@ -46,6 +68,28 @@ object GrammarCurriculum {
                     options = listOf("working", "works", "work"),
                     correctIndex = 1,
                     explanation = "After she, he or it the verb takes an -s."
+                )
+            ),
+            Topic(
+                id = "A1:present-continuous",
+                title = "Present continuous (am/is/are + -ing)",
+                explanation = "Use am/is/are plus the verb with -ing for actions happening right now or around this time.",
+                examples = listOf(
+                    "I am reading a great book.",
+                    "Look! It is raining.",
+                    "They aren't sleeping; they are studying."
+                ),
+                tip = "Verbs like know, like, want and need are almost never continuous: say \u201CI know\u201D, not \u201CI am knowing\u201D.",
+                icon = "\uD83C\uDFC3",
+                discovery = Discovery(
+                    examples = listOf(
+                        "It is raining now.",
+                        "They are studying.",
+                    ),
+                    question = "Look! The baby ___. Which is right?",
+                    options = listOf("sleep", "is sleeping", "sleeps"),
+                    correctIndex = 1,
+                    explanation = "Something happening right now uses am/is/are plus -ing."
                 )
             ),
             Topic(
@@ -115,6 +159,28 @@ object GrammarCurriculum {
                 ),
                 icon = "\uD83D\uDC65"
             )
+            Topic(
+                id = "A1:possessive-adjectives",
+                title = "my, your, his, her",
+                explanation = "my, your, his, her, its, our and their go before a noun to say who it belongs to: my phone, your name, his car, her job.",
+                examples = listOf(
+                    "This is my house.",
+                    "His name is Ali.",
+                    "I like her idea.",
+                ),
+                tip = "his = he owns it, her = she owns it. The noun never takes the after these words.",
+                icon = "\uD83E\uDDF3",
+                discovery = Discovery(
+                    examples = listOf(
+                        "This is my phone.",
+                        "That is her bike.",
+                    ),
+                    question = "Ali owns the car. Which is right?",
+                    options = listOf("Him car is new.", "His car is new.", "He car is new."),
+                    correctIndex = 1,
+                    explanation = "For a man we use his before the thing: his car."
+                )
+            ),
 ,
             Topic(
                 id = "A1:imperatives",
@@ -140,6 +206,29 @@ object GrammarCurriculum {
                 icon = "\uD83D\uDCE3"
             ),
             Topic(
+                id = "A1:question-words",
+                title = "What, where, who, when, how",
+                explanation = "Question words ask for the missing information: What = thing, Where = place, Who = person, When = time, How = way.",
+                examples = listOf(
+                    "Where do you work?",
+                    "What is this?",
+                    "Who is that man?",
+                    "When is your birthday?",
+                ),
+                tip = "Answer with the missing piece: Where? in Cairo. When? on Monday.",
+                icon = "\uD83D\uDDFA\uFE0F",
+                discovery = Discovery(
+                    examples = listOf(
+                        "Where do you live? - In Cairo.",
+                        "When do you wake up? - At six.",
+                    ),
+                    question = "You want to know the PERSON. Which word?",
+                    options = listOf("What", "Who", "Where"),
+                    correctIndex = 1,
+                    explanation = "Who asks for a person: Who is your teacher?"
+                )
+            ),
+            Topic(
                 id = "A1:possessives",
                 title = "Possessive 's: Maria's book",
                 explanation = "To say something belongs to somebody, add 's to the owner: Maria's book, my brother's car. For plurals ending in s, add only the apostrophe: the students' desks.",
@@ -162,30 +251,30 @@ object GrammarCurriculum {
                 ),
                 icon = "\uD83D\uDD11"
             )
-        ))
-        put(Level.A2, listOf(
             Topic(
-                id = "A2:present-continuous",
-                title = "Present continuous (am/is/are + -ing)",
-                explanation = "Use am/is/are plus the verb with -ing for actions happening right now or around this time.",
+                id = "A1:can",
+                title = "can and can't",
+                explanation = "Use can for things you are able to do and can't for things you are not able to do. The verb after can never changes: she can swim, not she can swims.",
                 examples = listOf(
-                    "I am reading a great book.",
-                    "Look! It is raining.",
-                    "They aren't sleeping; they are studying."
+                    "I can swim.",
+                    "She can't drive.",
+                    "Can you help me?",
                 ),
-                tip = "Verbs like know, like, want and need are almost never continuous: say \u201CI know\u201D, not \u201CI am knowing\u201D.",
-                icon = "\uD83C\uDFC3",
+                tip = "Same form for everyone: I can, he can, they can. Negative: cannot (can\u2019t).",
+                icon = "\uD83D\uDCAA",
                 discovery = Discovery(
                     examples = listOf(
-                        "It is raining now.",
-                        "They are studying.",
+                        "I can swim.",
+                        "He can't drive.",
                     ),
-                    question = "Look! The baby ___. Which is right?",
-                    options = listOf("sleep", "is sleeping", "sleeps"),
+                    question = "Which is correct?",
+                    options = listOf("She can to cook.", "She can cook.", "She cans cook."),
                     correctIndex = 1,
-                    explanation = "Something happening right now uses am/is/are plus -ing."
+                    explanation = "After can the verb stays plain: can cook, never can to cook."
                 )
             ),
+        ))
+        put(Level.A2, listOf(
             Topic(
                 id = "A2:past-simple",
                 title = "Past simple",
