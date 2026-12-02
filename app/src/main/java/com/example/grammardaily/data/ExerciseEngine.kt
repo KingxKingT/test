@@ -251,10 +251,19 @@ object ExerciseEngine {
     fun placementTest(): List<Exercise> {
         val test = mutableListOf<Exercise>()
         val kindOrder = listOf(ExKind.TYPE, ExKind.REORDER, ExKind.FIX, ExKind.MCQ)
-        Level.entries.forEachIndexed { band, level ->
-            val topics = GrammarCurriculum.topicsByLevel[level].orEmpty().shuffled().take(3)
-            topics.forEachIndexed { j, topic ->
-                val wanted = kindOrder[(band + j) % kindOrder.size]
+        // Bands A1..B2 from the curriculum; the final band is the hard
+        // "company English test" ending from HardBank. Exactly 3 per band so
+        // the early-stop rule (a failed band of 3) always stays aligned.
+        Level.entries.dropLast(1).forEachIndexed { band, level ->
+            val topics = GrammarCurriculum.topicsByLevel[level].orEmpty().shuffled()
+            var added = 0
+            var cursor = 0
+            var guard = 0
+            while (added < 3 && topics.isNotEmpty() && guard < topics.size * 4) {
+                guard++
+                val topic = topics[cursor % topics.size]
+                cursor++
+                val wanted = kindOrder[(band + added) % kindOrder.size]
                 val mcqHardest = mcqPool(topic.id).lastOrNull()?.let { mcqExercise(it) }
                 val exercise: Exercise? = when (wanted) {
                     ExKind.TYPE -> typePool(topic.id).lastOrNull()
@@ -268,9 +277,13 @@ object ExerciseEngine {
                     ?: reorderExercise(topic.id)
                     ?: fixExercise(topic.id)
                     ?: mcqHardest
-                if (exercise != null) test.add(exercise)
+                if (exercise != null) {
+                    test.add(exercise)
+                    added++
+                }
             }
         }
+        test.addAll(HardBank.items.shuffled().take(3))
         return test
     }
 
@@ -287,10 +300,12 @@ object ExerciseEngine {
 
     fun topicScores(exercises: List<Exercise>, results: List<ExerciseResult>): Map<String, Pair<Int, Int>> {
         val scores = linkedMapOf<String, Pair<Int, Int>>()
-        exercises.forEachIndexed { i, ex ->
-            val correct = results.getOrNull(i)?.correct == true
-            val (c, t) = scores[ex.topicId] ?: Pair(0, 0)
-            scores[ex.topicId] = Pair(c + if (correct) 1 else 0, t + 1)
+        // Only answered questions count — an adaptive test can stop early,
+        // and unanswered levels must not appear as 0/1 failures.
+        results.forEachIndexed { i, res ->
+            val topicId = exercises.getOrNull(i)?.topicId ?: return@forEachIndexed
+            val (c, t) = scores[topicId] ?: Pair(0, 0)
+            scores[topicId] = Pair(c + if (res.correct) 1 else 0, t + 1)
         }
         return scores
     }

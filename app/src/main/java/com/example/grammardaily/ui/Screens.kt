@@ -9,6 +9,7 @@ import androidx.compose.animation.togetherWith
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -56,6 +57,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.example.grammardaily.data.Exercise
+import com.example.grammardaily.data.CloudAi
 import com.example.grammardaily.data.ChunkBank
 import com.example.grammardaily.data.ExerciseEngine
 import com.example.grammardaily.data.ExerciseResult
@@ -130,6 +132,7 @@ fun HomeScreen(
     val current = state ?: return
 
     if (!current.placementDone) {
+        var showConnectAi by remember { mutableStateOf(false) }
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -168,7 +171,26 @@ fun HomeScreen(
                     TextButton(onClick = onBeginner, modifier = Modifier.fillMaxWidth()) {
                         Text("I\u2019m a complete beginner \u2014 start from A1")
                     }
+                    if (CloudAi.configured(context) && CloudAi.isEnabled(context)) {
+                        Text(
+                            text = "\u2705 AI connected \u2014 it will grade your answers, explain your mistakes and build your plan.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                    } else {
+                        TextButton(onClick = { showConnectAi = true }, modifier = Modifier.fillMaxWidth()) {
+                            Text("\uD83D\uDD17 Connect AI (optional \u2014 paste a free key)")
+                        }
+                        Text(
+                            text = "The app teaches fully without AI too. Connecting just makes every explanation smarter.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
+                        )
+                    }
                 }
+            }
+            if (showConnectAi) {
+                ConnectAiDialog(onDismiss = { showConnectAi = false })
             }
         }
         return
@@ -434,26 +456,43 @@ fun HomeScreen(
                         }
                     } else {
                         Text(
-                            text = "Your whole journey \u2014 50 lessons from first words to fluent grammar. Tap any lesson to open it.",
+                            text = "Your journey, one level at a time \u2014 your level is open, tap a level name to peek inside it. Tap any lesson to open it.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Level.entries.forEach { level ->
                             val topics = GrammarCurriculum.topicsByLevel[level].orEmpty()
                             val masteredIn = topics.count { it.id in current.masteredTopicIds }
-                            Text(
-                                text = level.code + " \u00b7 " + level.title +
-                                    " \u2014 $masteredIn of ${topics.size} mastered",
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.padding(top = 6.dp)
-                            )
+                            var expanded by rememberSaveable {
+                                mutableStateOf(level.ordinal == current.level.ordinal)
+                            }
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable { expanded = !expanded }
+                                    .padding(top = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = level.code + " \u00b7 " + level.title +
+                                        " \u2014 $masteredIn of ${topics.size} mastered",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                Text(
+                                    text = if (expanded) "\u25BE" else "\u25B8",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                             LinearProgressIndicator(
                                 progress = {
                                     if (topics.isEmpty()) 0f else masteredIn.toFloat() / topics.size
                                 },
                                 modifier = Modifier.fillMaxWidth()
                             )
+                            if (expanded) {
                             topics.forEach { t ->
                                 val done = t.id in current.masteredTopicIds
                                 val isToday = t.id == todayTopic?.id
@@ -592,6 +631,7 @@ fun HomeScreen(
                                     }
                                 }
                             }
+                            }
                         }
                     }
                 }
@@ -638,8 +678,8 @@ fun HomeScreen(
                     )
                     ActionCard(
                         icon = "\uD83E\uDD16",
-                        title = "AI Coach \u2014 your personal plan",
-                        subtitle = "The AI reads the mistakes you made in tests and practice, then builds what to learn next.",
+                        title = "AI Coach \u2014 teach me from my mistakes",
+                        subtitle = "The AI reads your real mistakes, pulls the rule behind each one, and teaches it back to you \u2014 then builds what to practice next.",
                         highlight = true,
                         onClick = { onCoach() }
                     )
@@ -1780,4 +1820,58 @@ fun ReviewScreen(
             )
         }
     }
+}
+
+@Composable
+private fun ConnectAiDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var key by remember { mutableStateOf(CloudAi.apiKey(context)) }
+    var busy by remember { mutableStateOf(false) }
+    var status by remember { mutableStateOf<String?>(null) }
+    AlertDialog(
+        onDismissRequest = { if (!busy) onDismiss() },
+        title = { Text("Connect AI") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = "Paste a free API key \u2014 Kilo (kilo.ai), cheapllm.shop, Nvidia (build.nvidia.com), " +
+                        "Groq or OpenRouter all give free keys. The key stays on your phone. " +
+                        "You can change the provider later in the Practice tab.",
+                    style = MaterialTheme.typography.bodySmall
+                )
+                OutlinedTextField(
+                    value = key,
+                    onValueChange = { key = it },
+                    label = { Text("API key") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                if (status != null) {
+                    Text(text = status!!, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        },
+        confirmButton = {
+            Button(
+                enabled = !busy && key.isNotBlank(),
+                onClick = {
+                    busy = true
+                    CloudAi.setApiKey(context, key.trim())
+                    CloudAi.setEnabled(context, true)
+                    status = "Checking the key\u2026"
+                    scope.launch {
+                        val reply = withContext(Dispatchers.IO) {
+                            CloudAi.testBlocking(context)
+                        }
+                        busy = false
+                        status = reply
+                    }
+                }
+            ) { Text(if (busy) "Testing\u2026" else "Save & test") }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(if (busy) "Close" else "Not now") }
+        }
+    )
 }

@@ -676,6 +676,25 @@ suspend fun coachPlanBlocking(context: Context): CoachPlan {
                 append(" | correct: ").append(p.getOrElse(4) { "" }).append("\n")
             }
         }
+        // RAG: give the AI the real teaching material for the learner's own
+        // mistake topics, so it explains THEIR errors instead of talking in generalities.
+        val focusIds = (mistakes.mapNotNull { it.split("|").getOrNull(0) }.distinct() + weak)
+            .distinct()
+            .take(4)
+        append("Teaching material for those topics \u2014 use it to explain the learner's own errors:\n")
+        focusIds.forEach { id ->
+            val rule = Rules.forTopic(id)
+            if (rule != null) {
+                append("- ").append(titleOf(id)).append(": pattern: ").append(rule.pattern)
+                if (rule.wrong.isNotBlank()) append(" | wrong: ").append(rule.wrong)
+                if (rule.right.isNotBlank()) append(" | right: ").append(rule.right)
+                if (rule.why.isNotBlank()) append(" | why: ").append(rule.why)
+                append("\n")
+            }
+            ChunkBank.byTopic[id]?.firstOrNull()?.let {
+                append("- memory hook: ").append(it).append("\n")
+            }
+        }
         append("Lessons the learner can study (id - title):\n")
         allTopics.filter { levelOf(it.id) <= state.level.ordinal }.forEach { t ->
             append(t.id).append(" - ").append(t.title).append("\n")
@@ -683,8 +702,9 @@ suspend fun coachPlanBlocking(context: Context): CoachPlan {
         append("Reply in EXACTLY this format, nothing else:\n")
         append("FOCUS: <lesson-id>, <lesson-id>, <lesson-id>\n")
         append("PLAN:\n")
-        append("<3-5 short sentences in very simple words: what the learner should work on next and why, " +
-            "based on their real mistakes above. Use only lesson ids from the list.>\n")
+        append("<Teach, do not just assign. For each main mistake above: explain the rule in very simple " +
+            "words, show the learner's wrong sentence corrected, and give ONE example sentence to copy. " +
+            "3-6 short sentences total. Use only lesson ids from the list.>\n")
     }
 
     val raw = AiJudge.askAiBlocking(context, prompt)
@@ -705,11 +725,23 @@ suspend fun coachPlanBlocking(context: Context): CoachPlan {
     val mistakeTopics = mistakes.mapNotNull { it.split("|").getOrNull(0) }.distinct()
     val focus = (mistakeTopics.take(2) + weak.take(2)).distinct().ifEmpty { fallbackFocus }.take(3)
     val names = focus.map { titleOf(it) }
+    val topMistake = mistakes.firstOrNull()
+    val teachLine = if (topMistake != null) {
+        val parts = topMistake.split("|")
+        val rule = Rules.forTopic(parts.getOrElse(0) { "" })
+        val wrote = parts.getOrElse(3) { "" }
+        val right = parts.getOrElse(4) { "" }
+        if (wrote.isNotBlank() && right.isNotBlank()) {
+            " Last one: you wrote \u201c$wrote\u201d \u2014 the right form is \u201c$right\u201d. " +
+                (rule?.short?.takeIf { it.isNotBlank() } ?: "Practice the lesson and the pattern will stick.")
+        } else ""
+    } else ""
     return CoachPlan(
         focus,
         "Your recent mistakes point to these lessons: " + names.joinToString(", ") +
-            ". Practice them below. Read the why on every answer you get wrong \u2014 the reason is the lesson. " +
-            "Come back tomorrow and I will build you a fresh plan.",
+            ". Practice them below. Read the why on every answer you get wrong \u2014 the reason is the lesson." +
+            teachLine +
+            " Come back tomorrow and I will build you a fresh plan.",
         "offline"
     )
 }

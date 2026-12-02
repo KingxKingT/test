@@ -7,6 +7,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.scaleIn
 import android.content.Context
+import androidx.activity.compose.BackHandler
 import android.speech.tts.TextToSpeech
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -564,7 +565,8 @@ fun ExerciseRunner(
     passMessage: String,
     failMessage: String,
     onDone: (results: List<ExerciseResult>, correct: Int, total: Int) -> Unit,
-    onExit: (() -> Unit)?
+    onExit: (() -> Unit)?,
+    stopWhen: ((List<ExerciseResult>) -> Boolean)? = null
 ) {
     var index by remember(exercises) { mutableIntStateOf(0) }
     val results = remember(exercises) { mutableStateOf(listOf<ExerciseResult>()) }
@@ -581,11 +583,15 @@ fun ExerciseRunner(
 
     if (index >= exercises.size) {
         val correct = results.value.count { it.correct }
-        val passed = correct.toDouble() / exercises.size >= passFraction
+        val answered = maxOf(results.value.size, 1)
+        val passed = correct.toDouble() / answered >= passFraction
         val resultEmoji = when {
-            correct == exercises.size -> "\uD83C\uDF89"
+            results.value.isNotEmpty() && correct == answered -> "\uD83C\uDF89"
             passed -> "\u2705"
             else -> "\uD83D\uDCAA"
+        }
+        if (onExit != null) {
+            BackHandler { onExit.invoke() }
         }
         Column(
             modifier = Modifier
@@ -594,7 +600,14 @@ fun ExerciseRunner(
             verticalArrangement = Arrangement.spacedBy(14.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(modifier = Modifier.weight(0.3f))
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
             AnimatedVisibility(
                 visible = true,
                 enter = scaleIn(initialScale = 0.4f, animationSpec = tween(350)) + fadeIn()
@@ -604,7 +617,7 @@ fun ExerciseRunner(
                         text = resultEmoji,
                         style = MaterialTheme.typography.displaySmall
                     )
-                    Text(text = "$correct / ${exercises.size}", style = MaterialTheme.typography.displaySmall)
+                    Text(text = "$correct / ${results.value.size}", style = MaterialTheme.typography.displaySmall)
                 }
             }
             Text(text = title, style = MaterialTheme.typography.titleLarge)
@@ -612,7 +625,7 @@ fun ExerciseRunner(
                 text = if (passed) passMessage else failMessage,
                 style = MaterialTheme.typography.bodyMedium
             )
-            if (correct == exercises.size) {
+            if (results.value.isNotEmpty() && correct == answered) {
                 Text(
                     text = "Perfect round \u2014 every single answer right!",
                     style = MaterialTheme.typography.bodyMedium,
@@ -693,11 +706,16 @@ fun ExerciseRunner(
                     }
                 }
             }
+            }
             Button(
-                onClick = { onDone(results.value, correct, exercises.size) },
+                onClick = { onDone(results.value, correct, results.value.size) },
                 modifier = Modifier.fillMaxWidth()
             ) { Text("Continue") }
-            Spacer(modifier = Modifier.weight(1f))
+            if (onExit != null) {
+                TextButton(onClick = onExit, modifier = Modifier.fillMaxWidth()) {
+                    Text("\u2190 Back home")
+                }
+            }
         }
         return
     }
@@ -742,7 +760,13 @@ fun ExerciseRunner(
                         ?: exercise.answer.ifBlank { exercise.options.getOrNull(exercise.correctIndex).orEmpty() }
                 )
             },
-            onNext = { index = index + 1 },
+            onNext = {
+                if (stopWhen != null && stopWhen.invoke(results.value)) {
+                    index = exercises.size
+                } else {
+                    index = index + 1
+                }
+            },
             nextLabel = if (index + 1 >= exercises.size) "See my result" else "Next question",
             onAppealed = {
                 if (results.value.isNotEmpty()) {
@@ -871,7 +895,7 @@ fun PlacementScreen(
 
     ExerciseRunner(
         title = "Full grammar test",
-        subtitle = "type, reorder, fix and pick \u2014 answer honestly",
+        subtitle = "starts easy, gets harder \u2014 it stops when a level beats you",
         exercises = exercises,
         passFraction = 1.0,
         showHints = false,
@@ -880,7 +904,10 @@ fun PlacementScreen(
         onDone = { results, _, _ ->
             result = Placement.evaluate(exercises, results)
         },
-        onExit = onExit
+        onExit = onExit,
+        stopWhen = { rs ->
+            rs.size % 3 == 0 && rs.takeLast(3).count { it.correct } < 2
+        }
     )
 }
 

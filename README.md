@@ -8,7 +8,12 @@ teaches you one grammar lesson every day until you have mastered the whole path.
 1. **Teaching first — the test is optional** — you can skip straight into daily
    lessons ("No test — start from B1"). The short 15-question check (mixed
    type / reorder / fix / multiple-choice across 5 bands, A1→C1) is there only if
-   you want your level and a "study this next" list. Daily practice has **no pass
+   you want your level and a "study this next" list. The check **starts easy and
+   gets harder**, ending with a hard company-test-style section (verb patterns,
+   -ly adverbs, conditionals, passive, reported speech, inversion) — and it
+   **stops early** once a level beats you, so nobody wastes time on questions
+   far above or below them. You can also **connect a cloud AI key right on the
+   first screen** before taking the test. Daily practice has **no pass
    or fail gate**: every finished set counts as a lesson done, and mistakes just
    schedule more teaching.
 2. **One lesson per day — show, don't explain** — every rule fits on one screen:
