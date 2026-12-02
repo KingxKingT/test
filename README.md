@@ -132,6 +132,13 @@ The home-screen **widget** now teaches too: it shows today's lesson with a real 
 wrong→right card from the Mistake Clinic, picked to match the learner's level and rotated
 every day.
 
+**AI Coach (Build 29).** Every mistake the learner makes in lessons, quizzes and reviews is now
+logged (what was asked, what they wrote, what was right). The new **AI Coach** section in the
+Practice tab sends those real mistakes to the AI (cloud key first, on-device model as fallback)
+and gets back a personal plan: which lessons to focus on and why, in plain words, plus a
+ready-made "Practice my plan" exercise set built from the AI-chosen lessons. With no AI at all
+it still produces a sensible offline plan from the mistake log.
+
 ## Tech
 
 - Kotlin + Jetpack Compose (Material 3), single Activity

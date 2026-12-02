@@ -36,6 +36,7 @@ object ProgressStore {
     private const val KEY_FREEZE = "streak_freezes"
     private const val KEY_FREEZE_EARN = "freeze_earned"
     private const val KEY_LOG = "activity_log"
+    private const val KEY_MISTAKES = "mistake_log"
 
     private const val MASTERY_BOX = 4
     private val REVIEW_INTERVALS = mapOf(1 to 1L, 2 to 3L, 3 to 7L, 4 to 14L)
@@ -292,7 +293,27 @@ object ProgressStore {
             .edit()
             .putStringSet(KEY_WRONG, wrong.filterValues { it > 0 }.map { "${it.key}:${it.value}" }.toSet())
             .apply()
+        results.filter { !it.correct && it.prompt.isNotBlank() }.forEach { r ->
+            logMistake(context, r.topicId, r.kind.name, r.prompt, r.given.orEmpty(), r.rightAnswer)
+        }
     }
+
+    /** One real mistake, kept as topic|kind|prompt|given|right so the AI coach can read it. */
+    private fun logMistake(context: Context, topicId: String, kind: String, prompt: String, given: String, right: String) {
+        fun clean(s: String) = s.replace("|", " ").replace("\n", " ").take(120)
+        val entry = listOf(clean(topicId), clean(kind), clean(prompt), clean(given), clean(right)).joinToString("|")
+        val cur = prefs(context).getString(KEY_MISTAKES, null).orEmpty().split("\n").filter { it.isNotBlank() }
+        val combined = (cur + entry).takeLast(40)
+        prefs(context).edit().putString(KEY_MISTAKES, combined.joinToString("\n")).apply()
+    }
+
+    /** Most recent mistakes first. */
+    fun recentMistakes(context: Context): List<String> =
+        prefs(context).getString(KEY_MISTAKES, null).orEmpty()
+            .split("\n")
+            .filter { it.isNotBlank() }
+            .reversed()
+    
 
     fun findTopicById(id: String): Topic? = findTopic(id)
 

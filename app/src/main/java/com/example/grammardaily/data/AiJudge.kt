@@ -33,6 +33,13 @@ data class JudgeResult(
     val byAi: Boolean
 )
 
+/** The AI coach output: which lessons to focus on, and the plan in plain words. */
+data class CoachPlan(
+    val focus: List<String>,
+    val text: String,
+    val source: String
+)
+
 object AiJudge {
 
     private const val DIR = "ai_teacher"
@@ -609,4 +616,86 @@ object AiJudge {
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
             judgeBlocking(context, exercise, given)
         }
+}
+
+
+suspend fun coachPlanBlocking(context: Context): CoachPlan {
+    val state = ProgressStore.readState(context)
+    val allTopics = GrammarCurriculum.topicsByLevel.values.flatten()
+    fun titleOf(id: String) = allTopics.firstOrNull { it.id == id }?.title ?: id
+    fun levelOf(id: String) = Level.entries.firstOrNull { it.code == id.substringBefore(":") }?.ordinal ?: 99
+    val weak = state.weakTopicIds.toList()
+    val mistakes = ProgressStore.recentMistakes(context).take(12)
+
+    val fallbackFocus = run {
+        if (weak.isNotEmpty()) weak.take(3)
+        else {
+            val candidates = allTopics.filter {
+                levelOf(it.id) <= state.level.ordinal && it.id !in state.masteredTopicIds
+            }
+            if (candidates.isNotEmpty()) candidates.take(3).map { it.id }
+            else allTopics.take(3).map { it.id }
+        }
+    }
+
+    if (mistakes.isEmpty() && weak.isEmpty()) {
+        return CoachPlan(
+            fallbackFocus,
+            "I have no mistakes from you yet \u2014 good sign! Finish a lesson or a quiz, then come back: " +
+                "I will read your real mistakes and build a plan around them. For now, practice the lessons below.",
+            "offline"
+        )
+    }
+
+    val prompt = buildString {
+        append("You are the AI coach inside an English grammar learning app. The learner is level ")
+        append(state.level.code).append(".\n")
+        append("Weak topics (most mistakes recently): ")
+        append(if (weak.isEmpty()) "(none recorded)" else weak.joinToString(", ") { titleOf(it) + " (" + it + ")" })
+        append("\n")
+        if (mistakes.isNotEmpty()) {
+            append("The learner's last mistakes, in the form topic | exercise | learner wrote | correct answer:\n")
+            mistakes.forEach { m ->
+                val p = m.split("|")
+                append("- ").append(p.getOrElse(0) { "" }).append(" | ").append(p.getOrElse(2) { "" })
+                append(" | wrote: ").append(p.getOrElse(3) { "" })
+                append(" | correct: ").append(p.getOrElse(4) { "" }).append("\n")
+            }
+        }
+        append("Lessons the learner can study (id - title):\n")
+        allTopics.filter { levelOf(it.id) <= state.level.ordinal }.forEach { t ->
+            append(t.id).append(" - ").append(t.title).append("\n")
+        }
+        append("Reply in EXACTLY this format, nothing else:\n")
+        append("FOCUS: <lesson-id>, <lesson-id>, <lesson-id>\n")
+        append("PLAN:\n")
+        append("<3-5 short sentences in very simple words: what the learner should work on next and why, " +
+            "based on their real mistakes above. Use only lesson ids from the list.>\n")
+    }
+
+    val raw = AiJudge.askAiBlocking(context, prompt)
+    if (!raw.isNullOrBlank()) {
+        val ids = Regex("[ABC][12]:[a-z\\-]+").findAll(raw)
+            .map { it.value }
+            .filter { id -> allTopics.any { it.id == id } }
+            .distinct()
+            .take(3)
+            .toList()
+        val planText = raw.substringAfter("PLAN:", "").trim().ifBlank { raw.trim() }
+        if (planText.isNotBlank()) {
+            val source = if (CloudAi.usableNow(context)) "cloud" else "device"
+            return CoachPlan(ids.ifEmpty { fallbackFocus }, planText, source)
+        }
+    }
+
+    val mistakeTopics = mistakes.mapNotNull { it.split("|").getOrNull(0) }.distinct()
+    val focus = (mistakeTopics.take(2) + weak.take(2)).distinct().ifEmpty { fallbackFocus }.take(3)
+    val names = focus.map { titleOf(it) }
+    return CoachPlan(
+        focus,
+        "Your recent mistakes point to these lessons: " + names.joinToString(", ") +
+            ". Practice them below. Read the why on every answer you get wrong \u2014 the reason is the lesson. " +
+            "Come back tomorrow and I will build you a fresh plan.",
+        "offline"
+    )
 }

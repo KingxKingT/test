@@ -63,6 +63,7 @@ import com.example.grammardaily.data.GrammarCurriculum
 import com.example.grammardaily.data.Level
 import com.example.grammardaily.data.MistakeBank
 import com.example.grammardaily.data.Placement
+import com.example.grammardaily.data.AiJudge
 import com.example.grammardaily.data.ProgressStore
 import com.example.grammardaily.data.ProgressState
 import com.example.grammardaily.data.QuestionBank
@@ -71,6 +72,7 @@ import com.example.grammardaily.data.Rules
 import com.example.grammardaily.data.Topic
 import com.example.grammardaily.data.TranslateBank
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 
 sealed interface AppScreen {
@@ -85,6 +87,8 @@ sealed interface AppScreen {
     data object Essay : AppScreen
     data class QuickRecall(val exercises: List<Exercise>) : AppScreen
     data class MixedQuiz(val exercises: List<Exercise>) : AppScreen
+    data object Coach : AppScreen
+    data class CoachPractice(val exercises: List<Exercise>) : AppScreen
 }
 
 private data class ShownOption(val originalIndex: Int, val text: String, val isCorrect: Boolean)
@@ -110,6 +114,7 @@ fun HomeScreen(
     onOpenEssay: () -> Unit,
     onQuickRecall: () -> Unit,
     onMixedQuiz: () -> Unit,
+    onCoach: () -> Unit,
     textScale: Float,
     onTextScale: (Float) -> Unit
 ) {
@@ -625,6 +630,13 @@ fun HomeScreen(
                         highlight = false,
                         onClick = { onMixedQuiz() }
                     )
+                    ActionCard(
+                        icon = "\uD83E\uDD16",
+                        title = "AI Coach \u2014 your personal plan",
+                        subtitle = "The AI reads the mistakes you made in tests and practice, then builds what to learn next.",
+                        highlight = true,
+                        onClick = { onCoach() }
+                    )
                     if (weakTopics.isNotEmpty()) {
                         var showWeak by remember { mutableStateOf(false) }
                         Card(
@@ -973,6 +985,145 @@ private fun StatCard(modifier: Modifier, icon: String, value: String, label: Str
 }
 
 @Composable
+fun CoachScreen(
+    onExit: () -> Unit,
+    onStartPlan: (List<Exercise>) -> Unit
+) {
+    val context = LocalContext.current
+    var plan by remember { mutableStateOf<AiJudge.CoachPlan?>(null) }
+    var loading by remember { mutableStateOf(true) }
+    val mistakes = remember { ProgressStore.recentMistakes(context).take(3) }
+
+    LaunchedEffect(Unit) {
+        plan = withContext(Dispatchers.IO) { AiJudge.coachPlanBlocking(context) }
+        loading = false
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        TextButton(onClick = onExit) { Text("\u2190 Back") }
+        Text(
+            text = "\uD83E\uDD16 AI Coach",
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold
+        )
+        Text(
+            text = "The AI reads the mistakes you made in tests and practice, then builds your personal plan.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+
+        if (mistakes.isNotEmpty()) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+            ) {
+                Column(
+                    modifier = Modifier.padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        text = "Your last mistakes",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    mistakes.forEach { m ->
+                        val p = m.split("|")
+                        Text(
+                            text = "\u2022 " + p.getOrElse(2) { "" },
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                        Text(
+                            text = "You wrote: " + p.getOrElse(3) { "" },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                        Text(
+                            text = "Right: " + p.getOrElse(4) { "" },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
+            }
+        } else {
+            Text(
+                text = "No mistakes recorded yet \u2014 finish a lesson or a quiz and come back.",
+                style = MaterialTheme.typography.bodyMedium
+            )
+        }
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
+        ) {
+            Column(
+                modifier = Modifier.padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = "Your plan",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                )
+                if (loading) {
+                    Text(
+                        text = "\uD83E\uDDE0 The AI is reading your mistakes\u2026",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer
+                    )
+                } else {
+                    val p = plan
+                    if (p != null) {
+                        Text(
+                            text = p.text,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer
+                        )
+                        Text(
+                            text = "Made by: " + when (p.source) {
+                                "cloud" -> "your cloud AI"
+                                "device" -> "the on-device AI"
+                                else -> "offline plan (no AI available)"
+                            },
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f)
+                        )
+                    }
+                }
+            }
+        }
+
+        val p = plan
+        if (!loading && p != null) {
+            val focusTitles = p.focus.mapNotNull { id -> ProgressStore.findTopicById(id)?.title }
+            if (focusTitles.isNotEmpty()) {
+                Text(
+                    text = "Focus lessons:",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold
+                )
+                focusTitles.forEach { t ->
+                    Text(text = "\u2022 " + t, style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+            Button(
+                onClick = {
+                    val exs = p.focus.flatMap { id -> ExerciseEngine.practiceSet(id).take(3) }
+                    if (exs.isNotEmpty()) onStartPlan(exs)
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Practice my plan") }
+        }
+    }
+}
+
 private fun ActionCard(
     icon: String,
     title: String,

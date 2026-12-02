@@ -725,7 +725,15 @@ fun ExerciseRunner(
             exercise = exercise,
             showHint = showHints,
             onAnswered = { correct, given ->
-                results.value = results.value + ExerciseResult(exercise.topicId, exercise.kind, correct, given)
+                results.value = results.value + ExerciseResult(
+                    exercise.topicId,
+                    exercise.kind,
+                    correct,
+                    given,
+                    exercise.prompt,
+                    exercise.accepted.firstOrNull()
+                        ?: exercise.answer.ifBlank { exercise.options.getOrNull(exercise.correctIndex).orEmpty() }
+                )
             },
             onNext = { index = index + 1 },
             nextLabel = if (index + 1 >= exercises.size) "See my result" else "Next question",

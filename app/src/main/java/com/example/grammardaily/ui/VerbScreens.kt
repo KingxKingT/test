@@ -700,7 +700,7 @@ fun AiTeacherCard(refresh: Int) {
                     Text(text = cloudStatus, style = MaterialTheme.typography.bodySmall)
                 }
                 Text(
-                    text = "Build 28 \u2014 every lesson starts by noticing and ends by remembering. If you cannot see this line, you are running an older app.",
+                    text = "Build 29 \u2014 AI Coach: the AI reads your mistakes and builds your plan. If you cannot see this line, you are running an older app.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

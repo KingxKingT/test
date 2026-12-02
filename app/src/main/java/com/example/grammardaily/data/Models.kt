@@ -69,5 +69,7 @@ data class ExerciseResult(
     val topicId: String,
     val kind: ExKind,
     val correct: Boolean,
-    val given: String? = null
+    val given: String? = null,
+    val prompt: String = "",
+    val rightAnswer: String = ""
 )
