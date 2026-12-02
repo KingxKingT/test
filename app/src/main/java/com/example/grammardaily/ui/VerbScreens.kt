@@ -630,17 +630,24 @@ fun AiTeacherCard(refresh: Int) {
                     )
                 }
                 if (cloudProviderIdx == customIdx) {
+                    Text(
+                        text = "Custom \u2014 works with ANY OpenAI-compatible API, famous or not. " +
+                            "Paste the base URL (like https://my-api.com/v1) or the full \u2026/chat/completions link, " +
+                            "the model name your API expects, and your key below. The app finds the right endpoint automatically.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                     OutlinedTextField(
                         value = customBase,
                         onValueChange = { customBase = it },
-                        label = { Text("Base URL (e.g. https://cheapllm.shop/v1)") },
+                        label = { Text("API base URL (e.g. https://my-api.com/v1)") },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth()
                     )
                     OutlinedTextField(
                         value = customModel,
                         onValueChange = { customModel = it },
-                        label = { Text("Model name (e.g. deepseek-v4.1-flash-1017)") },
+                        label = { Text("Model name (exactly as your API calls it)") },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth()
                     )
@@ -700,7 +707,7 @@ fun AiTeacherCard(refresh: Int) {
                     Text(text = cloudStatus, style = MaterialTheme.typography.bodySmall)
                 }
                 Text(
-                    text = "Build 31.1 \u2014 the app now teaches instead of just correcting: every wrong answer shows the rule behind it and is followed by a different question on the same rule, and repeating the same question no longer counts toward mastery. If you cannot see this line, you are running an older app.",
+                    text = "Build 31.2 \u2014 any OpenAI-compatible API now works, famous or not: pick Custom and paste your own URL, model name and key \u2014 the app finds the right endpoint automatically, even from a full endpoint link. If you cannot see this line, you are running an older app.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

@@ -124,6 +124,23 @@ object CloudAi {
     }
 
     /**
+     * Candidate OpenAI-compatible endpoints for a base URL, most likely first.
+     * Any URL form the user pastes should work: a full endpoint link, a /v1
+     * base, a bare host, or something exotic like /api/gateway.
+     */
+    private fun endpointsFor(baseUrl: String): List<String> {
+        val b = baseUrl.trim().trimEnd('/')
+        return when {
+            b.isBlank() -> emptyList()
+            b.endsWith("/chat/completions") -> listOf(b)
+            Regex("/v[0-9]+$").containsMatchIn(b) ||
+                b.endsWith("/api") || b.endsWith("/gateway") ->
+                listOf(b + "/chat/completions")
+            else -> listOf(b + "/chat/completions", b + "/v1/chat/completions")
+        }
+    }
+
+    /**
      * One blocking chat call. Returns the reply text, or null on any failure
      * (no key, offline, bad key, provider down) \u2014 callers fall back to the
      * on-phone AI or the offline checker.
@@ -137,30 +154,40 @@ object CloudAi {
         if (!configured(context)) return null
         val provider = currentProvider(context)
         if (provider.baseUrl.isBlank() || provider.model.isBlank()) return null
-        return try {
-            val conn = URL(provider.baseUrl.trimEnd('/') + "/chat/completions")
-                .openConnection() as HttpURLConnection
-            conn.requestMethod = "POST"
-            conn.connectTimeout = 8_000
-            conn.readTimeout = timeoutMs
-            conn.doOutput = true
-            conn.setRequestProperty("Content-Type", "application/json")
-            conn.setRequestProperty("Authorization", "Bearer " + apiKey(context))
-            if (provider.baseUrl.contains("openrouter")) {
-                conn.setRequestProperty("X-Title", "Grammar Daily")
+        val endpoints = endpointsFor(provider.baseUrl)
+        if (endpoints.isEmpty()) return null
+        endpoints.forEachIndexed { ei, endpoint ->
+            var conn: HttpURLConnection? = null
+            try {
+                conn = URL(endpoint).openConnection() as HttpURLConnection
+                conn.requestMethod = "POST"
+                conn.connectTimeout = 8_000
+                conn.readTimeout = timeoutMs
+                conn.doOutput = true
+                conn.setRequestProperty("Content-Type", "application/json")
+                conn.setRequestProperty("Accept", "application/json")
+                conn.setRequestProperty("Authorization", "Bearer " + apiKey(context))
+                if (provider.baseUrl.contains("openrouter")) {
+                    conn.setRequestProperty("X-Title", "Grammar Daily")
+                }
+                val body = "{\"model\":\"" + jsonEscape(provider.model) +
+                    "\",\"messages\":[{\"role\":\"user\",\"content\":\"" + jsonEscape(prompt) +
+                    "\"}],\"temperature\":0,\"max_tokens\":" + maxTokens + "}"
+                conn.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }
+                val code = conn.responseCode
+                val stream = if (code in 200..299) conn.inputStream else conn.errorStream
+                val text = stream?.bufferedReader()?.use { it.readText() } ?: ""
+                if (code in 200..299) return extractContent(text)
+                // Wrong endpoint path \u2014 try the next candidate form. Anything
+                // else (bad key, bad model, server down) is final.
+                if (code != 404 && code != 405) return null
+            } catch (e: Exception) {
+                return null
+            } finally {
+                conn?.disconnect()
             }
-            val body = "{\"model\":\"" + jsonEscape(provider.model) +
-                "\",\"messages\":[{\"role\":\"user\",\"content\":\"" + jsonEscape(prompt) +
-                "\"}],\"temperature\":0,\"max_tokens\":" + maxTokens + "}"
-            conn.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }
-            val code = conn.responseCode
-            val stream = if (code in 200..299) conn.inputStream else conn.errorStream
-            val text = stream?.bufferedReader()?.use { it.readText() } ?: ""
-            conn.disconnect()
-            if (code in 200..299) extractContent(text) else null
-        } catch (e: Exception) {
-            null
         }
+        return null
     }
 
     /** Quick test used by the "Test" button in the Laya card. */
@@ -173,7 +200,7 @@ object CloudAi {
             reply != null ->
                 "The cloud answered something unexpected: " + reply.trim().take(80)
             else ->
-                "The cloud did not answer \u2014 check the key, the provider, and the internet. The AI on the phone is still working."
+                "The cloud did not answer \u2014 check the key, the URL, the model name, and the internet. The AI on the phone is still working."
         }
     }
 

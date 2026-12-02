@@ -1835,6 +1835,10 @@ private fun ConnectAiDialog(onDismiss: () -> Unit) {
     var key by remember { mutableStateOf(CloudAi.apiKey(context)) }
     var busy by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf<String?>(null) }
+    var useCustom by remember { mutableStateOf(false) }
+    var customBase by remember { mutableStateOf(CloudAi.customBaseUrl(context)) }
+    var customModel by remember { mutableStateOf(CloudAi.customModelName(context)) }
+    val customReady = customBase.isNotBlank() && customModel.isNotBlank()
     AlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
         title = { Text("Connect AI") },
@@ -1853,6 +1857,35 @@ private fun ConnectAiDialog(onDismiss: () -> Unit) {
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
+                TextButton(onClick = { useCustom = !useCustom }) {
+                    Text(
+                        text = if (useCustom) "\u25BE Hide my own API (custom URL + model)"
+                        else "\u25B8 Use any other AI \u2014 my own URL, model and key",
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+                if (useCustom) {
+                    Text(
+                        text = "Works with every OpenAI-compatible API. Paste the base URL (like https://my-api.com/v1) " +
+                            "or the full endpoint link \u2014 the app finds the right address automatically.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    OutlinedTextField(
+                        value = customBase,
+                        onValueChange = { customBase = it },
+                        label = { Text("API base URL") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    OutlinedTextField(
+                        value = customModel,
+                        onValueChange = { customModel = it },
+                        label = { Text("Model name") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
                 if (status != null) {
                     Text(text = status!!, style = MaterialTheme.typography.bodySmall)
                 }
@@ -1860,9 +1893,14 @@ private fun ConnectAiDialog(onDismiss: () -> Unit) {
         },
         confirmButton = {
             Button(
-                enabled = !busy && key.isNotBlank(),
+                enabled = !busy && key.isNotBlank() && (!useCustom || customReady),
                 onClick = {
                     busy = true
+                    if (useCustom && customReady) {
+                        CloudAi.setProvider(context, CloudAi.providers.size)
+                        CloudAi.setCustomBaseUrl(context, customBase)
+                        CloudAi.setCustomModelName(context, customModel)
+                    }
                     CloudAi.setApiKey(context, key.trim())
                     CloudAi.setEnabled(context, true)
                     status = "Checking the key\u2026"
