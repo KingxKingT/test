@@ -340,15 +340,19 @@ object ProgressStore {
         var correct = 0
         val familyWrong = mutableMapOf<String, Int>()
         log.forEach { entry ->
-            val parts = entry.split(':')
-            if (parts.size != 3) return@forEach
-            val day = runCatching { LocalDate.parse(parts[0]) }.getOrNull() ?: return@forEach
-            val ok = parts[2].toIntOrNull() ?: return@forEach
+            // entry = date:topicId:0|1 — topicId itself contains ':' (A1:be), so
+            // split on the FIRST and LAST colon, not on every colon.
+            val first = entry.indexOf(':')
+            val last = entry.lastIndexOf(':')
+            if (first <= 0 || last <= first) return@forEach
+            val day = runCatching { LocalDate.parse(entry.substring(0, first)) }.getOrNull() ?: return@forEach
+            val ok = entry.substring(last + 1).toIntOrNull() ?: return@forEach
             if (day < cutoff) return@forEach
+            val topicId = entry.substring(first + 1, last)
             answered += 1
             if (ok == 1) correct += 1
             if (ok == 0) {
-                val family = TopicFamily.familyOf(parts[1])
+                val family = TopicFamily.familyOf(topicId)
                 familyWrong[family] = (familyWrong[family] ?: 0) + 1
             }
         }

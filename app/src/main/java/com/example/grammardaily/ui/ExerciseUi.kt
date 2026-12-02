@@ -393,13 +393,19 @@ fun ExerciseItem(
                                     onClick = { retrying = true },
                                     modifier = Modifier.fillMaxWidth()
                                 ) { Text("Try again") }
-                                TextButton(onClick = {
-                                    checked = true
-                                    wasCorrect = true
-                                    judgedNote = "You chose to accept your own answer \u2014 compare it with the model answer."
-                                    onAnswered(true, typed)
-                                    onAppealed()
-                                }) { Text("\uD83D\uDE4F My answer makes sense too") }
+                                // Open-ended kinds only: a different wording can genuinely be right,
+                                // and the AI sometimes false-rejects. For TYPE/FIX/LISTEN there is one
+                                // right answer — counting an appeal as correct would poison the
+                                // review schedule (the mistake would never come back).
+                                if (exercise.kind == ExKind.WRITE || exercise.kind == ExKind.TRANSLATE) {
+                                    TextButton(onClick = {
+                                        checked = true
+                                        wasCorrect = true
+                                        judgedNote = "You chose to accept your own answer \u2014 compare it with the model answer."
+                                        onAnswered(true, typed)
+                                        onAppealed()
+                                    }) { Text("\uD83D\uDE4F My answer makes sense too") }
+                                }
                             }
                         }
                     }

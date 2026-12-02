@@ -1748,10 +1748,19 @@ fun ReviewScreen(
             ExerciseItem(
                 exercise = exercise,
                 showHint = true,
-                onAnswered = { correct, _ ->
+                onAnswered = { correct, given ->
                     ProgressStore.recordAnswers(
                         context,
-                        listOf(com.example.grammardaily.data.ExerciseResult(topic.id, exercise.kind, correct))
+                        listOf(
+                            com.example.grammardaily.data.ExerciseResult(
+                                topicId = topic.id,
+                                kind = exercise.kind,
+                                correct = correct,
+                                given = given,
+                                prompt = exercise.prompt,
+                                rightAnswer = exercise.accepted.firstOrNull() ?: exercise.answer
+                            )
+                        )
                     )
                     if (!correct) {
                         ProgressStore.markReviewWrong(context, topic.id)

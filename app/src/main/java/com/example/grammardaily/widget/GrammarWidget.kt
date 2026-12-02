@@ -46,7 +46,8 @@ class GrammarWidget : GlanceAppWidget() {
         val allDone = state.allMasteredFinished
 
         // One real learner mistake per day, picked to fit the learner's level.
-        val dayIndex = (System.currentTimeMillis() / 86_400_000L).toInt()
+        // LocalDate-based so the card flips at local midnight, like the rest of the app.
+        val dayIndex = java.time.LocalDate.now().toEpochDay().toInt()
         val mistakePool = MistakeBank.cards.filter { c ->
             (Level.entries.firstOrNull { it.code == c.topicId.substringBefore(":") }?.ordinal ?: 99) <=
                 state.level.ordinal
@@ -119,6 +120,16 @@ class GrammarWidget : GlanceAppWidget() {
                         } else if (allDone) {
                             Text(
                                 text = "All lessons mastered \u2014 keep reading real English!",
+                                style = TextStyle(
+                                    color = GlanceTheme.colors.onBackground,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 12.sp
+                                ),
+                                maxLines = 2
+                            )
+                        } else if (state.dueReviewTopics.isNotEmpty()) {
+                            Text(
+                                text = "\uD83D\uDD01 Reviews are due \u2014 tap to keep them yours",
                                 style = TextStyle(
                                     color = GlanceTheme.colors.onBackground,
                                     fontWeight = FontWeight.Bold,
