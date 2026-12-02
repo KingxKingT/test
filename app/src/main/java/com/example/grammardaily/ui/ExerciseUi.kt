@@ -529,10 +529,11 @@ fun ExerciseItem(
                                 color = MaterialTheme.colorScheme.onErrorContainer
                             )
                         }
+                        // Same rule as the retry card: only open-ended kinds can be appealed,
+                        // otherwise a wrong objective answer could be flipped to correct and
+                        // would never come back in reviews.
                         if (!appealed &&
-                            (exercise.kind == ExKind.TYPE || exercise.kind == ExKind.FIX ||
-                                exercise.kind == ExKind.LISTEN || exercise.kind == ExKind.WRITE ||
-                                exercise.kind == ExKind.TRANSLATE || exercise.kind == ExKind.REORDER)
+                            (exercise.kind == ExKind.WRITE || exercise.kind == ExKind.TRANSLATE)
                         ) {
                             TextButton(onClick = {
                                 appealed = true
