@@ -64,6 +64,8 @@ import com.example.grammardaily.data.Level
 import com.example.grammardaily.data.MistakeBank
 import com.example.grammardaily.data.Placement
 import com.example.grammardaily.data.AiJudge
+import com.example.grammardaily.data.CoachPlan
+import com.example.grammardaily.data.coachPlanBlocking
 import com.example.grammardaily.data.ProgressStore
 import com.example.grammardaily.data.ProgressState
 import com.example.grammardaily.data.QuestionBank
@@ -990,12 +992,12 @@ fun CoachScreen(
     onStartPlan: (List<Exercise>) -> Unit
 ) {
     val context = LocalContext.current
-    var plan by remember { mutableStateOf<AiJudge.CoachPlan?>(null) }
+    var plan by remember { mutableStateOf<CoachPlan?>(null) }
     var loading by remember { mutableStateOf(true) }
     val mistakes = remember { ProgressStore.recentMistakes(context).take(3) }
 
     LaunchedEffect(Unit) {
-        plan = withContext(Dispatchers.IO) { AiJudge.coachPlanBlocking(context) }
+        plan = withContext(Dispatchers.IO) { coachPlanBlocking(context) }
         loading = false
     }
 
