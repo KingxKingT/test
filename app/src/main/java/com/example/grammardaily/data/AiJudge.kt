@@ -257,18 +257,31 @@ object AiJudge {
     fun downloadBlocking(context: Context, url: String, onProgress: (downloaded: Long, total: Long) -> Unit): Boolean {
         val target = modelFile(context)
         val tmp = File(target.absolutePath + ".downloading")
-        val existing = if (tmp.exists()) tmp.length() else 0L
+        // The tmp file must only ever be resumed with bytes from the SAME model.
+        // A partial download of model A resumed with model B produces a full-size
+        // but corrupt .task, so the URL is tracked in a sidecar marker file.
+        val marker = File(target.absolutePath + ".downloading.url")
+        var existing = if (tmp.exists()) tmp.length() else 0L
+        if (existing > 0L) {
+            val markerUrl = if (marker.exists()) runCatching { marker.readText().trim() }.getOrDefault("") else ""
+            if (markerUrl != url) {
+                tmp.delete()
+                marker.delete()
+                existing = 0L
+            }
+        }
         try {
             val conn = URL(url).openConnection() as HttpURLConnection
             conn.instanceFollowRedirects = true
             conn.connectTimeout = 30000
             conn.readTimeout = 60000
             if (existing > 0L) conn.setRequestProperty("Range", "bytes=$existing-")
+            runCatching { marker.writeText(url) }
             conn.connect()
             val code = conn.responseCode
             if (code !in 200..299) {
                 conn.disconnect()
-                if (existing < 1_000_000) tmp.delete()
+                if (existing < 1_000_000) { tmp.delete(); marker.delete() }
                 return false
             }
             val resuming = code == 206 && existing > 0L
@@ -292,6 +305,7 @@ object AiJudge {
                 return false
             }
             if (target.exists()) target.delete()
+            marker.delete()
             if (!tmp.renameTo(target)) {
                 tmp.delete()
                 return false
@@ -300,7 +314,7 @@ object AiJudge {
             warmUp(context)
             return true
         } catch (e: Exception) {
-            if (tmp.exists() && tmp.length() < 1_000_000) tmp.delete()
+            if (tmp.exists() && tmp.length() < 1_000_000) { tmp.delete(); marker.delete() }
             return false
         }
     }

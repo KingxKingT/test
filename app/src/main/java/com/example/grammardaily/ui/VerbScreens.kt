@@ -700,7 +700,7 @@ fun AiTeacherCard(refresh: Int) {
                     Text(text = cloudStatus, style = MaterialTheme.typography.bodySmall)
                 }
                 Text(
-                    text = "Build 30.1 \u2014 bug-fix pass: fairer appeal scoring, working progress stats, smarter widget, better review logs. If you cannot see this line, you are running an older app.",
+                    text = "Build 30.2 \u2014 fix: switching AI model downloads can no longer splice two models into one broken file. If you cannot see this line, you are running an older app.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
