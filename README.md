@@ -127,6 +127,11 @@ lesson carries a small pictogram in the path and lesson header, the 6 fix-the-mi
 exercises that reused the taught sentence were replaced with fresh ones, and every practice
 round now ends with a "Remember" card: the plain-words rule, the pattern, and one example.
 
+The home-screen **widget** now teaches too: it shows today's lesson with a real **use case**
+("Use it when: ...") and one example sentence, plus a **mistake of the day** — one classic
+wrong→right card from the Mistake Clinic, picked to match the learner's level and rotated
+every day.
+
 ## Tech
 
 - Kotlin + Jetpack Compose (Material 3), single Activity
