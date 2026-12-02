@@ -21,8 +21,8 @@ object GrammarCurriculum {
                         "They are at home.",
                     ),
                     question = "Which sentence is correct?",
-                    options = listOf("He is my brother.", "He are my brother.", "He am my brother."),
-                    correctIndex = 0,
+                    options = listOf("He are my brother.", "He am my brother.", "He is my brother."),
+                    correctIndex = 2,
                     explanation = "With he, she or it we always use is."
                 )
             ),
@@ -43,8 +43,8 @@ object GrammarCurriculum {
                         "She plays tennis.",
                     ),
                     question = "She ___ in a bank. Which is right?",
-                    options = listOf("works", "work", "working"),
-                    correctIndex = 0,
+                    options = listOf("working", "works", "work"),
+                    correctIndex = 1,
                     explanation = "After she, he or it the verb takes an -s."
                 )
             ),
@@ -65,8 +65,8 @@ object GrammarCurriculum {
                         "I have a dog.",
                     ),
                     question = "___ apple a day keeps the doctor away.",
-                    options = listOf("An", "A", "The"),
-                    correctIndex = 0,
+                    options = listOf("A", "The", "An"),
+                    correctIndex = 2,
                     explanation = "Apple starts with a vowel sound, so we use an."
                 )
             ),
@@ -87,8 +87,8 @@ object GrammarCurriculum {
                         "There are three cars outside.",
                     ),
                     question = "Two dogs ___ outside. Which is right?",
-                    options = listOf("are", "is", "be"),
-                    correctIndex = 0,
+                    options = listOf("be", "are", "is"),
+                    correctIndex = 1,
                     explanation = "Two dogs is more than one, so we say are."
                 )
             ),
@@ -156,8 +156,8 @@ object GrammarCurriculum {
                         "Anna sister's is a doctor."
                     ),
                     question = "Which sentence sounds natural in English?",
-                    options = listOf("Anna's sister is a doctor.", "The sister of Anna is a doctor.", "Anna sister's is a doctor.", "Anna is sister a doctor."),
-                    correctIndex = 0,
+                    options = listOf("The sister of Anna is a doctor.", "Anna sister's is a doctor.", "Anna is sister a doctor.", "Anna's sister is a doctor."),
+                    correctIndex = 3,
                     explanation = "English hangs the 's on the owner, right before the thing owned."
                 ),
                 icon = "\uD83D\uDD11"
@@ -181,8 +181,8 @@ object GrammarCurriculum {
                         "They are studying.",
                     ),
                     question = "Look! The baby ___. Which is right?",
-                    options = listOf("is sleeping", "sleeps", "sleep"),
-                    correctIndex = 0,
+                    options = listOf("sleep", "is sleeping", "sleeps"),
+                    correctIndex = 1,
                     explanation = "Something happening right now uses am/is/are plus -ing."
                 )
             ),
@@ -203,8 +203,8 @@ object GrammarCurriculum {
                         "I went to London in 2020.",
                     ),
                     question = "I ___ her last night. Which is right?",
-                    options = listOf("called", "call", "am calling"),
-                    correctIndex = 0,
+                    options = listOf("call", "am calling", "called"),
+                    correctIndex = 2,
                     explanation = "Last night is finished time, so we use the past simple."
                 )
             ),
@@ -225,8 +225,8 @@ object GrammarCurriculum {
                         "A laptop is more expensive than a book.",
                     ),
                     question = "My brother is ___ than me. Which is right?",
-                    options = listOf("older", "more old", "old"),
-                    correctIndex = 0,
+                    options = listOf("old", "older", "more old"),
+                    correctIndex = 1,
                     explanation = "Old is a short word, so it takes -er."
                 )
             ),
@@ -247,8 +247,8 @@ object GrammarCurriculum {
                         "It is going to rain.",
                     ),
                     question = "I have the ticket, so I ___ visit my grandma tomorrow.",
-                    options = listOf("am going to", "go to", "will going"),
-                    correctIndex = 0,
+                    options = listOf("go to", "will going", "am going to"),
+                    correctIndex = 2,
                     explanation = "A plan you made before now uses am/is/are going to."
                 )
             ),
@@ -269,8 +269,8 @@ object GrammarCurriculum {
                         "They were studying all evening.",
                     ),
                     question = "At 8 pm I ___ dinner. Which is right?",
-                    options = listOf("was making", "made", "make"),
-                    correctIndex = 0,
+                    options = listOf("make", "was making", "made"),
+                    correctIndex = 1,
                     explanation = "An action in progress at a past time uses was/were plus -ing."
                 )
             ),
@@ -291,8 +291,8 @@ object GrammarCurriculum {
                         "It will be cold tomorrow.",
                     ),
                     question = "Don't worry, I ___ help you.",
-                    options = listOf("will", "am will", "will to"),
-                    correctIndex = 0,
+                    options = listOf("am will", "will to", "will"),
+                    correctIndex = 2,
                     explanation = "A promise or a decision made right now uses will plus the plain verb."
                 )
             ),
@@ -359,8 +359,8 @@ object GrammarCurriculum {
                         "We meet on Monday in July.",
                     ),
                     question = "My birthday is ___ May. Which is right?",
-                    options = listOf("in", "on", "at"),
-                    correctIndex = 0,
+                    options = listOf("at", "in", "on"),
+                    correctIndex = 1,
                     explanation = "Months take in: in May, in summer, in 2020."
                 )
             ),
@@ -381,8 +381,8 @@ object GrammarCurriculum {
                         "She never eats meat.",
                     ),
                     question = "He ___ late for work. Which is right?",
-                    options = listOf("is never", "never is", "never not"),
-                    correctIndex = 0,
+                    options = listOf("never is", "never not", "is never"),
+                    correctIndex = 2,
                     explanation = "Always/never go after am/is/are but before other verbs."
                 )
             ),
@@ -403,8 +403,8 @@ object GrammarCurriculum {
                         "He is tall enough to ride.",
                     ),
                     question = "This bag is ___ heavy - I can't carry it.",
-                    options = listOf("too", "enough", "very much"),
-                    correctIndex = 0,
+                    options = listOf("very much", "too", "enough"),
+                    correctIndex = 1,
                     explanation = "Too much of a bad thing: too plus the adjective."
                 )
             )
@@ -426,8 +426,8 @@ object GrammarCurriculum {
                         "I made a sandwich because I was hungry."
                     ),
                     question = "\u201CI was tired, ___ I went to bed early.\u201D Which word fits?",
-                    options = listOf("so", "because", "but", "or"),
-                    correctIndex = 0,
+                    options = listOf("because", "but", "or", "so"),
+                    correctIndex = 3,
                     explanation = "Going to bed early is the RESULT of being tired \u2014 that needs so."
                 ),
                 icon = "\uD83D\uDD17"
@@ -448,8 +448,8 @@ object GrammarCurriculum {
                         "How much sugar do you want?"
                     ),
                     question = "\u201CHow ___ students are in your class?\u201D",
-                    options = listOf("many", "much", "much of", "some"),
-                    correctIndex = 0,
+                    options = listOf("much of", "some", "many", "much"),
+                    correctIndex = 2,
                     explanation = "Students can be counted one by one \u2014 so many."
                 ),
                 icon = "\uD83E\uDD64"
@@ -477,13 +477,8 @@ object GrammarCurriculum {
                         "I have never eaten sushi."
                     ),
                     question = "Which sentence describes a period that is STILL TRUE now?",
-                    options = listOf(
-                        "I have lived in Cairo since 2017.",
-                        "I lived in Cairo in 2017.",
-                        "I never ate sushi when I was a child.",
-                        "None of them"
-                    ),
-                    correctIndex = 0,
+                    options = listOf("I lived in Cairo in 2017.", "I never ate sushi when I was a child.", "None of them", "I have lived in Cairo since 2017."),
+                    correctIndex = 3,
                     explanation = "\u201CSince 2017\u201D + \u201Chave lived\u201D means the living there continues now. \u201CIn 2017\u201D is a closed box in the past \u2192 past simple."
                 ),
                 icon = "\u2705"
@@ -507,13 +502,8 @@ object GrammarCurriculum {
                         "He hoped to see her again."
                     ),
                     question = "Look at the four sentences: what decides between -ing and to?",
-                    options = listOf(
-                        "The verb before it (avoid/finish \u2192 -ing, want/hope \u2192 to)",
-                        "The tense of the sentence",
-                        "Whether the subject is a person or thing",
-                        "It is random \u2014 both are always fine"
-                    ),
-                    correctIndex = 0,
+                    options = listOf("Whether the subject is a person or thing", "It is random \u2014 both are always fine", "The verb before it (avoid/finish \u2192 -ing, want/hope \u2192 to)", "The tense of the sentence"),
+                    correctIndex = 2,
                     explanation = "The first verb is the boss: avoid and finished demand -ing; want and hoped demand to. The tense doesn't matter."
                 ),
                 icon = "\u270D\uFE0F"
@@ -537,13 +527,8 @@ object GrammarCurriculum {
                         "If I were a professional singer, I would tour the world."
                     ),
                     question = "Sentences 2 and 4 use \u201Cwould\u201D. What do they have in common?",
-                    options = listOf(
-                        "They describe situations that are NOT real or very unlikely",
-                        "They are about the past",
-                        "They are polite requests",
-                        "They are questions"
-                    ),
-                    correctIndex = 0,
+                    options = listOf("They are about the past", "They are polite requests", "They are questions", "They describe situations that are NOT real or very unlikely"),
+                    correctIndex = 3,
                     explanation = "Wings and being a pro singer are imaginary \u2192 If + past, would. Rain tomorrow and exam results are real possibilities \u2192 If + present, will."
                 ),
                 icon = "\uD83C\uDF26\uFE0F"
@@ -567,13 +552,8 @@ object GrammarCurriculum {
                         "Visitors should bring an umbrella."
                     ),
                     question = "Which sentence means the action is FORBIDDEN?",
-                    options = listOf(
-                        "Visitors mustn't touch the paintings.",
-                        "Visitors don't have to pay on Sundays.",
-                        "Visitors have to leave before 6 p.m.",
-                        "Visitors should bring an umbrella."
-                    ),
-                    correctIndex = 0,
+                    options = listOf("Visitors have to leave before 6 p.m.", "Visitors should bring an umbrella.", "Visitors mustn't touch the paintings.", "Visitors don't have to pay on Sundays."),
+                    correctIndex = 2,
                     explanation = "Mustn't = prohibited. Don't have to = allowed but not necessary. Have to = required. Should = advice."
                 ),
                 icon = "\uD83C\uDFAB"
@@ -597,13 +577,8 @@ object GrammarCurriculum {
                         "Did people use to write letters instead of texting?"
                     ),
                     question = "What do ALL four \u201Cused to\u201D sentences have in common?",
-                    options = listOf(
-                        "They describe a past situation that is different now.",
-                        "They describe what the speaker does every day.",
-                        "They tell you exactly when in the past it happened.",
-                        "They are only used in negative sentences."
-                    ),
-                    correctIndex = 0,
+                    options = listOf("They describe what the speaker does every day.", "They tell you exactly when in the past it happened.", "They are only used in negative sentences.", "They describe a past situation that is different now."),
+                    correctIndex = 3,
                     explanation = "\u201CUsed to\u201D always signals: true before, not true (or unknown) now. No exact past time \u2014 that's why there is no \u201CI used to see him yesterday\u201D."
                 ),
                 icon = "\uD83D\uDD70\uFE0F"
@@ -627,13 +602,8 @@ object GrammarCurriculum {
                         "A: \u201CDo you think it'll snow?\u201D B: \u201CMaybe. It's very cold.\u201D"
                     ),
                     question = "In dialogue 1, WHY does B say \u201CI'll buy some\u201D?",
-                    options = listOf(
-                        "It's a decision made at the exact moment of speaking",
-                        "It was B's plan all week",
-                        "It's an arrangement with a shop",
-                        "It's a prediction about the weather"
-                    ),
-                    correctIndex = 0,
+                    options = listOf("It's an arrangement with a shop", "It's a prediction about the weather", "It's a decision made at the exact moment of speaking", "It was B's plan all week"),
+                    correctIndex = 2,
                     explanation = "The milk news is new information, so the decision is born right then \u2192 will. An existing plan would use going to, a fixed appointment the present continuous."
                 ),
                 icon = "\uD83E\uDDED"
@@ -657,10 +627,8 @@ object GrammarCurriculum {
                         "They arrived late, didn't they?"
                     ),
                     question = "Complete: \u201CShe works here, ___?\u201D",
-                    options = listOf(
-                        "doesn't she", "does she", "isn't she", "won't she"
-                    ),
-                    correctIndex = 0,
+                    options = listOf("does she", "isn't she", "won't she", "doesn't she"),
+                    correctIndex = 3,
                     explanation = "Statement is positive \u2192 negative tag; with no helper verb \u2192 borrow does; subject \u201Cshe\u201D \u2192 she. Positive \u2192 she works, tag \u2192 doesn't she."
                 ),
                 icon = "\u2757"
@@ -684,13 +652,8 @@ object GrammarCurriculum {
                         "He was afraid, so he asked for help."
                     ),
                     question = "Which connector says: \u201Cthis result happened BECAUSE of the first idea\u201D?",
-                    options = listOf(
-                        "so (He was afraid, so he asked for help.)",
-                        "because (He studied medicine because\u2026)",
-                        "However, (He was afraid. However,\u2026)",
-                        "Although (Although he was afraid,\u2026)"
-                    ),
-                    correctIndex = 0,
+                    options = listOf("However, (He was afraid. However,\u2026)", "Although (Although he was afraid,\u2026)", "so (He was afraid, so he asked for help.)", "because (He studied medicine because\u2026)"),
+                    correctIndex = 2,
                     explanation = "\u201CSo\u201D points forward to the RESULT. \u201CBecause\u201D looks backward to the CAUSE. However/Although build contrast, not cause-effect."
                 ),
                 icon = "\uD83C\uDF09"
@@ -712,8 +675,8 @@ object GrammarCurriculum {
                         "How many cups do you have?"
                     ),
                     question = "Complete: \u201CHow ___ money do you need?\u201D",
-                    options = listOf("much", "many", "few", "several"),
-                    correctIndex = 0,
+                    options = listOf("many", "few", "several", "much"),
+                    correctIndex = 3,
                     explanation = "Money is one mass, like water \u2014 no count \u2192 much. Many only joins things you can count: coins, bills."
                 ),
                 icon = "\uD83E\uDDEE"
@@ -735,8 +698,8 @@ object GrammarCurriculum {
                         "She is good at chess."
                     ),
                     question = "Complete: \u201CI am waiting ___ the bus.\u201D",
-                    options = listOf("for", "at", "of", "on"),
-                    correctIndex = 0,
+                    options = listOf("of", "on", "for", "at"),
+                    correctIndex = 2,
                     explanation = "Wait always carries \u201Cfor\u201D before the thing you wait for. The pair is fixed."
                 ),
                 icon = "\uD83D\uDCCC"
@@ -758,8 +721,8 @@ object GrammarCurriculum {
                         "The village has one shop."
                     ),
                     question = "Complete for ALL villages: \u201C___ villages are noisy.\u201D",
-                    options = listOf("(no word)", "The", "A", "One"),
-                    correctIndex = 0,
+                    options = listOf("The", "A", "One", "(no word)"),
+                    correctIndex = 3,
                     explanation = "All villages in general \u2192 no word at all: \u201CVillages are noisy.\u201D The/A would point at special villages."
                 ),
                 icon = "\uD83C\uDD70\uFE0F"
@@ -781,8 +744,8 @@ object GrammarCurriculum {
                         "She has been working since morning.",
                     ),
                     question = "They ___ football for an hour. Which is right?",
-                    options = listOf("have been playing", "are playing", "play"),
-                    correctIndex = 0,
+                    options = listOf("play", "have been playing", "are playing"),
+                    correctIndex = 1,
                     explanation = "An action that started before and is still going: have been plus -ing."
                 )
             ),
@@ -803,8 +766,8 @@ object GrammarCurriculum {
                         "I like this song.",
                     ),
                     question = "Which sentence is correct?",
-                    options = listOf("I understand you.", "I am understanding you.", "I am know you."),
-                    correctIndex = 0,
+                    options = listOf("I am understanding you.", "I am know you.", "I understand you."),
+                    correctIndex = 2,
                     explanation = "Know, like and understand are states, so they have no -ing form."
                 )
             ),
@@ -871,8 +834,8 @@ object GrammarCurriculum {
                         "It was such a hard exam."
                     ),
                     question = "\u201CIt was ___ boring film.\u201D",
-                    options = listOf("such a", "so", "such", "so a"),
-                    correctIndex = 0,
+                    options = listOf("such", "so a", "such a", "so"),
+                    correctIndex = 2,
                     explanation = "Film is a singular countable noun, so it needs such a + adjective + film."
                 ),
                 icon = "\u26A1\uFE0F"
@@ -894,8 +857,8 @@ object GrammarCurriculum {
                         "Can you borrow to me your pen?"
                     ),
                     question = "You want to use somebody's pen for a second. What do you say?",
-                    options = listOf("Can you lend me your pen?", "Can you borrow me your pen?", "Can you borrow to me your pen?", "Can you owe me your pen?"),
-                    correctIndex = 0,
+                    options = listOf("Can you borrow me your pen?", "Can you borrow to me your pen?", "Can you owe me your pen?", "Can you lend me your pen?"),
+                    correctIndex = 3,
                     explanation = "The pen travels to you, so the owner lends it \u2014 you borrow it from them."
                 ),
                 icon = "\uD83E\uDD32"
@@ -922,13 +885,8 @@ object GrammarCurriculum {
                         "She opened the window and looked outside."
                     ),
                     question = "In sentence 2, why \u201Chad eaten\u201D and not \u201Cate\u201D?",
-                    options = listOf(
-                        "She ate BEFORE the speaker got home \u2014 the earliest action takes the past perfect",
-                        "\u201CEaten\u201D is simply the formal past of eat",
-                        "The sentence describes a habit",
-                        "It must agree with \u201Chome\u201D"
-                    ),
-                    correctIndex = 0,
+                    options = listOf("The sentence describes a habit", "It must agree with \u201Chome\u201D", "She ate BEFORE the speaker got home \u2014 the earliest action takes the past perfect", "\u201CEaten\u201D is simply the formal past of eat"),
+                    correctIndex = 2,
                     explanation = "Two past moments: her eating, then my arrival. English marks the earlier one with had + the after-have form (eaten, seen) \u2014 the earlier action, the flashback."
                 ),
                 icon = "\uD83D\uDCD6"
@@ -952,13 +910,8 @@ object GrammarCurriculum {
                         "\u201CDid you enjoy the show?\u201D \u2192 He asked me if I had enjoyed the show."
                     ),
                     question = "Look at all four reported sentences: what THREE things always change?",
-                    options = listOf(
-                        "Tense, pronouns, and time words",
-                        "Only the tense",
-                        "Only the pronouns",
-                        "Nothing changes if the verb is \u201Csay\u201D"
-                    ),
-                    correctIndex = 0,
+                    options = listOf("Only the tense", "Only the pronouns", "Nothing changes if the verb is \u201Csay\u201D", "Tense, pronouns, and time words"),
+                    correctIndex = 3,
                     explanation = "will\u2192would, I\u2192he/she, tomorrow\u2192the next day. All three shift together because you're describing the world from a later point of view."
                 ),
                 icon = "\uD83D\uDCAC"
@@ -982,13 +935,8 @@ object GrammarCurriculum {
                         "The bridge was built in 1890."
                     ),
                     question = "Sentences 1-2 convert to \u201Chave something done\u201D. What must be true?",
-                    options = listOf(
-                        "A service person did the job, not the speaker",
-                        "The speaker did it alone at home",
-                        "The object is broken forever",
-                        "The action happens in the future"
-                    ),
-                    correctIndex = 0,
+                    options = listOf("The object is broken forever", "The action happens in the future", "A service person did the job, not the speaker", "The speaker did it alone at home"),
+                    correctIndex = 2,
                     explanation = "\u201Chave + object + the after-have form\u201D (have the kitchen painted) means you arranged and (usually) paid for the service \u2014 perfect for mechanics, painters, hairdressers."
                 ),
                 icon = "\uD83D\uDD04"
@@ -1012,13 +960,8 @@ object GrammarCurriculum {
                         "The film, which lasted three hours, felt short."
                     ),
                     question = "What changes when the commas appear?",
-                    options = listOf(
-                        "The clause becomes extra info \u2014 removing it leaves a true sentence",
-                        "The clause becomes essential \u2014 it identifies which one",
-                        "\u201CThat\u201D becomes compulsory",
-                        "The tense must change"
-                    ),
-                    correctIndex = 0,
+                    options = listOf("The clause becomes essential \u2014 it identifies which one", "\u201CThat\u201D becomes compulsory", "The tense must change", "The clause becomes extra info \u2014 removing it leaves a true sentence"),
+                    correctIndex = 3,
                     explanation = "Commas = brackets around extra news. \u201CMy brother is a chef\u201D still stands alone. No commas = we NEED the clause to know which brother/film."
                 ),
                 icon = "\uD83E\uDDE9"
@@ -1042,13 +985,8 @@ object GrammarCurriculum {
                         "In an hour, the guests will be arriving."
                     ),
                     question = "Which sentence maps ACTION COMPLETED by a future moment?",
-                    options = listOf(
-                        "By 2030, doctors will have discovered new treatments.",
-                        "At midnight tonight, we will be crossing the border.",
-                        "In an hour, the guests will be arriving.",
-                        "Both sentences 2 and 3"
-                    ),
-                    correctIndex = 0,
+                    options = listOf("In an hour, the guests will be arriving.", "Both sentences 2 and 3", "By 2030, doctors will have discovered new treatments.", "At midnight tonight, we will be crossing the border."),
+                    correctIndex = 2,
                     explanation = "\u201CBy 2030\u201D = deadline; finished from the future's point of view \u2192 will have finished. Sentences 2-3 paint an action in mid-air \u2192 will be + -ing."
                 ),
                 icon = "\uD83D\uDE80"
@@ -1072,13 +1010,8 @@ object GrammarCurriculum {
                         "You mustn't open that gate! (rule, not deduction)"
                     ),
                     question = "You're nearly CERTAIN something is impossible. Which modal?",
-                    options = listOf(
-                        "can't (That can't be Tom.)",
-                        "mustn't (You mustn't open that gate!)",
-                        "might (The dog might have escaped.)",
-                        "must (Someone must be home.)"
-                    ),
-                    correctIndex = 0,
+                    options = listOf("mustn't (You mustn't open that gate!)", "might (The dog might have escaped.)", "must (Someone must be home.)", "can't (That can't be Tom.)"),
+                    correctIndex = 3,
                     explanation = "Can't = \u201Cimpossible, the evidence says no\u201D. Mustn't kills permission, not logic. Might = maybe; must = almost certain yes."
                 ),
                 icon = "\uD83D\uDD0D"
@@ -1102,13 +1035,8 @@ object GrammarCurriculum {
                         "I wish it would stop raining. (annoying behavior around now)"
                     ),
                     question = "Which wish is a REGRET about the past?",
-                    options = listOf(
-                        "I wish I had bought a bigger kitchen table.",
-                        "I wish I had a bigger kitchen.",
-                        "If only I could drive!",
-                        "I wish it would stop raining."
-                    ),
-                    correctIndex = 0,
+                    options = listOf("If only I could drive!", "I wish it would stop raining.", "I wish I had bought a bigger kitchen table.", "I wish I had a bigger kitchen."),
+                    correctIndex = 2,
                     explanation = "Past perfect (had bought) reaches back to a finished chance. Past simple (had, could) repaints the present; wish + would complains about others' habits."
                 ),
                 icon = "\uD83D\uDCAD"
@@ -1132,13 +1060,8 @@ object GrammarCurriculum {
                         "Take the spare key if you lose the first one."
                     ),
                     question = "Sentence 3 and 4 differ only in \u201Cin case/if\u201D. What changes?",
-                    options = listOf(
-                        "In case = precaution taken BEFORE something might go wrong; if = react only when it actually happens",
-                        "They mean exactly the same thing",
-                        "\u201CIn case\u201D refers to the past",
-                        "\u201CIf\u201D is more polite"
-                    ),
-                    correctIndex = 0,
+                    options = listOf("They mean exactly the same thing", "\u201CIn case\u201D refers to the past", "\u201CIf\u201D is more polite", "In case = precaution taken BEFORE something might go wrong; if = react only when it actually happens"),
+                    correctIndex = 3,
                     explanation = "You pack the spare key now as insurance (in case). If you lose the first one, you take the spare only afterwards. in case = pre-empt, if = react."
                 ),
                 icon = "\uD83E\uDDEA"
@@ -1183,8 +1106,8 @@ object GrammarCurriculum {
                         "do homework",
                     ),
                     question = "Can you ___ me a favour? Which is right?",
-                    options = listOf("do", "make", "give"),
-                    correctIndex = 0,
+                    options = listOf("give", "do", "make"),
+                    correctIndex = 1,
                     explanation = "Fixed word pairs: we say do a favour, not make a favour."
                 )
             )
@@ -1207,8 +1130,8 @@ object GrammarCurriculum {
                         "Rarely does she complain.",
                     ),
                     question = "___ had we left when it started to rain.",
-                    options = listOf("Hardly", "Hardly ever we", "We hardly"),
-                    correctIndex = 0,
+                    options = listOf("Hardly ever we", "We hardly", "Hardly"),
+                    correctIndex = 2,
                     explanation = "After hardly/never/rarely at the front, the verb comes before the subject."
                 )
             ),
@@ -1229,8 +1152,8 @@ object GrammarCurriculum {
                         "If I had taken the map, we would be there now.",
                     ),
                     question = "If I had slept more, I ___ tired now.",
-                    options = listOf("wouldn't be", "wouldn't have been", "won't be"),
-                    correctIndex = 0,
+                    options = listOf("won't be", "wouldn't be", "wouldn't have been"),
+                    correctIndex = 1,
                     explanation = "Past cause (had slept), present result (would not be now)."
                 )
             ),
@@ -1251,8 +1174,8 @@ object GrammarCurriculum {
                         "What I need is time.",
                     ),
                     question = "___ who broke the window. Which is right?",
-                    options = listOf("It was Tom", "Tom was it", "There was Tom"),
-                    correctIndex = 0,
+                    options = listOf("Tom was it", "There was Tom", "It was Tom"),
+                    correctIndex = 2,
                     explanation = "It is/was plus the person plus who/that puts the focus on them."
                 )
             ),
@@ -1273,8 +1196,8 @@ object GrammarCurriculum {
                         "Written in 1920, the book is still popular.",
                     ),
                     question = "___ the address, I got lost.",
-                    options = listOf("Not knowing", "Not known", "Didn't know"),
-                    correctIndex = 0,
+                    options = listOf("Didn't know", "Not knowing", "Not known"),
+                    correctIndex = 1,
                     explanation = "Two actions with the same person: the first verb can become -ing."
                 )
             ),
@@ -1295,8 +1218,8 @@ object GrammarCurriculum {
                         "I decided to leave.",
                     ),
                     question = "She avoids ___ at night. Which is right?",
-                    options = listOf("eating", "to eat", "eat"),
-                    correctIndex = 0,
+                    options = listOf("to eat", "eat", "eating"),
+                    correctIndex = 2,
                     explanation = "Some verbs take -ing (enjoy, avoid), others take to (decide, hope)."
                 )
             ),
@@ -1317,8 +1240,8 @@ object GrammarCurriculum {
                         "Are you ready? - I think so.",
                     ),
                     question = "I love coffee. Which short answer agrees?",
-                    options = listOf("So do I.", "So I do.", "Also I love."),
-                    correctIndex = 0,
+                    options = listOf("Also I love.", "So do I.", "So I do."),
+                    correctIndex = 1,
                     explanation = "To agree, use so + helper + I. No need to repeat the whole sentence."
                 )
             ),
@@ -1339,8 +1262,8 @@ object GrammarCurriculum {
                         "Therefore, we stayed home.",
                     ),
                     question = "It was raining. ___, we went out.",
-                    options = listOf("Nevertheless", "Because", "So that"),
-                    correctIndex = 0,
+                    options = listOf("Because", "So that", "Nevertheless"),
+                    correctIndex = 2,
                     explanation = "Nevertheless means despite that - it links two surprising facts."
                 )
             ),
@@ -1361,8 +1284,8 @@ object GrammarCurriculum {
                         "This may indicate a change.",
                     ),
                     question = "Which claim sounds careful and academic?",
-                    options = listOf("The findings appear to support this.", "The findings totally support this!!", "Everyone knows this is true."),
-                    correctIndex = 0,
+                    options = listOf("Everyone knows this is true.", "The findings appear to support this.", "The findings totally support this!!"),
+                    correctIndex = 1,
                     explanation = "Careful writing softens claims: appears to, may, tends to."
                 )
             ),
@@ -1383,8 +1306,8 @@ object GrammarCurriculum {
                         "The prices increased - the increase in prices.",
                     ),
                     question = "Which is the noun form of 'explain'?",
-                    options = listOf("explanation", "explainly", "explainness"),
-                    correctIndex = 0,
+                    options = listOf("explainly", "explainness", "explanation"),
+                    correctIndex = 2,
                     explanation = "Formal writing turns verbs into nouns: explain becomes explanation."
                 )
             )
