@@ -37,6 +37,7 @@ import com.example.grammardaily.data.QuestionBank
 import com.example.grammardaily.notify.ReminderWorker
 import com.example.grammardaily.notify.VerbRotationWorker
 import com.example.grammardaily.ui.AppScreen
+import com.example.grammardaily.ui.CoachScreen
 import com.example.grammardaily.ui.GrammarDailyTheme
 import com.example.grammardaily.ui.HomeScreen
 import com.example.grammardaily.ui.ExerciseRunner
