@@ -710,7 +710,7 @@ fun AiTeacherCard(refresh: Int) {
                     Text(text = cloudStatus, style = MaterialTheme.typography.bodySmall)
                 }
                 Text(
-                    text = "Build 35.0 \u2014 you can now see your mastery progress: box chips on every lesson in the path, box-by-box feedback after each passed review, and a what-happens-next note when a lesson day is done. If you cannot see this line, you are running an older app.",
+                    text = "Build 36.0 \u2014 why-not-that explanations now cover all beginner (A1 + A2) and workplace questions, translation is Arabic + English with a much bigger Arabic bank, and your streak freezes are visible on the home screen. If you cannot see this line, you are running an older app.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

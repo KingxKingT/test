@@ -332,6 +332,14 @@ fun HomeScreen(
                             label = "to review"
                         )
                     }
+                    Text(
+                        text = if (current.streakFreezes > 0)
+                            "\uD83E\uDDCA ${current.streakFreezes} streak freeze${if (current.streakFreezes == 1) "" else "s"} \u2014 a missed day will not break the streak. You earn one every 5 study days."
+                        else
+                            "Study 5 days to earn a \uD83E\uDDCA streak freeze \u2014 it protects your streak for one missed day.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
 
                     val headline = when {
                         current.allMasteredFinished -> "You walked the whole path \uD83C\uDF89"
