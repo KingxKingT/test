@@ -155,6 +155,7 @@ fun AppRoot(verbCardRequest: MutableState<Boolean>) {
                         screen = AppScreen.MixedQuiz(ExerciseEngine.mixedQuizSet())
                     },
                     onCoach = { screen = AppScreen.Coach },
+                    onStartWorkout = { exs -> screen = AppScreen.Workout(exs) },
                     textScale = textScale,
                     onTextScale = { v ->
                         textScale = v
@@ -272,6 +273,23 @@ fun AppRoot(verbCardRequest: MutableState<Boolean>) {
                     showHints = true,
                     passMessage = "Plan done \u2014 the AI will build you a fresh one next time.",
                     failMessage = "Every miss was recorded \u2014 your next AI plan will teach it again.",
+                    onDone = { results, _, _ ->
+                        ProgressStore.recordAnswers(context, results)
+                        ProgressStore.recordStreakOnly(context)
+                        goHome()
+                    },
+                    onExit = { goHome() },
+                    onOpenLessonTopic = { topic -> screen = AppScreen.Lesson(topic) }
+                )
+
+                is AppScreen.Workout -> ExerciseRunner(
+                    title = "Today's workout",
+                    subtitle = "Chosen for you \u2014 review, today's lesson, weak spot, mixed.",
+                    exercises = current.exercises,
+                    passFraction = 0.0,
+                    showHints = true,
+                    passMessage = "Workout done \u2014 the whole habit in five minutes. Same time tomorrow?",
+                    failMessage = "Every miss is scheduled to come back \u2014 misses are how memory grows.",
                     onDone = { results, _, _ ->
                         ProgressStore.recordAnswers(context, results)
                         ProgressStore.recordStreakOnly(context)

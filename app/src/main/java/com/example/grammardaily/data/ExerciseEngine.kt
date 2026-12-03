@@ -249,6 +249,38 @@ object ExerciseEngine {
     }
 
     /**
+     * Today's workout \u2014 the app decides, the learner just shows up.
+     * One review + two from today's lesson + one weak spot + one mixed.
+     * Falls back to a mixed quiz when there is nothing personal yet.
+     */
+    fun dailyWorkout(
+        dueTopicIds: List<String>,
+        todayTopicId: String?,
+        weakTopicIds: List<String>,
+        learnedTopicIds: List<String>,
+        masteredTopicIds: List<String>
+    ): List<Exercise> {
+        val out = mutableListOf<Exercise>()
+        dueTopicIds.firstOrNull()?.let { reviewExercise(it, 0) }?.let { out.add(it) }
+        val teachId = todayTopicId
+            ?: (learnedTopicIds + masteredTopicIds).firstOrNull()
+        if (teachId != null) {
+            mcqPool(teachId).randomOrNull()?.let { out.add(mcqExercise(it)) }
+            typePool(teachId).randomOrNull()?.let { out.add(it) }
+        }
+        weakTopicIds.firstOrNull { it != teachId }?.let { id ->
+            fixExercise(id) ?: reviewExercise(id, 1)
+        }?.let { out.add(it) }
+        (learnedTopicIds + masteredTopicIds)
+            .shuffled()
+            .firstOrNull { it != teachId }
+            ?.let { reviewExercise(it, 2) }
+            ?.let { out.add(it) }
+        val distinct = out.distinctBy { it.prompt + "|" + it.sentence + "|" + it.answer }
+        return distinct.ifEmpty { mixedQuizSet() }
+    }
+
+    /**
      * A DIFFERENT question on the SAME rule \u2014 served right after a wrong answer
      * so the learner proves the rule transfers instead of memorizing one sentence.
      * Excludes every prompt/sentence/answer already seen in the running set.

@@ -710,7 +710,7 @@ fun AiTeacherCard(refresh: Int) {
                     Text(text = cloudStatus, style = MaterialTheme.typography.bodySmall)
                 }
                 Text(
-                    text = "Build 31.3 \u2014 connect feedback fixed: the app tells you instantly that your key is saved, the test can never hang (25s cap), and if a test fails it now shows the real reason from the server (like HTTP 401 invalid key). If you cannot see this line, you are running an older app.",
+                    text = "Build 32.0 \u2014 one-tap daily workout, welcome-back warm-up card, weekly digest, recurring-mistakes dashboard, and listen buttons on every lesson example. If you cannot see this line, you are running an older app.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

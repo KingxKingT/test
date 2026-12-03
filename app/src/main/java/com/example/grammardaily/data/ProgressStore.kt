@@ -361,6 +361,38 @@ object ProgressStore {
         val topFamilies: List<Pair<String, Int>>
     )
 
+    /** Last 7 days at a glance \u2014 the weekly digest card. */
+    data class WeekDigest(
+        val daysActive: Int,
+        val answered: Int,
+        val correct: Int,
+        val topicsTouched: Int
+    )
+
+    fun weekDigest(context: Context): WeekDigest {
+        val log = prefs(context).getStringSet(KEY_LOG, emptySet()).orEmpty()
+        val cutoff = LocalDate.now().minusDays(6)
+        var answered = 0
+        var correct = 0
+        val days = mutableSetOf<LocalDate>()
+        val topics = mutableSetOf<String>()
+        log.forEach { entry ->
+            // entry = date:topicId:0|1 \u2014 topicId contains ':' itself, so split on
+            // the FIRST and LAST colon only (same parser as studyStats).
+            val first = entry.indexOf(':')
+            val last = entry.lastIndexOf(':')
+            if (first <= 0 || last <= first) return@forEach
+            val day = runCatching { LocalDate.parse(entry.substring(0, first)) }.getOrNull() ?: return@forEach
+            if (day < cutoff) return@forEach
+            val ok = entry.substring(last + 1).toIntOrNull() ?: return@forEach
+            answered += 1
+            if (ok == 1) correct += 1
+            days.add(day)
+            topics.add(entry.substring(first + 1, last))
+        }
+        return WeekDigest(days.size, answered, correct, topics.size)
+    }
+
     fun studyStats(context: Context): StudyStats {
         val log = prefs(context).getStringSet(KEY_LOG, emptySet()).orEmpty()
         val cutoff = LocalDate.now().minusDays(30)

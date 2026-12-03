@@ -94,6 +94,7 @@ sealed interface AppScreen {
     data class MixedQuiz(val exercises: List<Exercise>) : AppScreen
     data object Coach : AppScreen
     data class CoachPractice(val exercises: List<Exercise>) : AppScreen
+    data class Workout(val exercises: List<Exercise>) : AppScreen
 }
 
 private data class ShownOption(val originalIndex: Int, val text: String, val isCorrect: Boolean)
@@ -119,6 +120,7 @@ fun HomeScreen(
     onOpenEssay: () -> Unit,
     onQuickRecall: () -> Unit,
     onMixedQuiz: () -> Unit,
+    onStartWorkout: (List<Exercise>) -> Unit,
     onBeginner: () -> Unit,
     onCoach: () -> Unit,
     textScale: Float,
@@ -208,6 +210,23 @@ fun HomeScreen(
     val doneTopic = current.lessonDoneTopicId?.let { ProgressStore.findTopicById(it) }
     val weakTopics = current.weakTopicIds.mapNotNull { ProgressStore.findTopicById(it) }
     val learnedIds = current.activeBoxTopicIds + current.masteredTopicIds
+    val daysAway = current.lastStudyDate
+        ?.let { java.time.LocalDate.now().toEpochDay() - it.toEpochDay() } ?: 0L
+    val comebackExercise = remember(current.masteredTopicIds, current.activeBoxTopicIds) {
+        (current.masteredTopicIds + current.activeBoxTopicIds)
+            .firstOrNull()
+            ?.let { id -> ExerciseEngine.mcqPool(id).firstOrNull() }
+            ?.let { ExerciseEngine.mcqExercise(it) }
+    }
+    val workoutExercises = remember(refresh, current.todayLessonTopicId) {
+        ExerciseEngine.dailyWorkout(
+            dueTopicIds = current.dueReviewTopics.map { it.id },
+            todayTopicId = current.todayLessonTopicId,
+            weakTopicIds = current.weakTopicIds.toList(),
+            learnedTopicIds = current.activeBoxTopicIds.toList(),
+            masteredTopicIds = current.masteredTopicIds.toList()
+        )
+    }
 
     var tab by rememberSaveable { mutableIntStateOf(0) }
 
@@ -325,6 +344,33 @@ fun HomeScreen(
                         else -> "One lesson today is enough. Little and often wins."
                     }
 
+                    if (daysAway >= 5 && comebackExercise != null) {
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Text(
+                                    text = "\uD83D\uDC4B Welcome back \u2014 $daysAway days away",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                                )
+                                Text(
+                                    text = "No guilt \u2014 your reviews waited for you and nothing was lost. One easy question to warm up?",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                                )
+                                Button(
+                                    onClick = { onStartWorkout(listOf(comebackExercise)) },
+                                    modifier = Modifier.fillMaxWidth()
+                                ) { Text("Warm me up \u2014 one easy question") }
+                            }
+                        }
+                    }
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
@@ -398,6 +444,29 @@ fun HomeScreen(
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer
                             )
+                        }
+                    }
+                    if (workoutExercises.isNotEmpty()) {
+                        Card(
+                            onClick = { onStartWorkout(workoutExercises) },
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Text(
+                                    text = "\u26A1 Today's workout \u2014 about 5 minutes",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onTertiaryContainer
+                                )
+                                Text(
+                                    text = "The app picks for you: a review, today's lesson, your weak spot, one mixed. No choices to make \u2014 just press start.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onTertiaryContainer
+                                )
+                            }
                         }
                     }
                     Text(
@@ -651,6 +720,40 @@ fun HomeScreen(
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                    val digest = remember(refresh) { ProgressStore.weekDigest(context) }
+                    if (digest.answered > 0) {
+                        val acc = digest.correct * 100 / digest.answered
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Text(
+                                    text = "\uD83D\uDCC5 This week",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                                )
+                                Text(
+                                    text = "${digest.answered} answers \u00b7 ${digest.correct} right \u00b7 " +
+                                        "$acc% accuracy \u00b7 active ${digest.daysActive} of 7 days \u00b7 " +
+                                        "${digest.topicsTouched} lessons touched",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                                )
+                                Text(
+                                    text = if (acc >= 80) "Strong week \u2014 the spaced reviews are doing their job."
+                                    else if (digest.daysActive >= 4) "Little and often \u2014 exactly how grammar sticks."
+                                    else "One more small day this week would make it seven of seven.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f)
+                                )
+                            }
+                        }
+                    }
                     if (current.dueReviewTopics.isNotEmpty()) {
                         ActionCard(
                             icon = "\uD83D\uDD01",
@@ -686,6 +789,49 @@ fun HomeScreen(
                         highlight = true,
                         onClick = { onCoach() }
                     )
+                    val mistakePatterns = remember(refresh) {
+                        ProgressStore.recentMistakes(context)
+                            .mapNotNull { line -> line.split("|").getOrNull(0) }
+                            .groupingBy { it }
+                            .eachCount()
+                            .entries
+                            .sortedByDescending { it.value }
+                            .take(3)
+                    }
+                    if (mistakePatterns.isNotEmpty()) {
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Text(
+                                    text = "\uD83D\uDD01 Your recurring mistakes",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onErrorContainer
+                                )
+                                Text(
+                                    text = "The app noticed these lessons keep catching you. Open the lesson once and close the gap for good.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onErrorContainer
+                                )
+                                mistakePatterns.forEach { (id, count) ->
+                                    ProgressStore.findTopicById(id)?.let { t ->
+                                        TextButton(onClick = { onOpenLesson(t) }) {
+                                            Text(
+                                                text = "\u2022 " + t.title + " \u2014 " + count +
+                                                    if (count == 1) " miss" else " misses",
+                                                color = MaterialTheme.colorScheme.onErrorContainer
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                     if (weakTopics.isNotEmpty()) {
                         var showWeak by remember { mutableStateOf(false) }
                         Card(
@@ -1394,11 +1540,29 @@ fun LessonScreen(
                         )
                         if (rule.examples.isNotEmpty()) {
                             rule.examples.forEach { example ->
-                                HighlightedText(text = "\u2022 $example", style = MaterialTheme.typography.bodyMedium)
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    HighlightedText(
+                                        text = "\u2022 $example",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    TextButton(onClick = { Audio.speak(example.replace("**", "")) }) {
+                                        Text("\uD83D\uDD0A")
+                                    }
+                                }
                             }
                         } else {
                             topic.examples.forEach { example ->
-                                HighlightedText(text = "\u2022 $example", style = MaterialTheme.typography.bodyMedium)
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    HighlightedText(
+                                        text = "\u2022 $example",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    TextButton(onClick = { Audio.speak(example) }) {
+                                        Text("\uD83D\uDD0A")
+                                    }
+                                }
                             }
                         }
                     }
@@ -1521,9 +1685,10 @@ fun LessonScreen(
 }
 
 @Composable
-fun HighlightedText(text: String, style: TextStyle) {
+fun HighlightedText(text: String, style: TextStyle, modifier: Modifier = Modifier) {
     val parts = text.split("**")
     Text(
+        modifier = modifier,
         text = buildAnnotatedString {
             parts.forEachIndexed { i, part ->
                 if (i % 2 == 1) {
