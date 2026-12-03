@@ -178,7 +178,7 @@ object AiJudge {
 
     fun askAiBlocking(context: Context, prompt: String): String? {
         if (CloudAi.usableNow(context)) {
-            val cloud = CloudAi.chatBlocking(context, prompt)
+            val cloud = CloudAi.chatBlocking(context, prompt, timeoutMs = 20_000)
             if (cloud != null) return cloud
         }
         if (!isModelReady(context)) return null
@@ -580,7 +580,9 @@ object AiJudge {
         var raw: String? = null
         var fromCloud = false
         if (CloudAi.usableNow(context)) {
-            raw = CloudAi.chatBlocking(context, prompt)
+            // Snappy timeout for per-answer judging: a slow or hanging provider
+            // must not freeze the exercise \u2014 fall back to the on-phone AI fast.
+            raw = CloudAi.chatBlocking(context, prompt, timeoutMs = 12_000)
             fromCloud = raw != null
         }
         if (raw == null && canDevice) {

@@ -77,6 +77,7 @@ import com.example.grammardaily.data.Topic
 import com.example.grammardaily.data.TranslateBank
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.launch
 
 sealed interface AppScreen {
@@ -173,7 +174,9 @@ fun HomeScreen(
                     }
                     if (CloudAi.configured(context) && CloudAi.isEnabled(context)) {
                         Text(
-                            text = "\u2705 AI connected \u2014 it will grade your answers, explain your mistakes and build your plan.",
+                            text = "\u2705 AI connected \u2014 " + CloudAi.currentProvider(context).label +
+                                " \u00b7 " + CloudAi.currentProvider(context).model +
+                                ". It will grade your answers, explain your mistakes and build your plan.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
@@ -1895,7 +1898,6 @@ private fun ConnectAiDialog(onDismiss: () -> Unit) {
             Button(
                 enabled = !busy && key.isNotBlank() && (!useCustom || customReady),
                 onClick = {
-                    busy = true
                     if (useCustom && customReady) {
                         CloudAi.setProvider(context, CloudAi.providers.size)
                         CloudAi.setCustomBaseUrl(context, customBase)
@@ -1903,11 +1905,18 @@ private fun ConnectAiDialog(onDismiss: () -> Unit) {
                     }
                     CloudAi.setApiKey(context, key.trim())
                     CloudAi.setEnabled(context, true)
-                    status = "Checking the key\u2026"
+                    // The connection IS saved at this point \u2014 say so immediately, so a
+                    // slow test can never make the dialog look stuck.
+                    status = "Saved \u2014 cloud AI is ON (" + CloudAi.currentProvider(context).label +
+                        "). Testing it now\u2026"
+                    busy = true
                     scope.launch {
-                        val reply = withContext(Dispatchers.IO) {
-                            CloudAi.testBlocking(context)
-                        }
+                        val reply = withTimeoutOrNull(25_000) {
+                            withContext(Dispatchers.IO) {
+                                CloudAi.testBlocking(context)
+                            }
+                        } ?: "The test timed out after 25 seconds \u2014 but your key IS saved and cloud AI is ON. " +
+                            "Check the URL, the model name and the key, then press Save & test again."
                         busy = false
                         status = reply
                     }

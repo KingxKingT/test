@@ -691,7 +691,10 @@ fun AiTeacherCard(refresh: Int) {
                                 CloudAi.setApiKey(context, cloudKey)
                                 cloudTesting = true
                                 scope.launch(Dispatchers.IO) {
-                                    val r = CloudAi.testBlocking(context)
+                                    val r = kotlinx.coroutines.withTimeoutOrNull(30_000) {
+                                        CloudAi.testBlocking(context)
+                                    } ?: "The test timed out \u2014 check the URL, the model name and the key. " +
+                                        "Your key stays saved; the AI on the phone keeps working."
                                     kotlinx.coroutines.withContext(Dispatchers.Main) {
                                         cloudTesting = false
                                         cloudStatus = r
@@ -707,7 +710,7 @@ fun AiTeacherCard(refresh: Int) {
                     Text(text = cloudStatus, style = MaterialTheme.typography.bodySmall)
                 }
                 Text(
-                    text = "Build 31.2 \u2014 any OpenAI-compatible API now works, famous or not: pick Custom and paste your own URL, model name and key \u2014 the app finds the right endpoint automatically, even from a full endpoint link. If you cannot see this line, you are running an older app.",
+                    text = "Build 31.3 \u2014 connect feedback fixed: the app tells you instantly that your key is saved, the test can never hang (25s cap), and if a test fails it now shows the real reason from the server (like HTTP 401 invalid key). If you cannot see this line, you are running an older app.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

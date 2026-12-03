@@ -140,10 +140,17 @@ object CloudAi {
         }
     }
 
+    /** Detail of the last failed cloud call (HTTP code, server message) \u2014 for honest test feedback. */
+    @Volatile
+    private var lastFailureDetail: String? = null
+
+    fun lastFailure(): String? = lastFailureDetail
+
     /**
      * One blocking chat call. Returns the reply text, or null on any failure
      * (no key, offline, bad key, provider down) \u2014 callers fall back to the
-     * on-phone AI or the offline checker.
+     * on-phone AI or the offline checker. Every failure records a human-readable
+     * detail in [lastFailureDetail] so the Test button can say WHAT went wrong.
      */
     fun chatBlocking(
         context: Context,
@@ -177,11 +184,21 @@ object CloudAi {
                 val code = conn.responseCode
                 val stream = if (code in 200..299) conn.inputStream else conn.errorStream
                 val text = stream?.bufferedReader()?.use { it.readText() } ?: ""
-                if (code in 200..299) return extractContent(text)
+                if (code in 200..299) {
+                    val parsed = extractContent(text)
+                    if (parsed == null) {
+                        lastFailureDetail = "HTTP $code but unreadable reply: " + text.take(140)
+                    } else {
+                        lastFailureDetail = null
+                    }
+                    return parsed
+                }
+                lastFailureDetail = "HTTP $code: " + text.take(140)
                 // Wrong endpoint path \u2014 try the next candidate form. Anything
                 // else (bad key, bad model, server down) is final.
                 if (code != 404 && code != 405) return null
             } catch (e: Exception) {
+                lastFailureDetail = e.message?.take(140) ?: "connection failed"
                 return null
             } finally {
                 conn?.disconnect()
@@ -195,12 +212,15 @@ object CloudAi {
         if (!configured(context)) return "No key saved yet \u2014 paste one first."
         val reply = chatBlocking(context, "Reply with the single word OK.", maxTokens = 10, timeoutMs = 20_000)
         return when {
-            reply != null && reply.trim().startsWith("OK", ignoreCase = true) ->
+            reply != null && reply.trim().contains("OK", ignoreCase = true) ->
                 "\u2705 The cloud AI answered \u2014 Laya and the AI will now answer much faster."
             reply != null ->
                 "The cloud answered something unexpected: " + reply.trim().take(80)
-            else ->
-                "The cloud did not answer \u2014 check the key, the URL, the model name, and the internet. The AI on the phone is still working."
+            else -> {
+                val detail = lastFailureDetail
+                "The cloud did not answer. " + (detail?.let { "($it) " } ?: "") +
+                    "Check the key, the URL, the model name, and the internet. The AI on the phone is still working."
+            }
         }
     }
 
@@ -218,18 +238,19 @@ object CloudAi {
     }
 
     private fun extractContent(body: String): String? {
-        val key = "\"content\""
-        var idx = body.indexOf(key)
-        while (idx >= 0) {
-            val colon = body.indexOf(':', idx + key.length)
-            if (colon < 0) return null
-            var j = colon + 1
-            while (j < body.length && body[j].isWhitespace()) j++
-            if (j < body.length && body[j] == '"') {
-                val value = readJsonString(body, j + 1)
-                if (!value.isNullOrBlank()) return value
+        listOf("\"content\"", "\"text\"").forEach { key ->
+            var idx = body.indexOf(key)
+            while (idx >= 0) {
+                val colon = body.indexOf(':', idx + key.length)
+                if (colon < 0) return null
+                var j = colon + 1
+                while (j < body.length && body[j].isWhitespace()) j++
+                if (j < body.length && body[j] == '"') {
+                    val value = readJsonString(body, j + 1)
+                    if (!value.isNullOrBlank()) return value
+                }
+                idx = body.indexOf(key, idx + key.length)
             }
-            idx = body.indexOf(key, idx + key.length)
         }
         return null
     }
