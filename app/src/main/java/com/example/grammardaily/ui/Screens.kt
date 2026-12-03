@@ -73,6 +73,7 @@ import com.example.grammardaily.data.ProgressStore
 import com.example.grammardaily.data.ProgressState
 import com.example.grammardaily.data.QuestionBank
 import com.example.grammardaily.data.QuizQuestion
+import com.example.grammardaily.data.ArabicRules
 import com.example.grammardaily.data.ReadingBank
 import com.example.grammardaily.data.Rules
 import com.example.grammardaily.data.Topic
@@ -1615,6 +1616,31 @@ fun LessonScreen(
                         }
                     }
                 }
+                // The rule in the learner's own language \u2014 the English examples
+                // and exercises then do the real teaching.
+                ArabicRules.byTopic[topic.id]?.let { ar ->
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.tertiaryContainer
+                        )
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Text(
+                                text = "\uD83C\uDDF8\uD83C\uDDE6 \u0627\u0644\u0642\u0627\u0639\u062f\u0629 \u0628\u0627\u0644\u0639\u0631\u0628\u064a",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = ar,
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                        }
+                    }
+                }
                 TextButton(onClick = {
                     Audio.init(context)
                     Audio.speak(rule.pattern + ". " + topic.examples.joinToString(". "))
@@ -1874,7 +1900,7 @@ fun LessonScreen(
                     style = MaterialTheme.typography.bodySmall
                 )
                 Button(onClick = { onStartPractice(topic) }, modifier = Modifier.fillMaxWidth()) {
-                    Text("Practice this lesson (5 questions)")
+                    Text("Practice this lesson \u2014 a short set of questions")
                 }
             }
         }
@@ -2142,6 +2168,9 @@ fun ReviewScreen(
                     Text("Quick re-teach", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                     if (rule != null) {
                         Text(text = rule.pattern, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                        ArabicRules.byTopic[topic.id]?.let { ar ->
+                            Text(text = ar, style = MaterialTheme.typography.bodySmall)
+                        }
                         Text(text = rule.right, color = Color(0xFF2E7D32), style = MaterialTheme.typography.bodyMedium)
                         if (rule.why.isNotBlank()) Text(text = rule.why, style = MaterialTheme.typography.bodySmall)
                     } else {

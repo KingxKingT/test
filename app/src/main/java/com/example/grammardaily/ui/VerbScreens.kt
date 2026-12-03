@@ -710,7 +710,7 @@ fun AiTeacherCard(refresh: Int) {
                     Text(text = cloudStatus, style = MaterialTheme.typography.bodySmall)
                 }
                 Text(
-                    text = "Build 38.0 \u2014 honesty first: \"my answer makes sense too\" no longer turns a wrong answer into a pass (it counts as a miss so the rule comes back), type-in exercises now say clearly that there is ONE right answer for the blank, and every miss opens a real chat with the AI right under the question \u2014 ask anything about that topic and it teaches you, grounded in the lesson. If you cannot see this line, you are running an older app.",
+                    text = "Build 39.0 \u2014 the audit build: every one of the 63 lessons now teaches its rule in Arabic too (the rule card you can actually read before the English practice), the re-teach card after a missed review shows the Arabic rule as well, and scoring stays honest. If you cannot see this line, you are running an older app.",my answer makes sense too\" no longer turns a wrong answer into a pass (it counts as a miss so the rule comes back), type-in exercises now say clearly that there is ONE right answer for the blank, and every miss opens a real chat with the AI right under the question \u2014 ask anything about that topic and it teaches you, grounded in the lesson. If you cannot see this line, you are running an older app.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
