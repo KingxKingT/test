@@ -51,6 +51,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.rememberCoroutineScope
 import com.example.grammardaily.data.AiJudge
+import com.example.grammardaily.data.coachChatReplyBlocking
 import com.example.grammardaily.data.ExKind
 import com.example.grammardaily.data.Feedback
 import com.example.grammardaily.data.Exercise
@@ -159,7 +160,7 @@ fun ExerciseItem(
             chatSeeded = true
             chatBusy = true
             scope.launch(Dispatchers.IO) {
-                val reply = AiJudge.coachChatReplyBlocking(
+                val reply = coachChatReplyBlocking(
                     context, exercise.topicId, chatQuestion, chatGiven(), chatRight, emptyList()
                 )
                 withContext(Dispatchers.Main) {
@@ -177,7 +178,7 @@ fun ExerciseItem(
             chatBusy = true
             val history = chatMsgs.map { (fromUser, t) -> (if (fromUser) "you" else "ai") to t }
             scope.launch(Dispatchers.IO) {
-                val reply = AiJudge.coachChatReplyBlocking(
+                val reply = coachChatReplyBlocking(
                     context, exercise.topicId, chatQuestion, chatGiven(), chatRight, history
                 )
                 withContext(Dispatchers.Main) {
