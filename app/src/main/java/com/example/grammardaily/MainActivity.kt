@@ -11,6 +11,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -54,14 +55,31 @@ import androidx.glance.appwidget.updateAll
 class MainActivity : ComponentActivity() {
 
     private val verbCardRequest = mutableStateOf(false)
+    private val themeModeState = mutableIntStateOf(-1)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         verbCardRequest.value = intent?.getBooleanExtra("verb_card", false) == true
         setContent {
-            GrammarDailyTheme {
+            val mode = themeModeState.intValue.let {
+                if (it < 0) ProgressStore.themeMode(applicationContext) else it
+            }
+            GrammarDailyTheme(
+                darkTheme = when (mode) {
+                    1 -> false
+                    2 -> true
+                    else -> isSystemInDarkTheme()
+                }
+            ) {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    AppRoot(verbCardRequest)
+                    AppRoot(
+                        verbCardRequest,
+                        themeMode = mode,
+                        onThemeMode = {
+                            ProgressStore.setThemeMode(applicationContext, it)
+                            themeModeState.intValue = it
+                        }
+                    )
                 }
             }
         }
@@ -74,7 +92,11 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun AppRoot(verbCardRequest: MutableState<Boolean>) {
+fun AppRoot(
+    verbCardRequest: MutableState<Boolean>,
+    themeMode: Int = 0,
+    onThemeMode: (Int) -> Unit = {}
+) {
     val context = LocalContext.current
     val density = LocalDensity.current
     var textScale by remember { mutableFloatStateOf(TextScale.get(context)) }
@@ -158,6 +180,8 @@ fun AppRoot(verbCardRequest: MutableState<Boolean>) {
                     onStartWorkout = { exs -> screen = AppScreen.Workout(exs) },
                     onStartParagraph = { screen = AppScreen.Paragraph(ExerciseEngine.paragraphDrill()) },
                     textScale = textScale,
+                    themeMode = themeMode,
+                    onThemeMode = onThemeMode,
                     onTextScale = { v ->
                         textScale = v
                         TextScale.set(context, v)

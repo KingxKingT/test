@@ -16,6 +16,9 @@ object ExerciseBank {
         "B1:conditionals-1-2" to "If it rains we will stay at home",
         "B1:modals" to "You must stop when the light is red",
         "B1:used-to" to "I used to play outside every day",
+        "B1:work-emails" to "I am writing to ask about the invoice",
+        "B1:polite-requests" to "Could you please check the report",
+        "B1:progress-reports" to "We have finished the first version",
         "B1:future-forms" to "We are meeting Anne at six tomorrow",
         "B1:question-tags" to "You are tired aren\u2019t you",
         "B1:connectors" to "Although it was cold we swam in the sea",
@@ -78,6 +81,9 @@ object ExerciseBank {
         "B1:gerunds-infinitives" to Pair("I want going home now.", "I want to go home now."),
         "B1:conditionals-1-2" to Pair("If I will see him, I will tell him.", "If I see him, I will tell him."),
         "B1:modals" to Pair("You should to visit your grandmother.", "You should visit your grandmother."),
+        "B1:work-emails" to Pair("Please reply me until Monday.", "Please reply to me by Monday."),
+        "B1:polite-requests" to Pair("Would you mind to open the window?", "Would you mind opening the window?"),
+        "B1:progress-reports" to Pair("We didn't finish the report yet.", "We haven't finished the report yet."),
         "B1:used-to" to Pair("She use to dance every weekend.", "She used to dance every weekend."),
         "B1:future-forms" to Pair("I will to help you tomorrow.", "I will help you tomorrow."),
         "B1:question-tags" to Pair("She works here, does she?", "She works here, doesn\u2019t she?"),
@@ -206,6 +212,9 @@ object ExerciseBank {
         "C1:discourse-linkers" to listOf(Pair("The results were poor. Furthermore, we stopped the project.", "The results were poor. Therefore, we stopped the project.")),
         "C1:hedging" to listOf(Pair("This proves definitely that the drug works.", "This suggests that the drug may work.")),
         "C1:nominalization" to listOf(Pair("The improve of the economy was slow.", "The improvement of the economy was slow.")),
+        "B1:work-emails" to listOf(Pair("I am writing for ask about the order.", "I am writing to ask about the order.")),
+        "B1:polite-requests" to listOf(Pair("Could you sending me the file?", "Could you send me the file?")),
+        "B1:progress-reports" to listOf(Pair("We have finished the design yesterday.", "We finished the design yesterday.")),
     )
 
     /** A second reorder sentence per lesson. */
@@ -270,5 +279,8 @@ object ExerciseBank {
         "C1:discourse-linkers" to listOf("Nonetheless we decided to continue the plan"),
         "C1:hedging" to listOf("The findings appear to support the hypothesis"),
         "C1:nominalization" to listOf("The analysis of the data took weeks"),
+        "B1:work-emails" to listOf("Could you please reply by Friday"),
+        "B1:polite-requests" to listOf("Would you mind waiting a moment"),
+        "B1:progress-reports" to listOf("The team is fixing the last bugs"),
     )
 }

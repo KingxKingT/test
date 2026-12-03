@@ -950,6 +950,75 @@ object GrammarCurriculum {
                     explanation = "The pen travels to you, so the owner lends it \u2014 you borrow it from them."
                 ),
                 icon = "\uD83E\uDD32"
+            ),
+            Topic(
+                id = "B1:work-emails",
+                title = "Work emails that sound professional",
+                explanation = "A work email moves in one line: say why you write in the first sentence (I am writing to...), ask with Could you please..., and close with Best regards and your name. Keep sentences short and concrete. Deadlines take by, not until.",
+                examples = listOf(
+                    "Dear Ms Lee, I am writing to confirm tomorrow\u2019s meeting.",
+                    "Could you please send me the report by Friday?",
+                    "Best regards, Omar"
+                ),
+                tip = "I am writing to... opens almost every formal email. Never: I write for ask.",
+                discovery = Discovery(
+                    examples = listOf(
+                        "I am writing to confirm the meeting.",
+                        "I write for confirm the meeting.",
+                        "I am writing for confirm the meeting."
+                    ),
+                    question = "Which line opens a professional email?",
+                    options = listOf("I write for confirm the meeting.", "I am writing to confirm the meeting.", "Me writing confirm meeting.", "I am confirm the meeting."),
+                    correctIndex = 1,
+                    explanation = "I am writing to + verb \u2014 the standard, safe opening for work emails."
+                ),
+                icon = "\u2709\uFE0F"
+            ),
+            Topic(
+                id = "B1:polite-requests",
+                title = "Polite requests: Could you / Would you mind",
+                explanation = "Could you + plain verb is the everyday polite ask: Could you check this? Would you mind + verb-ing is the extra-polite version: Would you mind opening the window? If someone answers Not at all, that means yes, happily.",
+                examples = listOf(
+                    "Could you send me the file?",
+                    "Would you mind closing the door?",
+                    "Could we move the call to 3 pm?"
+                ),
+                tip = "Would you mind + -ing. And the answer Not at all means yes, gladly.",
+                discovery = Discovery(
+                    examples = listOf(
+                        "Would you mind opening the window?",
+                        "Would you mind to open the window?",
+                        "Would you mind open the window?"
+                    ),
+                    question = "Which request is correct?",
+                    options = listOf("Would you mind to open the window?", "Would you mind open the window?", "Would you mind opening the window?", "Do you mind opened the window?"),
+                    correctIndex = 2,
+                    explanation = "After would you mind the verb takes -ing."
+                ),
+                icon = "\uD83E\uDD1D"
+            ),
+            Topic(
+                id = "B1:progress-reports",
+                title = "Reporting progress: have done / is doing",
+                explanation = "Progress updates mix three tenses. Finished work takes the present perfect (We have finished the design), work happening now takes the present continuous (We are testing the beta), and plans take will (We will launch in May). With a finished time like yesterday, switch to past simple.",
+                examples = listOf(
+                    "We have finished the first draft.",
+                    "The team is fixing the last bugs.",
+                    "We will launch the update next week."
+                ),
+                tip = "Finished \u2192 have done \u00b7 happening now \u2192 is doing \u00b7 next \u2192 will do.",
+                discovery = Discovery(
+                    examples = listOf(
+                        "We have finished the design.",
+                        "We have finished the design yesterday.",
+                        "We finished the design yesterday."
+                    ),
+                    question = "Which sentence is correct?",
+                    options = listOf("We have finished the design yesterday.", "We finished the design yesterday.", "We have finish the design yesterday.", "We finish the design have yesterday."),
+                    correctIndex = 1,
+                    explanation = "With a finished time like yesterday, use past simple \u2014 not the present perfect."
+                ),
+                icon = "\uD83D\uDCCA"
             )
         ))
 

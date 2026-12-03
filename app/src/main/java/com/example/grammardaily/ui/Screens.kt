@@ -128,7 +128,9 @@ fun HomeScreen(
     onBeginner: () -> Unit,
     onCoach: () -> Unit,
     textScale: Float,
-    onTextScale: (Float) -> Unit
+    onTextScale: (Float) -> Unit,
+    themeMode: Int = 0,
+    onThemeMode: (Int) -> Unit = {}
 ) {
     val context = LocalContext.current
     var state by remember { mutableStateOf<ProgressState?>(null) }
@@ -348,6 +350,32 @@ fun HomeScreen(
                         else -> "One lesson today is enough. Little and often wins."
                     }
 
+                    val newAch = remember(refresh) { ProgressStore.newAchievements(context, current) }
+                    if (newAch.isNotEmpty()) {
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Text(
+                                    text = "\uD83C\uDFC6 Achievement unlocked",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onTertiaryContainer
+                                )
+                                newAch.forEach { label ->
+                                    Text(
+                                        text = "\u2022 $label",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onTertiaryContainer
+                                    )
+                                }
+                            }
+                        }
+                    }
                     val growth = remember(refresh) { ProgressStore.takeGrowth(context) }
                     var growthShown by remember(refresh) { mutableStateOf(growth != null) }
                     if (growth != null && growthShown) {
@@ -1160,6 +1188,27 @@ fun HomeScreen(
                                 TextButton(onClick = { onTextScale(value) }) {
                                     Text(
                                         text = if (textScale == value) label + " \u2713" else label,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Theme",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(0.dp)) {
+                            listOf(0 to "Auto", 1 to "Light", 2 to "Dark").forEach { (value, label) ->
+                                TextButton(onClick = { onThemeMode(value) }) {
+                                    Text(
+                                        text = if (themeMode == value) label + " \u2713" else label,
                                         fontWeight = FontWeight.Bold
                                     )
                                 }

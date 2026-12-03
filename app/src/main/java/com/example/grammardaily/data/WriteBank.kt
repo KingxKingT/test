@@ -847,6 +847,36 @@ object WriteBank {
                 "Can you play any instrument?"
             )
         ),
+        "B1:work-emails" to listOf(
+            WriteTask(
+                "Write a one-line request to a colleague. Start with: could you please ",
+                "Could you please send me the updated schedule before Friday?"
+            ),
+            WriteTask(
+                "Open an email to a client. Start with: i am writing to ",
+                "I am writing to thank you for your order last week."
+            )
+        ),
+        "B1:polite-requests" to listOf(
+            WriteTask(
+                "Ask a busy colleague for help politely. Start with: would you mind ",
+                "Would you mind checking my report when you have time?"
+            ),
+            WriteTask(
+                "Ask to move a meeting. Start with: could we ",
+                "Could we move our call to Thursday afternoon?"
+            )
+        ),
+        "B1:progress-reports" to listOf(
+            WriteTask(
+                "Report finished work. Start with: we have ",
+                "We have completed the customer survey and the results look good."
+            ),
+            WriteTask(
+                "Report a plan for next week. Start with: next week we will ",
+                "Next week we will test the app with five customers."
+            )
+        ),
     )
 }
 object ChunkBank {
@@ -1090,6 +1120,18 @@ object ChunkBank {
         "B1:lend-borrow" to listOf(
             "lend = give out \u00b7 borrow = take in.",
             "lend to \u00b7 borrow from \u2014 the little words point the way."
+        ),
+        "B1:work-emails" to listOf(
+            "I am writing to + verb \u2014 the universal email opener.",
+            "by Friday = deadline \u00b7 until Friday = still happening."
+        ),
+        "B1:polite-requests" to listOf(
+            "Could you + verb \u00b7 Would you mind + -ing.",
+            "Not at all = yes, happily."
+        ),
+        "B1:progress-reports" to listOf(
+            "Finished \u2192 have done \u00b7 now \u2192 is doing \u00b7 next \u2192 will do.",
+            "yet = not finished \u00b7 already = done earlier than expected."
         ),
     )
 }

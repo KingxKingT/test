@@ -71,8 +71,10 @@ class ReminderWorker(
 
     override suspend fun doWork(): Result {
         val context = applicationContext
-        ProgressStore.reminderMessage(context)?.let { (title, message) ->
-            Notifications.show(context, title, message)
+        if (ProgressStore.reminderDueNow(context)) {
+            ProgressStore.reminderMessage(context)?.let { (title, message) ->
+                Notifications.show(context, title, message)
+            }
         }
         GrammarWidget().updateAll(context)
         return Result.success()

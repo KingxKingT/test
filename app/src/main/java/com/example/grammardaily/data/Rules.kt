@@ -487,7 +487,7 @@ object Rules {
             wrong = "I drink always tea in the morning.",
             right = "I always drink tea in the morning.",
             why = "The frequency word sits before the main verb, not after it.",
-            timeline = "",,
+            timeline = "",
             diagram = "BEFORE the action verb      AFTER am/is/are\nShe OFTEN works late.       She is OFTEN late.\n100% always → usually → often → sometimes → rarely → never 0%"
         ),
         "A2:too-enough" to RuleSpec(
@@ -620,6 +620,30 @@ object Rules {
             wrong = "He can plays guitar.",
             right = "He can play guitar.",
             why = "After can the verb is always the plain form: no -s, no to, no -ing."
+        ),
+        "B1:work-emails" to RuleSpec(
+            pattern = "[Dear / Hi + Name] \u2192 [I am writing to + verb] \u2192 [details] \u2192 [Could you please + verb...?] \u2192 [Best regards]",
+            examples = listOf("Dear Ms Lee, **I am writing to** confirm tomorrow\u2019s meeting.", "**Could you please** send me the report **by** Friday?", "Best regards, Omar"),
+            short = "Open with why you write, ask politely, close with a name. Short sentences win.",
+            wrong = "Send me the report until Friday.",
+            right = "Could you please send me the report by Friday?",
+            why = "A deadline takes by, not until \u2014 and a polite Could you please gets things done faster than a bare order."
+        ),
+        "B1:polite-requests" to RuleSpec(
+            pattern = "[Could you / Could we] + [plain verb]   \u00b7   [Would you mind] + [verb-ing]",
+            examples = listOf("**Could** you send me the file?", "**Would you mind opening** the window?", "**Could** we move the call to 3 pm?"),
+            short = "Could you + plain verb for most asks. Would you mind + -ing for extra-polite asks.",
+            wrong = "Would you mind to open the window?",
+            right = "Would you mind opening the window?",
+            why = "After would you mind the verb takes -ing. And Not at all is the friendly yes."
+        ),
+        "B1:progress-reports" to RuleSpec(
+            pattern = "[finished] \u2192 have + done   \u00b7   [in progress] \u2192 is/are + doing   \u00b7   [next] \u2192 will + do",
+            examples = listOf("We **have finished** the first draft.", "The team **is fixing** the last bugs.", "We **will launch** the update next week."),
+            short = "Finished work takes have done, current work takes is doing, future plans take will do.",
+            wrong = "We are finished the first draft yesterday.",
+            right = "We finished the first draft yesterday.",
+            why = "A finished time like yesterday takes past simple \u2014 have done is for results with no set time."
         ),
     )
 

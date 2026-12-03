@@ -40,6 +40,10 @@ object ProgressStore {
     private const val KEY_LASTQ = "last_correct_question"
     private const val KEY_GROWTH = "level_growth"
     private const val KEY_LAST_PLACEMENT = "last_placement_date"
+    private const val KEY_STUDY_HOURS = "study_hours"
+    private const val KEY_LAST_REMIND = "last_remind_date"
+    private const val KEY_ACH_SHOWN = "achievements_shown"
+    private const val KEY_THEME = "theme_mode"
 
     private const val MASTERY_BOX = 4
     private val REVIEW_INTERVALS = mapOf(1 to 1L, 2 to 3L, 3 to 7L, 4 to 14L)
@@ -184,7 +188,69 @@ object ProgressStore {
     }
 
     fun recordStreakOnly(context: Context) {
+        noteStudyHour(context)
         applyStreak(prefs(context), LocalDate.now())
+    }
+
+    /** Remember the hours this learner actually studies, so reminders land in that window. */
+    fun noteStudyHour(context: Context) {
+        val p = prefs(context)
+        val prev = p.getString(KEY_STUDY_HOURS, "").orEmpty()
+            .split(",").filter { it.isNotBlank() }
+        val next = (prev + java.time.LocalTime.now().hour.toString()).takeLast(5)
+        p.edit().putString(KEY_STUDY_HOURS, next.joinToString(",")).apply()
+    }
+
+    /** True only once a day, inside 2h of the learner\u2019s usual study hour (9\u201320 by default). */
+    fun reminderDueNow(context: Context): Boolean {
+        val p = prefs(context)
+        val today = LocalDate.now().toString()
+        if (p.getString(KEY_LAST_REMIND, "") == today) return false
+        val nowHour = java.time.LocalTime.now().hour
+        val hours = p.getString(KEY_STUDY_HOURS, "").orEmpty()
+            .split(",").filter { it.isNotBlank() }.mapNotNull { it.toIntOrNull() }
+        val due = if (hours.isEmpty()) {
+            nowHour in 9..20
+        } else {
+            hours.any { h ->
+                val diff = kotlin.math.abs(nowHour - h)
+                minOf(diff, 24 - diff) <= 2
+            }
+        }
+        if (due) p.edit().putString(KEY_LAST_REMIND, today).apply()
+        return due
+    }
+
+    fun totalAnswers(context: Context): Int =
+        prefs(context).getStringSet(KEY_LOG, emptySet()).orEmpty().size
+
+    /** Achievements earned but never shown yet \u2014 each pops once, then is remembered. */
+    fun newAchievements(context: Context, s: ProgressState): List<String> {
+        val p = prefs(context)
+        val shown = p.getStringSet(KEY_ACH_SHOWN, emptySet()).orEmpty()
+        val answers = totalAnswers(context)
+        val learned = (s.activeBoxTopicIds + s.masteredTopicIds).size
+        val earned = buildList {
+            if (learned >= 1) add("\uD83C\uDF31 First lesson finished")
+            if (learned >= 5) add("\uD83D\uDCDA Five lessons opened")
+            if (s.masteredTopicIds.size >= 1) add("\uD83C\uDFC5 First topic mastered")
+            if (s.masteredTopicIds.size >= 5) add("\uD83E\uDD47 Five topics mastered")
+            if (s.streakDays >= 7) add("\uD83D\uDD25 Seven-day streak")
+            if (s.streakDays >= 30) add("\uD83D\uDC8E Thirty-day streak")
+            if (answers >= 100) add("\uD83D\uDCAF One hundred answers answered")
+            if (answers >= 500) add("\uD83D\uDE80 Five hundred answers answered")
+        }
+        val fresh = earned.filter { it !in shown }
+        if (fresh.isNotEmpty()) {
+            p.edit().putStringSet(KEY_ACH_SHOWN, (shown + fresh).toSet()).apply()
+        }
+        return fresh
+    }
+
+    fun themeMode(context: Context): Int = prefs(context).getInt(KEY_THEME, 0)
+
+    fun setThemeMode(context: Context, mode: Int) {
+        prefs(context).edit().putInt(KEY_THEME, mode).apply()
     }
 
     /** A forgotten topic drops a box and comes back tomorrow. */
