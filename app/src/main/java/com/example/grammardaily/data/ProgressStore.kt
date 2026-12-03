@@ -17,7 +17,9 @@ data class ProgressState(
     val weakTopicIds: List<String>,
     val streakFreezes: Int,
     val quickRecallDone: Boolean,
-    val lastStudyDate: LocalDate?
+    val lastStudyDate: LocalDate?,
+    /** Current mastery box per topic (0 = untouched, MASTERY_BOX = mastered). */
+    val boxOf: Map<String, Int> = emptyMap()
 )
 
 object ProgressStore {
@@ -45,7 +47,7 @@ object ProgressStore {
     private const val KEY_ACH_SHOWN = "achievements_shown"
     private const val KEY_THEME = "theme_mode"
 
-    private const val MASTERY_BOX = 4
+    const val MASTERY_BOX = 4
     private val REVIEW_INTERVALS = mapOf(1 to 1L, 2 to 3L, 3 to 7L, 4 to 14L)
 
     fun readState(context: Context): ProgressState {
@@ -87,7 +89,8 @@ object ProgressStore {
             quickRecallDone = prefs.getString(KEY_QUICK_DATE, null) == today.toString(),
             lastStudyDate = prefs.getString(KEY_LAST_STUDY, null)?.let {
                 runCatching { LocalDate.parse(it) }.getOrNull()
-            }
+            },
+            boxOf = boxes
         )
     }
 
@@ -164,12 +167,14 @@ object ProgressStore {
      * same sentence proves memory of one item, not knowledge of the rule, so it
      * keeps the review schedule moving without granting a box.
      */
-    fun markReviewCorrect(context: Context, topicId: String, questionKey: String? = null) {
+    /** Returns (box after this review, whether the box advanced). */
+    fun markReviewCorrect(context: Context, topicId: String, questionKey: String? = null): Pair<Int, Boolean> {
         val p = prefs(context)
         // Mastery is derived from the box count everywhere \u2014 no second list to drift.
         val boxes = readBoxes(p).toMutableMap()
         val lastQ = readLastQ(p).toMutableMap()
-        var newBox = (boxes[topicId] ?: 0) + 1
+        val oldBox = boxes[topicId] ?: 0
+        var newBox = oldBox + 1
         if (questionKey != null) {
             val hash = Integer.toHexString(questionKey.hashCode())
             if (lastQ[topicId] == hash) {
@@ -188,6 +193,7 @@ object ProgressStore {
             .putStringSet(KEY_DUE, due.map { "${it.key}:${it.value}" }.toSet())
             .putStringSet(KEY_LASTQ, lastQ.map { "${it.key}:${it.value}" }.toSet())
             .apply()
+        return newBox to (newBox > oldBox)
     }
 
     fun recordStreakOnly(context: Context) {

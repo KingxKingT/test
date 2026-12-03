@@ -667,6 +667,15 @@ fun HomeScreen(
                                                 fontWeight = FontWeight.Bold,
                                                 color = MaterialTheme.colorScheme.onPrimaryContainer
                                             )
+                                        } else if (!done) {
+                                            current.boxOf[t.id].takeIf { it in 1 until ProgressStore.MASTERY_BOX }?.let { box ->
+                                                Text(
+                                                    text = "\uD83D\uDCE6 $box/${ProgressStore.MASTERY_BOX}",
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                )
+                                            }
                                         }
                                     }
                                 }
@@ -2055,6 +2064,7 @@ fun ReviewScreen(
     var attempt by remember { mutableIntStateOf(0) }
     var reTeach by remember { mutableStateOf(false) }
     var done by remember { mutableStateOf(topics.isEmpty()) }
+    var boxMsg by remember(attempt) { mutableStateOf<String?>(null) }
 
     if (done) {
         Column(
@@ -2165,11 +2175,18 @@ fun ReviewScreen(
                     } else {
                         // Variety-gated mastery: only a question different from the last
                         // correct one on this topic moves the box forward.
-                        ProgressStore.markReviewCorrect(
+                        val (newBox, advanced) = ProgressStore.markReviewCorrect(
                             context,
                             topic.id,
                             exercise.sentence.ifBlank { exercise.answer.ifBlank { exercise.prompt } }
                         )
+                        boxMsg = if (newBox >= ProgressStore.MASTERY_BOX) {
+                            "\uD83C\uDFC5 Box " + ProgressStore.MASTERY_BOX + " of " + ProgressStore.MASTERY_BOX + " \u2014 this lesson is now yours"
+                        } else if (advanced) {
+                            "\uD83D\uDCE6 Box $newBox of ${ProgressStore.MASTERY_BOX} \u2014 next review is scheduled"
+                        } else {
+                            "\uD83D\uDCE6 Box $newBox of ${ProgressStore.MASTERY_BOX} \u2014 same question as last time; mastery needs a different one"
+                        }
                         val next = topicIndex + 1
                         if (next >= topics.size) {
                             done = true
@@ -2181,6 +2198,14 @@ fun ReviewScreen(
                 onNext = null,
                 nextLabel = ""
             )
+            boxMsg?.let { msg ->
+                Text(
+                    text = msg,
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
         }
     }
 }

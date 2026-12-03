@@ -230,7 +230,10 @@ fun AppRoot(
                     },
                     onExit = { goHome() },
                     onOpenLessonTopic = { topic -> screen = AppScreen.Lesson(topic) },
-                    onCoachMisses = { screen = AppScreen.Coach }
+                    onCoachMisses = { screen = AppScreen.Coach },
+                    nextUpNote = if (current.daily)
+                        "\uD83D\uDCE6 After today, this lesson comes back tomorrow for its first review \u2014 pass it and it stays yours."
+                    else null
                 )
 
                 is AppScreen.LevelUpTest -> QuizScreen(

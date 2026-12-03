@@ -710,7 +710,7 @@ fun AiTeacherCard(refresh: Int) {
                     Text(text = cloudStatus, style = MaterialTheme.typography.bodySmall)
                 }
                 Text(
-                    text = "Build 34.3 \u2014 the level re-test no longer resets your lesson progress or mastery, plus clearer review-schedule wording. If you cannot see this line, you are running an older app.",
+                    text = "Build 35.0 \u2014 you can now see your mastery progress: box chips on every lesson in the path, box-by-box feedback after each passed review, and a what-happens-next note when a lesson day is done. If you cannot see this line, you are running an older app.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

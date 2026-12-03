@@ -597,7 +597,8 @@ fun ExerciseRunner(
     onExit: (() -> Unit)?,
     stopWhen: ((List<ExerciseResult>) -> Boolean)? = null,
     onOpenLessonTopic: ((Topic) -> Unit)? = null,
-    onCoachMisses: (() -> Unit)? = null
+    onCoachMisses: (() -> Unit)? = null,
+    nextUpNote: String? = null
 ) {
     var queue by remember(exercises) { mutableStateOf(exercises) }
     var index by remember(exercises) { mutableIntStateOf(0) }
@@ -658,6 +659,13 @@ fun ExerciseRunner(
                 text = if (passed) passMessage else failMessage,
                 style = MaterialTheme.typography.bodyMedium
             )
+            if (nextUpNote != null) {
+                Text(
+                    text = nextUpNote,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
             if (results.value.isNotEmpty() && correct == answered) {
                 Text(
                     text = "Perfect round \u2014 every single answer right!",
