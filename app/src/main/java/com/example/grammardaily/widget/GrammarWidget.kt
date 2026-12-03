@@ -56,6 +56,10 @@ class GrammarWidget : GlanceAppWidget() {
         }
         val levelTopics = GrammarCurriculum.topicsByLevel[state.level].orEmpty()
         val masteredCount = levelTopics.count { it.id in state.masteredTopicIds }
+        val practiceIntent = Intent(context, MainActivity::class.java).apply {
+            putExtra("widget_practice", true)
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        }
 
         provideContent {
             GlanceTheme {
@@ -237,11 +241,7 @@ class GrammarWidget : GlanceAppWidget() {
                                     ),
                                     maxLines = 1,
                                     modifier = GlanceModifier.clickable(
-                                        actionStartActivity<MainActivity>(
-                                            parameters = actionParametersOf(
-                                                WidgetQuizStore.KEY_OPEN_PRACTICE to true
-                                            )
-                                        )
+                                        actionStartActivity(practiceIntent)
                                     )
                                 )
                             }

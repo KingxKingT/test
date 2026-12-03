@@ -32,13 +32,6 @@ object WidgetQuizStore {
     /** Key used by the widget option taps to carry which option was chosen. */
     val KEY_OPT: ActionParameters.Key<Int> = ActionParameters.Key("widget_option")
 
-    /**
-     * Key on the "Open practice" widget button: its name becomes the intent extra
-     * "widget_practice", which MainActivity reads to open a full exercise session.
-     */
-    val KEY_OPEN_PRACTICE: ActionParameters.Key<Boolean> =
-        ActionParameters.Key("widget_practice")
-
     private const val FILE = "widget_quiz"
     private const val KEY_TOPIC = "topic"
     private const val KEY_QUESTION = "question"
