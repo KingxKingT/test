@@ -51,7 +51,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.rememberCoroutineScope
 import com.example.grammardaily.data.AiJudge
-import com.example.grammardaily.data.CloudAi
 import com.example.grammardaily.data.ExKind
 import com.example.grammardaily.data.Feedback
 import com.example.grammardaily.data.Exercise
@@ -129,40 +128,66 @@ fun ExerciseItem(
     var placedIdx by remember(exercise) { mutableStateOf(listOf<Int>()) }
     var showAudioText by remember(exercise) { mutableStateOf(false) }
     var hintOpen by remember(exercise) { mutableStateOf(false) }
-    var whyLoading by remember(exercise) { mutableStateOf(false) }
-    var whyText by remember(exercise) { mutableStateOf<String?>(null) }
+
+    // --- Inline chat with the AI about THIS missed question ---
+    // Opens under the exercise whenever the learner wants to talk about the
+    // subject: full conversation, grounded in the topic's teaching material.
+    var chatOpen by remember(exercise) { mutableStateOf(false) }
+    var chatSeeded by remember(exercise) { mutableStateOf(false) }
+    var chatBusy by remember(exercise) { mutableStateOf(false) }
+    var chatInput by remember(exercise) { mutableStateOf("") }
+    var chatMsgs by remember(exercise) { mutableStateOf(listOf<Pair<Boolean, String>>()) } // first = from learner
 
     val target = exercise.accepted.firstOrNull() ?: exercise.answer
 
-    // One shared "why is this wrong?" fetch \u2014 used by the button and, when
-    // a fast cloud AI is set up, fired automatically on a wrong answer.
-    val askWhy: () -> Unit = {
-        if (!whyLoading) {
-            whyLoading = true
-            val given = when (exercise.kind) {
-                ExKind.MCQ -> exercise.options.getOrNull(selected) ?: ""
-                ExKind.REORDER -> placedIdx.mapNotNull { exercise.words.getOrNull(it) }.joinToString(" ")
-                else -> typed
-            }
-            val prompt = buildString {
-                append("You are an English teacher. Explain in ONE short sentence, using simple A2-level words, why the learner's answer is wrong. ")
-                append("Exercise: ").append(exercise.prompt)
-                if (exercise.sentence.isNotBlank()) append(" Sentence: ").append(exercise.sentence)
-                append(" Correct answer: ").append(target)
-                append(" Learner's answer: ").append(given.ifBlank { "(empty)" })
-            }
+    val chatQuestion: String = exercise.prompt +
+        (if (exercise.sentence.isNotBlank()) " \u2014 " + exercise.sentence else "")
+    val chatRight: String = when (exercise.kind) {
+        ExKind.MCQ -> exercise.options.getOrNull(exercise.correctIndex) ?: target
+        else -> target
+    }
+    val chatGiven: () -> String = {
+        when (exercise.kind) {
+            ExKind.MCQ -> exercise.options.getOrNull(selected) ?: ""
+            ExKind.REORDER -> placedIdx.mapNotNull { exercise.words.getOrNull(it) }.joinToString(" ")
+            else -> typed
+        }
+    }
+    val openChat: () -> Unit = {
+        chatOpen = true
+        if (!chatSeeded && !chatBusy) {
+            chatSeeded = true
+            chatBusy = true
             scope.launch(Dispatchers.IO) {
-                val reply = AiJudge.askAiBlocking(context, prompt)
+                val reply = AiJudge.coachChatReplyBlocking(
+                    context, exercise.topicId, chatQuestion, chatGiven(), chatRight, emptyList()
+                )
                 withContext(Dispatchers.Main) {
-                    whyLoading = false
-                    whyText = reply?.takeIf { it.isNotBlank() }
-                        ?: "The AI could not answer just now \u2014 check the internet or the cloud key, then ask again."
+                    chatBusy = false
+                    chatMsgs = chatMsgs + (false to reply)
                 }
             }
         }
     }
-    LaunchedEffect(checked, wasCorrect, exercise) {
-        if (checked && !wasCorrect && CloudAi.usableNow(context)) askWhy()
+    val sendChat: () -> Unit = {
+        val text = chatInput.trim()
+        if (text.isNotBlank() && !chatBusy) {
+            chatInput = ""
+            chatMsgs = chatMsgs + (true to text)
+            chatBusy = true
+            val history = chatMsgs.map { (fromUser, t) -> (if (fromUser) "you" else "ai") to t }
+            scope.launch(Dispatchers.IO) {
+                val reply = AiJudge.coachChatReplyBlocking(
+                    context, exercise.topicId, chatQuestion, chatGiven(), chatRight, history
+                )
+                withContext(Dispatchers.Main) {
+                    chatBusy = false
+                    chatMsgs = chatMsgs + (false to reply.ifBlank {
+                        "I could not answer just now \u2014 check the internet or your cloud AI, then ask again."
+                    })
+                }
+            }
+        }
     }
 
     Column(
@@ -179,6 +204,11 @@ fun ExerciseItem(
                 text = exercise.sentence,
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold
+            )
+            Text(
+                text = "\u270d There is ONE right answer for the blank \u2014 type exactly that word (or words), not just anything that fits.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         } else if (exercise.kind == ExKind.FIX) {
             Text(
@@ -327,7 +357,7 @@ fun ExerciseItem(
                         value = typed,
                         onValueChange = { typed = it },
                         modifier = Modifier.fillMaxWidth(),
-                        label = { Text("Type here") },
+                        label = { Text(if (exercise.kind == ExKind.TYPE) "Type the missing word(s)" else "Type here") },
                         singleLine = exercise.kind == ExKind.TYPE
                     )
                     Button(
@@ -397,17 +427,18 @@ fun ExerciseItem(
                                     modifier = Modifier.fillMaxWidth()
                                 ) { Text("Try again") }
                                 // Open-ended kinds only: a different wording can genuinely be right,
-                                // and the AI sometimes false-rejects. For TYPE/FIX/LISTEN there is one
-                                // right answer — counting an appeal as correct would poison the
-                                // review schedule (the mistake would never come back).
+                                // and the AI sometimes false-rejects. But honesty first: moving on
+                                // this way is recorded as a MISS so the rule comes back in a review
+                                // \u2014 the app never quietly flips a wrong answer into a pass.
                                 if (exercise.kind == ExKind.WRITE || exercise.kind == ExKind.TRANSLATE) {
                                     TextButton(onClick = {
+                                        appealed = true
                                         checked = true
-                                        wasCorrect = true
-                                        judgedNote = "You chose to accept your own answer \u2014 compare it with the model answer."
-                                        onAnswered(true, typed)
+                                        wasCorrect = false
+                                        judgedNote = "You moved on \u2014 counted as a miss so this rule comes back in a review."
+                                        onAnswered(false, typed)
                                         onAppealed()
-                                    }) { Text("\uD83D\uDE4F My answer makes sense too") }
+                                    }) { Text("\uD83D\uDE4F My answer makes sense too \u2014 move on (counted as a miss)") }
                                 }
                             }
                         }
@@ -448,7 +479,6 @@ fun ExerciseItem(
                     if (wasCorrect) {
                         Text(
                             text = when {
-                                appealed -> "\u2705 Accepted \u2014 your version also works"
                                 judgedNote != null -> "\u2705 Right! Laya checked it."
                                 else -> "\u2705 Correct!"
                             },
@@ -545,33 +575,69 @@ fun ExerciseItem(
                                 color = MaterialTheme.colorScheme.onErrorContainer
                             )
                         }
-                        TextButton(onClick = { askWhy() }) {
-                            Text(
-                                text = if (whyLoading) "\uD83E\uDDE0 Asking the AI\u2026"
-                                else "\uD83D\uDCA1 Why? Ask the AI",
-                                color = MaterialTheme.colorScheme.onErrorContainer
-                            )
-                        }
-                        if (whyText != null) {
-                            Text(
-                                text = whyText!!,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onErrorContainer
-                            )
-                        }
-                        // Same rule as the retry card: only open-ended kinds can be appealed,
-                        // otherwise a wrong objective answer could be flipped to correct and
-                        // would never come back in reviews.
-                        if (!appealed &&
-                            (exercise.kind == ExKind.WRITE || exercise.kind == ExKind.TRANSLATE)
+                    }
+                }
+            }
+
+            // --- Ask the AI about this missed question: a real chat, right here ---
+            if ((checked && !wasCorrect) || (attempts > 0 && !checked)) {
+                TextButton(onClick = { openChat() }) {
+                    Text(
+                        text = if (chatBusy && chatMsgs.isEmpty()) "\uD83E\uDDE0 The AI is typing\u2026"
+                        else "\uD83D\uDCAC Ask the AI about this",
+                        fontWeight = FontWeight.Bold,
+                        color = if (checked && !wasCorrect) MaterialTheme.colorScheme.onErrorContainer
+                        else MaterialTheme.colorScheme.primary
+                    )
+                }
+                if (chatOpen) {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant
+                        )
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            TextButton(onClick = {
-                                appealed = true
-                                wasCorrect = true
-                                judgedNote = "You chose to accept your own answer \u2014 compare it with the model answer to see the difference."
-                                onAppealed()
-                            }) {
-                                Text("\uD83D\uDE4F My answer makes sense too")
+                            Text(
+                                text = "\uD83E\uDD16 Chat \u2014 " + (
+                                    ProgressStore.findTopicById(exercise.topicId)?.title
+                                        ?: exercise.topicId.substringAfter(':').replace('-', ' ')
+                                    ),
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold
+                            )
+                            chatMsgs.forEach { (fromUser, text) ->
+                                Text(
+                                    text = (if (fromUser) "\uD83D\uDDE4 " else "\uD83E\uDD16 ") + text,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = if (fromUser) MaterialTheme.colorScheme.primary
+                                    else MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                            if (chatBusy) {
+                                Text(
+                                    text = "\uD83E\uDDE0 The AI is typing\u2026",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                OutlinedTextField(
+                                    value = chatInput,
+                                    onValueChange = { chatInput = it },
+                                    modifier = Modifier.weight(1f),
+                                    label = { Text("Ask anything about this topic") }
+                                )
+                                Button(
+                                    onClick = { sendChat() },
+                                    enabled = !chatBusy && chatInput.isNotBlank()
+                                ) { Text("\u27a4") }
                             }
                         }
                     }
@@ -861,10 +927,8 @@ fun ExerciseRunner(
             },
             nextLabel = if (index + 1 >= queue.size) "See my result" else "Next question",
             onAppealed = {
-                if (results.value.isNotEmpty()) {
-                    results.value = results.value.dropLast(1) +
-                        results.value.last().copy(correct = true)
-                }
+                // Honesty: an appeal never rewrites a recorded miss into a pass.
+                // The result stays what it was; ExerciseItem shows the model answer.
             }
         )
     }

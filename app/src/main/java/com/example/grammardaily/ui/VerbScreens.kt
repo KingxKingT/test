@@ -135,7 +135,7 @@ fun VerbExerciseScreen(
                 exercise = exercise,
                 showHint = true,
                 onAnswered = { correct, _ -> lastCorrect = correct },
-                onAppealed = { lastCorrect = true },
+                onAppealed = { lastCorrect = false },
                 onNext = {
                     solved = true
                     ProgressStore.recordAnswers(
@@ -710,7 +710,7 @@ fun AiTeacherCard(refresh: Int) {
                     Text(text = cloudStatus, style = MaterialTheme.typography.bodySmall)
                 }
                 Text(
-                    text = "Build 37.0 \u2014 the home-screen widget is now a real test: a live grammar question sits right on your home screen, you tap an answer and get feedback in place (including why-not-that notes), and a silent rotation quietly swaps in fresh questions through the day \u2014 a reminder without a notification. \"Open practice\" launches a full personalized workout. If you cannot see this line, you are running an older app.",
+                    text = "Build 38.0 \u2014 honesty first: \"my answer makes sense too\" no longer turns a wrong answer into a pass (it counts as a miss so the rule comes back), type-in exercises now say clearly that there is ONE right answer for the blank, and every miss opens a real chat with the AI right under the question \u2014 ask anything about that topic and it teaches you, grounded in the lesson. If you cannot see this line, you are running an older app.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

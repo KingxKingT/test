@@ -76,7 +76,7 @@ object ExerciseEngine {
                 Exercise(
                     topicId = topicId,
                     kind = ExKind.TYPE,
-                    prompt = "Type the missing word or words",
+                    prompt = "Fill the blank \u2014 type exactly the missing word(s)",
                     sentence = q.question,
                     accepted = listOf(q.options[q.correctIndex]),
                     answer = q.options[q.correctIndex],

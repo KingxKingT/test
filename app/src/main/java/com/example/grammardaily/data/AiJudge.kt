@@ -747,3 +747,67 @@ suspend fun coachPlanBlocking(context: Context): CoachPlan {
         "offline"
     )
 }
+
+/**
+ * One chat turn about a missed exercise, grounded in the topic's real teaching
+ * material (RAG): the rule, the typical wrong/right pair and a memory hook are
+ * put in the prompt so the AI explains THIS mistake instead of talking in
+ * generalities. The whole conversation history is passed each turn, so the
+ * learner can keep asking follow-up questions about the same topic.
+ * Falls back to an offline teach line built from the same material.
+ */
+fun coachChatReplyBlocking(
+    context: Context,
+    topicId: String,
+    question: String,
+    given: String,
+    right: String,
+    history: List<Pair<String, String>>
+): String {
+    val topic = ProgressStore.findTopicById(topicId)
+    val rule = Rules.forTopic(topicId)
+    val prompt = buildString {
+        append("You are the AI teacher inside an English grammar learning app. ")
+        append("The learner just answered an exercise wrong and wants to talk about it.\n")
+        append("Topic: ").append(topic?.title ?: topicId.substringAfter(':').replace('-', ' '))
+        append(" (").append(topicId).append(")\n")
+        if (rule != null) {
+            if (rule.pattern.isNotBlank()) append("Pattern: ").append(rule.pattern).append("\n")
+            if (rule.wrong.isNotBlank()) append("Typical wrong: ").append(rule.wrong).append("\n")
+            if (rule.right.isNotBlank()) append("Correct form: ").append(rule.right).append("\n")
+            if (rule.why.isNotBlank()) append("Why: ").append(rule.why).append("\n")
+            if (rule.short.isNotBlank()) append("Short rule: ").append(rule.short).append("\n")
+        }
+        ChunkBank.byTopic[topicId]?.firstOrNull()?.let {
+            append("Memory hook: ").append(it).append("\n")
+        }
+        append("Exercise: ").append(question).append("\n")
+        append("Learner answered: ").append(given.ifBlank { "(nothing)" }).append("\n")
+        append("Correct answer: ").append(right).append("\n")
+        if (history.isNotEmpty()) {
+            append("Conversation so far:\n")
+            history.forEach { (who, text) ->
+                append(if (who == "you") "Learner: " else "You: ").append(text).append("\n")
+            }
+        }
+        append("Reply in 2-5 short sentences with simple words. First teach the rule and correct " +
+            "the learner's answer with one example they can copy. Then answer whatever else they " +
+            "ask about this topic \u2014 stay on the topic, be warm, never lecture.")
+    }
+    AiJudge.askAiBlocking(context, prompt)?.takeIf { it.isNotBlank() }?.let { return it.trim() }
+
+    // Offline fallback: teach from the material itself.
+    val t = topic?.title ?: topicId.substringAfter(':').replace('-', ' ')
+    return buildString {
+        append("The pattern for \u201c").append(t).append("\u201d: ")
+        if (rule?.pattern?.isNotBlank() == true) append(rule.pattern)
+        if (rule?.wrong?.isNotBlank() == true && rule.right.isNotBlank()) {
+            append(" \u2718 ").append(rule.wrong).append(" \u2192 \u2714 ").append(rule.right)
+        }
+        if (given.isNotBlank() && right.isNotBlank()) {
+            append(" You wrote \u201c").append(given).append("\u201d \u2014 the right form is \u201c")
+                .append(right).append("\u201d.")
+        }
+        append(" Connect cloud AI in the More tab to chat with me fully about this.")
+    }
+}
