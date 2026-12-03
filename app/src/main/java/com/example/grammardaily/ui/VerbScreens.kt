@@ -710,7 +710,7 @@ fun AiTeacherCard(refresh: Int) {
                     Text(text = cloudStatus, style = MaterialTheme.typography.bodySmall)
                 }
                 Text(
-                    text = "Build 34.2 \u2014 bug fixes: failed review days now keep your streak, and the finish button no longer appears one question early after a retry question. If you cannot see this line, you are running an older app.",
+                    text = "Build 34.3 \u2014 the level re-test no longer resets your lesson progress or mastery, plus clearer review-schedule wording. If you cannot see this line, you are running an older app.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

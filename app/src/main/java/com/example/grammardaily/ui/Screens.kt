@@ -394,7 +394,7 @@ fun HomeScreen(
                                     color = MaterialTheme.colorScheme.onSecondaryContainer
                                 )
                                 Text(
-                                    text = "Your last test put you lower. Two weeks of lessons later, the new test says you are ready for more. That is real progress.",
+                                    text = "You re-took the level test and passed higher. Two weeks of lessons really moved you up.",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSecondaryContainer
                                 )
@@ -1853,7 +1853,7 @@ fun LessonScreen(
             Spacer(modifier = Modifier.height(8.dp))
             if (tryDone) {
                 Text(
-                    text = "Time needed: about 4 minutes. After today, a one-question review waits for you tomorrow, in 3 days and in 7 days \u2014 pass them all and the lesson is truly yours.",
+                    text = "Time needed: about 4 minutes. After today, a one-question review waits for you tomorrow, then in 3, 7 and 14 days \u2014 pass them all and the lesson is truly yours.",
                     style = MaterialTheme.typography.bodySmall
                 )
                 Button(onClick = { onStartPractice(topic) }, modifier = Modifier.fillMaxWidth()) {

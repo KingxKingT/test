@@ -98,17 +98,20 @@ object ProgressStore {
         val p = prefs(context)
         val wasPlaced = p.getBoolean(KEY_PLACED, false)
         val oldOrdinal = p.getInt(KEY_LEVEL, level.ordinal)
-        p.edit()
+        val editor = p.edit()
             .putBoolean(KEY_PLACED, true)
             .putInt(KEY_LEVEL, level.ordinal)
-            .remove(KEY_BOXES)
-            .remove(KEY_DUE)
             .remove(KEY_LESSON_DATE)
             .remove(KEY_LESSON_TOPIC)
             .remove(KEY_LASTQ)
             .putString(KEY_LAST_PLACEMENT, LocalDate.now().toString())
             .putString(KEY_GROWTH, if (wasPlaced && level.ordinal > oldOrdinal) "$oldOrdinal:${level.ordinal}" else "")
-            .apply()
+        if (!wasPlaced) {
+            // First placement only: a clean start at the measured level.
+            // A re-test must NEVER wipe the learner's boxes, reviews or mastery.
+            editor.remove(KEY_BOXES).remove(KEY_DUE)
+        }
+        editor.apply()
     }
 
     /** A retest that found real growth (old level, new level) \u2014 read once, then cleared. */
