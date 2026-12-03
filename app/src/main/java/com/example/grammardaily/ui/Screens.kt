@@ -1670,6 +1670,30 @@ fun LessonScreen(
                         }
                     }
                 }
+                if (rule.diagram.isNotBlank()) {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Text(
+                                text = "\uD83D\uDDC2 How the rule works",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold
+                            )
+                            rule.diagram.split("\n").forEach { line ->
+                                Text(
+                                    text = line,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    fontFamily = FontFamily.Monospace
+                                )
+                            }
+                        }
+                    }
+                }
                 ReadingBank.forTopic(topic.id)?.let { reading ->
                     var picked by remember(topic.id) { mutableStateOf<Int?>(null) }
                     Card(

@@ -710,7 +710,7 @@ fun AiTeacherCard(refresh: Int) {
                     Text(text = cloudStatus, style = MaterialTheme.typography.bodySmall)
                 }
                 Text(
-                    text = "Build 34.0 \u2014 per-option explanations for every wrong answer in beginner lessons, plus one-tap AI Coach from any practice round. If you cannot see this line, you are running an older app.",
+                    text = "Build 34.1 \u2014 visual rule diagrams now shown inside lessons, per-option explanations for every wrong answer in beginner lessons, and one-tap AI Coach from any practice round. If you cannot see this line, you are running an older app.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
