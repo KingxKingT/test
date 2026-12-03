@@ -7,7 +7,8 @@ data class RuleSpec(
     val wrong: String = "",
     val right: String = "",
     val why: String = "",
-    val timeline: String = ""
+    val timeline: String = "",
+    val diagram: String = ""
 )
 
 object Rules {
@@ -35,7 +36,8 @@ object Rules {
             short = "A/an means \u201cone of many\u201d. The means \u201cthat one, you know which\u201d.",
             wrong = "She is a engineer.",
             right = "She is an engineer.",
-            why = "Before a vowel sound (e\u2011\u2011en\u2011gineer) use \u201can\u201d."
+            why = "Before a vowel sound (e\u2011\u2011en\u2011gineer) use \u201can\u201d.",
+            diagram = "a / an  =  one of many   │   the  =  we both know which one\nI see [a] dog.  The dog is black.  (now we know the dog)"
         ),
         "A1:plurals-there" to RuleSpec(
             pattern = "[There is] + one thing   [There are] + many things",
@@ -43,7 +45,8 @@ object Rules {
             short = "One thing \u2192 there is. Two or more \u2192 there are.",
             wrong = "There are a park near my house.",
             right = "There is a park near my house.",
-            why = "\u201cA park\u201d is one thing, so \u201cthere is\u201d."
+            why = "\u201cA park\u201d is one thing, so \u201cthere is\u201d.",
+            diagram = "THERE IS  + one        → There is a park.\nTHERE ARE + 2 or more  → There are two parks."
         ),
         "A1:present-continuous" to RuleSpec(
             pattern = "[am/is/are] + [verb-ing]",
@@ -52,7 +55,8 @@ object Rules {
             wrong = "I am knowing the answer.",
             right = "I know the answer.",
             why = "\u201cKnow\u201d is a state, not an action, so no -ing.",
-            timeline = "PAST \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25cf\u2500\u2192 NOW \u2500\u2500\u2500\u2500\u2500\u2192 FUTURE\n           (action is still going)"
+            timeline = "PAST \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25cf\u2500\u2192 NOW \u2500\u2500\u2500\u2500\u2500\u2192 FUTURE\n           (action is still going)",
+            diagram = "NOW \u2500─●───\n     am  / is  / are  +  verb-ing\nI am reading.  She is reading.  They are reading."
         ),
         "A2:past-simple" to RuleSpec(
             pattern = "[watched] or [went, saw] \u2014 used with finished times   questions: [Did you watch?]",
@@ -61,7 +65,8 @@ object Rules {
             wrong = "Did you went home?",
             right = "Did you go home?",
             why = "After \u201cdid\u201d always use the base form.",
-            timeline = "PAST \u2500\u2500\u2500\u25cf\u2500\u2500\u2500\u2500\u2500\u2192 NOW \u2500\u2500\u2500\u2192 FUTURE\n  (finished \u2014 it is over)"
+            timeline = "PAST \u2500\u2500\u2500\u25cf\u2500\u2500\u2500\u2500\u2500\u2192 NOW \u2500\u2500\u2500\u2192 FUTURE\n  (finished \u2014 it is over)",
+            diagram = "PAST ──●─────────────→ NOW   (finished)\nregular:  work  →  work+ed\nirregular: go → went,  have → had,  buy → bought"
         ),
         "A2:comparatives" to RuleSpec(
             pattern = "[short adj] + [-er / the -est]   [long adj] + [more / the most]",
@@ -87,7 +92,8 @@ object Rules {
             wrong = "I have seen him yesterday.",
             right = "I saw him yesterday.",
             why = "\u201cYesterday\u201d is a finished time, so this is past simple.",
-            timeline = "PAST \u2500\u2500\u25cf\u2500\u2500\u2500?\u2500\u2500\u2500\u2192 NOW\n have seen (no time said) \u2192 still matters now\n saw yesterday \u2192 over, done"
+            timeline = "PAST \u2500\u2500\u25cf\u2500\u2500\u2500?\u2500\u2500\u2500\u2192 NOW\n have seen (no time said) \u2192 still matters now\n saw yesterday \u2192 over, done",
+            diagram = "PAST ──●───────────●─→ NOW  (bridge still open)\nhave / has + past participle\nfor 6 years │ since 2019 │ just │ already │ never"
         ),
         "B1:gerunds-infinitives" to RuleSpec(
             pattern = "[enjoy / avoid / finish] + [verb-ing]   [want / decide / hope] + [to verb]",
@@ -170,7 +176,8 @@ object Rules {
             short = "The thing matters more than who did it: it goes first, then is/was + the after-have form.",
             wrong = "The window was broke.",
             right = "The window was broken.",
-            why = "After is/was say broken, not broke: He broke it \u2192 It was broken."
+            why = "After is/was say broken, not broke: He broke it \u2192 It was broken.",
+            diagram = "ACTIVE:   [Maria] fixed [the bug].\nPASSIVE:  [The bug] was fixed (by Maria).\n          thing first  →  be + past participle  →  by + doer (optional)"
         ),
         "B2:relative-clauses" to RuleSpec(
             pattern = "[who] = people   [which] = things   [that] = both   [whose] = owner",
@@ -480,7 +487,8 @@ object Rules {
             wrong = "I drink always tea in the morning.",
             right = "I always drink tea in the morning.",
             why = "The frequency word sits before the main verb, not after it.",
-            timeline = "",
+            timeline = "",,
+            diagram = "BEFORE the action verb      AFTER am/is/are\nShe OFTEN works late.       She is OFTEN late.\n100% always → usually → often → sometimes → rarely → never 0%"
         ),
         "A2:too-enough" to RuleSpec(
             pattern = "too + adjective = problem \u00b7 adjective + enough = fine \u00b7 enough + noun",
@@ -602,7 +610,8 @@ object Rules {
             short = "Each word asks for a different missing piece: thing, place, person, time, way.",
             wrong = "What do you live?",
             right = "Where do you live?",
-            why = "A place needs Where, not What."
+            why = "A place needs Where, not What.",
+            diagram = "WHAT?      thing       \u2192 What is this?\nWHERE?     place       \u2192 Where do you live?\nWHO?       person      \u2192 Who is she?\nWHEN?      time        \u2192 When is the meeting?\nHOW?       way/manner  \u2192 How does it work?"
         ),
         "A1:can" to RuleSpec(
             pattern = "[I/You/She/They] + [can / can't] + [plain verb]",

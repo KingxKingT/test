@@ -32,6 +32,7 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -72,6 +73,7 @@ import com.example.grammardaily.data.ProgressStore
 import com.example.grammardaily.data.ProgressState
 import com.example.grammardaily.data.QuestionBank
 import com.example.grammardaily.data.QuizQuestion
+import com.example.grammardaily.data.ReadingBank
 import com.example.grammardaily.data.Rules
 import com.example.grammardaily.data.Topic
 import com.example.grammardaily.data.TranslateBank
@@ -95,6 +97,7 @@ sealed interface AppScreen {
     data object Coach : AppScreen
     data class CoachPractice(val exercises: List<Exercise>) : AppScreen
     data class Workout(val exercises: List<Exercise>) : AppScreen
+    data class Paragraph(val exercises: List<Exercise>) : AppScreen
 }
 
 private data class ShownOption(val originalIndex: Int, val text: String, val isCorrect: Boolean)
@@ -121,6 +124,7 @@ fun HomeScreen(
     onQuickRecall: () -> Unit,
     onMixedQuiz: () -> Unit,
     onStartWorkout: (List<Exercise>) -> Unit,
+    onStartParagraph: () -> Unit,
     onBeginner: () -> Unit,
     onCoach: () -> Unit,
     textScale: Float,
@@ -344,6 +348,34 @@ fun HomeScreen(
                         else -> "One lesson today is enough. Little and often wins."
                     }
 
+                    val growth = remember(refresh) { ProgressStore.takeGrowth(context) }
+                    var growthShown by remember(refresh) { mutableStateOf(growth != null) }
+                    if (growth != null && growthShown) {
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Text(
+                                    text = "\uD83D\uDCC8 You moved up \u2014 from ${growth.first.code} to ${growth.second.code}!",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                                )
+                                Text(
+                                    text = "Your last test put you lower. Two weeks of lessons later, the new test says you are ready for more. That is real progress.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                                )
+                                TextButton(onClick = { growthShown = false }) {
+                                    Text("Nice \u2014 keep going", color = MaterialTheme.colorScheme.onSecondaryContainer)
+                                }
+                            }
+                        }
+                    }
                     if (daysAway >= 5 && comebackExercise != null) {
                         Card(
                             modifier = Modifier.fillMaxWidth(),
@@ -781,6 +813,28 @@ fun HomeScreen(
                         subtitle = "Ten random questions from the whole course \u2014 how much sticks today?",
                         highlight = false,
                         onClick = { onMixedQuiz() }
+                    )
+                    if (current.placementDone) {
+                        val daysSince = remember(refresh) { ProgressStore.daysSincePlacement(context) }
+                        if (daysSince == null || daysSince >= 14) {
+                            ActionCard(
+                                icon = "\uD83D\uDCC8",
+                                title = "Level check \u2014 see how far you've come",
+                                subtitle = if (daysSince == null)
+                                    "Your placement is aging \u2014 a fresh adaptive test measures what moved."
+                                else
+                                    "It has been $daysSince days since your last test. Two weeks of lessons deserve a measure.",
+                                highlight = false,
+                                onClick = { onStartPlacement() }
+                            )
+                        }
+                    }
+                    ActionCard(
+                        icon = "\uD83D\uDCC4",
+                        title = "Paragraph check \u2014 find the mistakes",
+                        subtitle = "One short text with planted slips \u2014 you fix each sentence, the way real writing feels.",
+                        highlight = false,
+                        onClick = { onStartParagraph() }
                     )
                     ActionCard(
                         icon = "\uD83E\uDD16",
@@ -1563,6 +1617,59 @@ fun LessonScreen(
                                         Text("\uD83D\uDD0A")
                                     }
                                 }
+                            }
+                        }
+                    }
+                }
+                ReadingBank.forTopic(topic.id)?.let { reading ->
+                    var picked by remember(topic.id) { mutableStateOf<Int?>(null) }
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(
+                                text = "\uD83D\uDCD6 See it in the wild \u2014 ${reading.title}",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold
+                            )
+                            reading.story.forEach { line ->
+                                Text(text = line, style = MaterialTheme.typography.bodyMedium)
+                            }
+                            Text(
+                                text = reading.question,
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            reading.options.forEachIndexed { idx, opt ->
+                                val isRight = idx == reading.correctIndex
+                                val isPicked = picked == idx
+                                val bg = when {
+                                    picked == null -> MaterialTheme.colorScheme.surface
+                                    isRight -> MaterialTheme.colorScheme.secondaryContainer
+                                    isPicked -> MaterialTheme.colorScheme.errorContainer
+                                    else -> MaterialTheme.colorScheme.surface
+                                }
+                                TextButton(
+                                    onClick = { if (picked == null) picked = idx },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    colors = ButtonDefaults.textButtonColors(containerColor = bg)
+                                ) {
+                                    Text(
+                                        text = opt,
+                                        color = when {
+                                            isRight && picked != null -> MaterialTheme.colorScheme.onSecondaryContainer
+                                            isPicked -> MaterialTheme.colorScheme.onErrorContainer
+                                            else -> MaterialTheme.colorScheme.onSurface
+                                        }
+                                    )
+                                }
+                            }
+                            if (picked != null) {
+                                Text(text = reading.why, style = MaterialTheme.typography.bodySmall)
                             }
                         }
                     }

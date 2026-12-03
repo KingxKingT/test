@@ -38,6 +38,8 @@ object ProgressStore {
     private const val KEY_LOG = "activity_log"
     private const val KEY_MISTAKES = "mistake_log"
     private const val KEY_LASTQ = "last_correct_question"
+    private const val KEY_GROWTH = "level_growth"
+    private const val KEY_LAST_PLACEMENT = "last_placement_date"
 
     private const val MASTERY_BOX = 4
     private val REVIEW_INTERVALS = mapOf(1 to 1L, 2 to 3L, 3 to 7L, 4 to 14L)
@@ -90,6 +92,8 @@ object ProgressStore {
 
     fun markPlacement(level: Level, context: Context) {
         val p = prefs(context)
+        val wasPlaced = p.getBoolean(KEY_PLACED, false)
+        val oldOrdinal = p.getInt(KEY_LEVEL, level.ordinal)
         p.edit()
             .putBoolean(KEY_PLACED, true)
             .putInt(KEY_LEVEL, level.ordinal)
@@ -98,7 +102,27 @@ object ProgressStore {
             .remove(KEY_LESSON_DATE)
             .remove(KEY_LESSON_TOPIC)
             .remove(KEY_LASTQ)
+            .putString(KEY_LAST_PLACEMENT, LocalDate.now().toString())
+            .putString(KEY_GROWTH, if (wasPlaced && level.ordinal > oldOrdinal) "$oldOrdinal:${level.ordinal}" else "")
             .apply()
+    }
+
+    /** A retest that found real growth (old level, new level) \u2014 read once, then cleared. */
+    fun takeGrowth(context: Context): Pair<Level, Level>? {
+        val raw = prefs(context).getString(KEY_GROWTH, null)
+        if (raw.isNullOrBlank()) return null
+        prefs(context).edit().putString(KEY_GROWTH, "").apply()
+        val parts = raw.split(":")
+        val old = parts.getOrNull(0)?.toIntOrNull() ?: return null
+        val new = parts.getOrNull(1)?.toIntOrNull() ?: return null
+        return Level.fromIndex(old) to Level.fromIndex(new)
+    }
+
+    /** Days since the last placement test; null when never taken. */
+    fun daysSincePlacement(context: Context): Int? {
+        val raw = prefs(context).getString(KEY_LAST_PLACEMENT, null) ?: return null
+        val last = runCatching { LocalDate.parse(raw) }.getOrNull() ?: return null
+        return (LocalDate.now().toEpochDay() - last.toEpochDay()).toInt()
     }
 
     fun recordLesson(context: Context, topicId: String) {

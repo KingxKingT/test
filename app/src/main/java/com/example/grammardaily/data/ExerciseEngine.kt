@@ -280,6 +280,24 @@ object ExerciseEngine {
         return distinct.ifEmpty { mixedQuizSet() }
     }
 
+    /** One paragraph drill: a short text, one planted mistake per sentence. */
+    fun paragraphDrill(): List<Exercise> {
+        val drill = ParagraphBank.drills.random()
+        return drill.sentences.mapIndexed { i, (wrong, right, topicId) ->
+            Exercise(
+                topicId = topicId,
+                kind = ExKind.FIX,
+                prompt = "Paragraph: " + drill.theme + " \u2014 fix sentence " + (i + 1) +
+                    " of " + drill.sentences.size + " (one mistake per sentence)",
+                sentence = wrong,
+                accepted = listOf(right),
+                answer = right,
+                explanation = "The natural sentence: " + right,
+                hint = "Look for one grammar slip \u2014 word form, word order or preposition"
+            )
+        }
+    }
+
     /**
      * A DIFFERENT question on the SAME rule \u2014 served right after a wrong answer
      * so the learner proves the rule transfers instead of memorizing one sentence.

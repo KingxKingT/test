@@ -710,7 +710,7 @@ fun AiTeacherCard(refresh: Int) {
                     Text(text = cloudStatus, style = MaterialTheme.typography.bodySmall)
                 }
                 Text(
-                    text = "Build 32.0 \u2014 one-tap daily workout, welcome-back warm-up card, weekly digest, recurring-mistakes dashboard, and listen buttons on every lesson example. If you cannot see this line, you are running an older app.",
+                    text = "Build 32.1 \u2014 growth re-test with a level-up card, paragraph fix-the-mistake drills, in-lesson mini readings for 10 topics, and visual rule diagrams. If you cannot see this line, you are running an older app.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

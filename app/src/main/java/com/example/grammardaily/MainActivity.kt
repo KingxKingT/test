@@ -156,6 +156,7 @@ fun AppRoot(verbCardRequest: MutableState<Boolean>) {
                     },
                     onCoach = { screen = AppScreen.Coach },
                     onStartWorkout = { exs -> screen = AppScreen.Workout(exs) },
+                    onStartParagraph = { screen = AppScreen.Paragraph(ExerciseEngine.paragraphDrill()) },
                     textScale = textScale,
                     onTextScale = { v ->
                         textScale = v
@@ -290,6 +291,23 @@ fun AppRoot(verbCardRequest: MutableState<Boolean>) {
                     showHints = true,
                     passMessage = "Workout done \u2014 the whole habit in five minutes. Same time tomorrow?",
                     failMessage = "Every miss is scheduled to come back \u2014 misses are how memory grows.",
+                    onDone = { results, _, _ ->
+                        ProgressStore.recordAnswers(context, results)
+                        ProgressStore.recordStreakOnly(context)
+                        goHome()
+                    },
+                    onExit = { goHome() },
+                    onOpenLessonTopic = { topic -> screen = AppScreen.Lesson(topic) }
+                )
+
+                is AppScreen.Paragraph -> ExerciseRunner(
+                    title = "Paragraph check",
+                    subtitle = "One short text, one mistake per sentence \u2014 fix them all.",
+                    exercises = current.exercises,
+                    passFraction = 0.0,
+                    showHints = true,
+                    passMessage = "Clean paragraph \u2014 that is real proof the rules are yours.",
+                    failMessage = "Every fix you missed is scheduled to come back \u2014 that is how the gaps close.",
                     onDone = { results, _, _ ->
                         ProgressStore.recordAnswers(context, results)
                         ProgressStore.recordStreakOnly(context)
