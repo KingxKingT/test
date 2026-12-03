@@ -229,7 +229,8 @@ fun AppRoot(
                         goHome()
                     },
                     onExit = { goHome() },
-                    onOpenLessonTopic = { topic -> screen = AppScreen.Lesson(topic) }
+                    onOpenLessonTopic = { topic -> screen = AppScreen.Lesson(topic) },
+                    onCoachMisses = { screen = AppScreen.Coach }
                 )
 
                 is AppScreen.LevelUpTest -> QuizScreen(
@@ -265,7 +266,8 @@ fun AppRoot(
                         goHome()
                     },
                     onExit = { goHome() },
-                    onOpenLessonTopic = { topic -> screen = AppScreen.Lesson(topic) }
+                    onOpenLessonTopic = { topic -> screen = AppScreen.Lesson(topic) },
+                    onCoachMisses = { screen = AppScreen.Coach }
                 )
 
                 is AppScreen.MixedQuiz -> ExerciseRunner(
@@ -282,7 +284,8 @@ fun AppRoot(
                         goHome()
                     },
                     onExit = { goHome() },
-                    onOpenLessonTopic = { topic -> screen = AppScreen.Lesson(topic) }
+                    onOpenLessonTopic = { topic -> screen = AppScreen.Lesson(topic) },
+                    onCoachMisses = { screen = AppScreen.Coach }
                 )
 
                 AppScreen.Coach -> CoachScreen(
@@ -304,7 +307,8 @@ fun AppRoot(
                         goHome()
                     },
                     onExit = { goHome() },
-                    onOpenLessonTopic = { topic -> screen = AppScreen.Lesson(topic) }
+                    onOpenLessonTopic = { topic -> screen = AppScreen.Lesson(topic) },
+                    onCoachMisses = { screen = AppScreen.Coach }
                 )
 
                 is AppScreen.Workout -> ExerciseRunner(
@@ -321,7 +325,8 @@ fun AppRoot(
                         goHome()
                     },
                     onExit = { goHome() },
-                    onOpenLessonTopic = { topic -> screen = AppScreen.Lesson(topic) }
+                    onOpenLessonTopic = { topic -> screen = AppScreen.Lesson(topic) },
+                    onCoachMisses = { screen = AppScreen.Coach }
                 )
 
                 is AppScreen.Paragraph -> ExerciseRunner(
@@ -338,7 +343,8 @@ fun AppRoot(
                         goHome()
                     },
                     onExit = { goHome() },
-                    onOpenLessonTopic = { topic -> screen = AppScreen.Lesson(topic) }
+                    onOpenLessonTopic = { topic -> screen = AppScreen.Lesson(topic) },
+                    onCoachMisses = { screen = AppScreen.Coach }
                 )
 
                 AppScreen.VerbSettings -> VerbSettingsScreen(

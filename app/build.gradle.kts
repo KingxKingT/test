@@ -12,8 +12,8 @@ android {
         applicationId = "com.example.grammardaily"
         minSdk = 26
         targetSdk = 35
-        versionCode = 42
-        versionName = "33.0"
+        versionCode = 43
+        versionName = "34.0"
     }
 
     buildTypes {

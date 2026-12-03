@@ -710,7 +710,7 @@ fun AiTeacherCard(refresh: Int) {
                     Text(text = cloudStatus, style = MaterialTheme.typography.bodySmall)
                 }
                 Text(
-                    text = "Build 33.0 \u2014 workplace English track (emails, polite requests, progress reports), smart reminders that learn your study hour, dark mode with Auto/Light/Dark, and achievement cards. If you cannot see this line, you are running an older app.",
+                    text = "Build 34.0 \u2014 per-option explanations for every wrong answer in beginner lessons, plus one-tap AI Coach from any practice round. If you cannot see this line, you are running an older app.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

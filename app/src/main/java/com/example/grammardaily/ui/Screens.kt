@@ -1991,6 +1991,15 @@ fun QuizScreen(
         }
 
         if (state.selected != null) {
+            if (state.selected != question.correctIndex) {
+                question.optionNotes.getOrNull(state.selected ?: -1)?.takeIf { it.isNotBlank() }?.let { note ->
+                    Text(
+                        text = "\uD83D\uDD17 Why not that: " + note,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+            }
             Text(
                 text = question.explanation,
                 style = MaterialTheme.typography.bodyMedium,

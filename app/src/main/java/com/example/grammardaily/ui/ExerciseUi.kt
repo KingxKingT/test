@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardColors
 import androidx.compose.material3.CardDefaults
@@ -503,6 +504,15 @@ fun ExerciseItem(
                                 color = MaterialTheme.colorScheme.onErrorContainer
                             )
                         }
+                        if (exercise.kind == ExKind.MCQ) {
+                            exercise.optionNotes.getOrNull(selected)?.takeIf { it.isNotBlank() }?.let { note ->
+                                Text(
+                                    text = "\uD83D\uDD17 Why not that: " + note,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onErrorContainer
+                                )
+                            }
+                        }
                         if (exercise.explanation.isNotBlank()) {
                             Text(
                                 text = exercise.explanation,
@@ -586,7 +596,8 @@ fun ExerciseRunner(
     onDone: (results: List<ExerciseResult>, correct: Int, total: Int) -> Unit,
     onExit: (() -> Unit)?,
     stopWhen: ((List<ExerciseResult>) -> Boolean)? = null,
-    onOpenLessonTopic: ((Topic) -> Unit)? = null
+    onOpenLessonTopic: ((Topic) -> Unit)? = null,
+    onCoachMisses: (() -> Unit)? = null
 ) {
     var queue by remember(exercises) { mutableStateOf(exercises) }
     var index by remember(exercises) { mutableIntStateOf(0) }
@@ -666,6 +677,17 @@ fun ExerciseRunner(
                             fontWeight = FontWeight.Bold
                         )
                     }
+                }
+            }
+            if (onCoachMisses != null && wrongPairs.isNotEmpty()) {
+                Button(
+                    onClick = { onCoachMisses() },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onTertiaryContainer
+                    )
+                ) {
+                    Text("\uD83E\uDD16 AI Coach \u2014 teach me my mistakes from this round")
                 }
             }
             if (wrongPairs.isNotEmpty()) {

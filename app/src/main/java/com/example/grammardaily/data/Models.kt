@@ -45,7 +45,9 @@ data class QuizQuestion(
     val options: List<String>,
     val correctIndex: Int,
     val explanation: String,
-    val hint: String = ""
+    val hint: String = "",
+    /** One line per option (same order as options): why THAT option is wrong. Empty string = no note. */
+    val optionNotes: List<String> = emptyList()
 )
 
 enum class ExKind { MCQ, TYPE, REORDER, FIX, LISTEN, WRITE, TRANSLATE }
@@ -62,7 +64,8 @@ data class Exercise(
     val answer: String = "",
     val alts: List<String> = emptyList(),
     val explanation: String = "",
-    val hint: String = ""
+    val hint: String = "",
+    val optionNotes: List<String> = emptyList()
 )
 
 data class ExerciseResult(

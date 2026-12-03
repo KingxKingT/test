@@ -65,7 +65,8 @@ object ExerciseEngine {
         options = q.options,
         correctIndex = q.correctIndex,
         explanation = q.explanation,
-        hint = q.hint
+        hint = q.hint,
+        optionNotes = q.optionNotes
     )
 
     fun typePool(topicId: String): List<Exercise> =
