@@ -261,6 +261,8 @@ object ProgressStore {
         boxes[topicId] = newBox
         val due = readDue(p).toMutableMap()
         due[topicId] = LocalDate.now().plusDays(1)
+        // A review attempt (even a failed one) still counts as studying today.
+        applyStreak(p, LocalDate.now())
         p.edit()
             .putStringSet(KEY_BOXES, boxes.map { "${it.key}:${it.value}" }.toSet())
             .putStringSet(KEY_DUE, due.map { "${it.key}:${it.value}" }.toSet())

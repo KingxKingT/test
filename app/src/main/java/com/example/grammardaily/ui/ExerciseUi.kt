@@ -851,7 +851,7 @@ fun ExerciseRunner(
                     index = next
                 }
             },
-            nextLabel = if (index + 1 >= exercises.size) "See my result" else "Next question",
+            nextLabel = if (index + 1 >= queue.size) "See my result" else "Next question",
             onAppealed = {
                 if (results.value.isNotEmpty()) {
                     results.value = results.value.dropLast(1) +
