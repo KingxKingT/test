@@ -36,6 +36,7 @@ import com.example.grammardaily.data.TextScale
 import com.example.grammardaily.data.ExerciseEngine
 import com.example.grammardaily.data.QuestionBank
 import com.example.grammardaily.notify.ReminderWorker
+import com.example.grammardaily.notify.WidgetQuizWorker
 import com.example.grammardaily.notify.VerbRotationWorker
 import com.example.grammardaily.ui.AppScreen
 import com.example.grammardaily.ui.CoachScreen
@@ -55,11 +56,13 @@ import androidx.glance.appwidget.updateAll
 class MainActivity : ComponentActivity() {
 
     private val verbCardRequest = mutableStateOf(false)
+    private val widgetPracticeRequest = mutableStateOf(false)
     private val themeModeState = mutableIntStateOf(-1)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         verbCardRequest.value = intent?.getBooleanExtra("verb_card", false) == true
+        widgetPracticeRequest.value = intent?.getBooleanExtra("widget_practice", false) == true
         setContent {
             val mode = themeModeState.intValue.let {
                 if (it < 0) ProgressStore.themeMode(applicationContext) else it
@@ -74,6 +77,7 @@ class MainActivity : ComponentActivity() {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     AppRoot(
                         verbCardRequest,
+                        widgetPracticeRequest,
                         themeMode = mode,
                         onThemeMode = {
                             ProgressStore.setThemeMode(applicationContext, it)
@@ -88,12 +92,14 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         verbCardRequest.value = intent.getBooleanExtra("verb_card", false)
+        widgetPracticeRequest.value = intent.getBooleanExtra("widget_practice", false)
     }
 }
 
 @Composable
 fun AppRoot(
     verbCardRequest: MutableState<Boolean>,
+    widgetPracticeRequest: MutableState<Boolean>,
     themeMode: Int = 0,
     onThemeMode: (Int) -> Unit = {}
 ) {
@@ -108,6 +114,7 @@ fun AppRoot(
             permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
         ReminderWorker.schedule(context.applicationContext)
+        WidgetQuizWorker.schedule(context.applicationContext)
         VerbRotationWorker.schedule(context.applicationContext)
         AiJudge.warmUp(context.applicationContext)
     }
@@ -128,6 +135,24 @@ fun AppRoot(
         if (verbCardRequest.value) {
             screen = AppScreen.VerbExercise
             verbCardRequest.value = false
+        }
+    }
+
+    // Tapping "Open practice" on the home-screen widget launches a full exercise
+    // session chosen for the learner right now (review, lesson, weak spot, mixed).
+    LaunchedEffect(widgetPracticeRequest.value) {
+        if (widgetPracticeRequest.value) {
+            val s = ProgressStore.readState(context)
+            screen = AppScreen.Workout(
+                ExerciseEngine.dailyWorkout(
+                    dueTopicIds = s.dueReviewTopics.map { it.id },
+                    todayTopicId = s.todayLessonTopicId,
+                    weakTopicIds = s.weakTopicIds,
+                    learnedTopicIds = s.activeBoxTopicIds.toList(),
+                    masteredTopicIds = s.masteredTopicIds.toList()
+                )
+            )
+            widgetPracticeRequest.value = false
         }
     }
 
