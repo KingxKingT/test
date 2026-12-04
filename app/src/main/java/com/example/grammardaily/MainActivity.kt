@@ -42,6 +42,7 @@ import com.example.grammardaily.ui.AppScreen
 import com.example.grammardaily.ui.CoachScreen
 import com.example.grammardaily.ui.GrammarDailyTheme
 import com.example.grammardaily.ui.HomeScreen
+import com.example.grammardaily.ui.IeltsScreen
 import com.example.grammardaily.ui.ExerciseRunner
 import com.example.grammardaily.ui.LessonScreen
 import com.example.grammardaily.ui.PlacementScreen
