@@ -710,7 +710,7 @@ fun AiTeacherCard(refresh: Int) {
                     Text(text = cloudStatus, style = MaterialTheme.typography.bodySmall)
                 }
                 Text(
-                    text = "Build 40.0 \u2014 the IELTS build: four band-scored exam-condition tests (Task 1 trends and process, Task 2 cohesion and hedging). Every miss links straight to its real lesson and enters the spaced-review schedule, so the exam becomes a study plan. If you cannot see this line, you are running an older app.",
+                    text = "Build 41.0 \u2014 the loop build: every IELTS test now feeds a full cycle \u2014 band, missed rules become a study queue, scheduled reviews close it, then the app calls you back to retake with band history and an exam-day estimate. If you cannot see this line, you are running an older app.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

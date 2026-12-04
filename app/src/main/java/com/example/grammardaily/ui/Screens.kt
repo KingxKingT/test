@@ -77,6 +77,7 @@ import com.example.grammardaily.data.QuizQuestion
 import com.example.grammardaily.data.ArabicRules
 import com.example.grammardaily.data.ReadingBank
 import com.example.grammardaily.data.IeltsBank
+import com.example.grammardaily.data.IeltsStore
 import com.example.grammardaily.data.Rules
 import com.example.grammardaily.data.Topic
 import com.example.grammardaily.data.TranslateBank
@@ -870,11 +871,60 @@ fun HomeScreen(
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(top = 8.dp)
                     )
+                    val ieltsEstimate = remember(refresh) { IeltsStore.examEstimate(context) }
+                    if (ieltsEstimate != null) {
+                        Text(
+                            "Exam-day estimate: ${ieltsEstimate.first} (best scores average ${ieltsEstimate.second}%)",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    val ieltsLoop = remember(refresh) {
+                        val last = IeltsStore.history(context).lastOrNull()
+                        if (last == null) null else last.testId to last.missedTopicIds.distinct()
+                    }
+                    if (ieltsLoop != null) {
+                        val openMisses = ieltsLoop.second.filter { (current.boxOf[it] ?: 0) < 2 }
+                        val loopTestTitle = IeltsBank.byId(ieltsLoop.first)?.title ?: "your test"
+                        Card(
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+                        ) {
+                            Column(Modifier.padding(14.dp)) {
+                                Text("\uD83D\uDD01 The IELTS loop", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                                if (openMisses.isNotEmpty()) {
+                                    Text(
+                                        "You missed ${openMisses.size} rule(s) in $loopTestTitle. Study each lesson \u2014 the reviews are already scheduled \u2014 then retake and watch the band move. Studied: ${ieltsLoop.second.size - openMisses.size} of ${ieltsLoop.second.size}.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        modifier = Modifier.padding(top = 4.dp)
+                                    )
+                                    ProgressStore.findTopicById(openMisses.first())?.let { t ->
+                                        TextButton(onClick = { onOpenLesson(t) }) {
+                                            Text("\uD83D\uDCD6 Study the next rule: " + t.title)
+                                        }
+                                    }
+                                } else {
+                                    Text(
+                                        "Loop closed \u2014 every rule from your last test survived a review. Retake now; the band should move.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        modifier = Modifier.padding(top = 4.dp)
+                                    )
+                                    Button(onClick = { onStartIelts(ieltsLoop.first) }) {
+                                        Text("Close the loop \u2014 retake")
+                                    }
+                                }
+                            }
+                        }
+                    }
                     IeltsBank.tests.forEach { t ->
+                        val attempts = remember(refresh, t.id) { IeltsStore.attempts(context, t.id) }
+                        val best = remember(refresh, t.id) { IeltsStore.bestPct(context, t.id) }
+                        val subtitle = if (attempts == 0) t.description
+                            else "Best $best% over $attempts attempt(s) \u2014 " + t.description
                         ActionCard(
                             icon = "\uD83C\uDFAF",
                             title = t.title,
-                            subtitle = t.description,
+                            subtitle = subtitle,
                             highlight = false,
                             onClick = { onStartIelts(t.id) }
                         )
@@ -2373,6 +2423,7 @@ fun IeltsScreen(testId: String, onExit: () -> Unit, onOpenLesson: (Topic) -> Uni
     var idx by remember(testId, retake) { mutableIntStateOf(0) }
     var finished by remember(testId, retake) { mutableStateOf(false) }
     var recorded by remember(testId, retake) { mutableStateOf(false) }
+    var prevBest by remember(testId, retake) { mutableStateOf<Int?>(null) }
     if (test == null) {
         Column(
             modifier = Modifier.fillMaxSize().padding(24.dp),
@@ -2396,9 +2447,16 @@ fun IeltsScreen(testId: String, onExit: () -> Unit, onOpenLesson: (Topic) -> Uni
                     q.options.getOrNull(q.correctIndex).orEmpty()
                 )
             }
+            val missedTopics = qs.mapIndexed { i, q ->
+                if (picks.getOrNull(i) != q.correctIndex) q.topicId else null
+            }.filterNotNull().distinct()
+            val correctNow = qs.indices.count { picks.getOrNull(it) == qs[it].correctIndex }
+            val pctNow = correctNow * 100 / maxOf(qs.size, 1)
+            prevBest = IeltsStore.bestPct(context, testId)
             withContext(Dispatchers.IO) {
                 ProgressStore.recordAnswers(context, results)
                 ProgressStore.recordStreakOnly(context)
+                IeltsStore.recordResult(context, testId, pctNow, missedTopics)
             }
         }
     }
@@ -2478,6 +2536,30 @@ fun IeltsScreen(testId: String, onExit: () -> Unit, onOpenLesson: (Topic) -> Uni
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(top = 4.dp)
             )
+            if (prevBest != null) {
+                if (pct > (prevBest ?: 0)) {
+                    Text(
+                        "\uD83D\uDCC8 Band up! Previous best: $prevBest% \u2192 now $pct%.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                } else {
+                    Text(
+                        "Previous best: $prevBest%. Close the loop, then retake \u2014 bands move with reps.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                }
+            } else {
+                Text(
+                    "First attempt on this test \u2014 this is your baseline.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+            }
             Spacer(Modifier.height(16.dp))
             qs.forEachIndexed { i, q ->
                 val chosen = picks.getOrNull(i) ?: -1
