@@ -62,6 +62,7 @@ import com.example.grammardaily.data.CloudAi
 import com.example.grammardaily.data.ChunkBank
 import com.example.grammardaily.data.ExerciseEngine
 import com.example.grammardaily.data.ExerciseResult
+import com.example.grammardaily.data.ExKind
 import com.example.grammardaily.data.GrammarCurriculum
 import com.example.grammardaily.data.Level
 import com.example.grammardaily.data.MistakeBank
@@ -75,6 +76,7 @@ import com.example.grammardaily.data.QuestionBank
 import com.example.grammardaily.data.QuizQuestion
 import com.example.grammardaily.data.ArabicRules
 import com.example.grammardaily.data.ReadingBank
+import com.example.grammardaily.data.IeltsBank
 import com.example.grammardaily.data.Rules
 import com.example.grammardaily.data.Topic
 import com.example.grammardaily.data.TranslateBank
@@ -99,6 +101,7 @@ sealed interface AppScreen {
     data class CoachPractice(val exercises: List<Exercise>) : AppScreen
     data class Workout(val exercises: List<Exercise>) : AppScreen
     data class Paragraph(val exercises: List<Exercise>) : AppScreen
+    data class Ielts(val testId: String) : AppScreen
 }
 
 private data class ShownOption(val originalIndex: Int, val text: String, val isCorrect: Boolean)
@@ -126,6 +129,7 @@ fun HomeScreen(
     onMixedQuiz: () -> Unit,
     onStartWorkout: (List<Exercise>) -> Unit,
     onStartParagraph: () -> Unit,
+    onStartIelts: (String) -> Unit,
     onBeginner: () -> Unit,
     onCoach: () -> Unit,
     textScale: Float,
@@ -860,6 +864,21 @@ fun HomeScreen(
                         highlight = false,
                         onClick = { onMixedQuiz() }
                     )
+                    Text(
+                        "\uD83C\uDFAF IELTS grammar \u2014 exam-condition tests",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                    IeltsBank.tests.forEach { t ->
+                        ActionCard(
+                            icon = "\uD83C\uDFAF",
+                            title = t.title,
+                            subtitle = t.description,
+                            highlight = false,
+                            onClick = { onStartIelts(t.id) }
+                        )
+                    }
                     if (current.placementDone) {
                         val daysSince = remember(refresh) { ProgressStore.daysSincePlacement(context) }
                         if (daysSince == null || daysSince >= 14) {
@@ -2343,4 +2362,161 @@ private fun ConnectAiDialog(onDismiss: () -> Unit) {
             TextButton(onClick = onDismiss) { Text(if (busy) "Close" else "Not now") }
         }
     )
+}
+
+
+@Composable
+fun IeltsScreen(testId: String, onExit: () -> Unit, onOpenLesson: (Topic) -> Unit) {
+    val context = LocalContext.current
+    val test = remember(testId) { IeltsBank.byId(testId) }
+    var retake by remember(testId) { mutableIntStateOf(0) }
+    var idx by remember(testId, retake) { mutableIntStateOf(0) }
+    var finished by remember(testId, retake) { mutableStateOf(false) }
+    var recorded by remember(testId, retake) { mutableStateOf(false) }
+    if (test == null) {
+        Column(
+            modifier = Modifier.fillMaxSize().padding(24.dp),
+            verticalArrangement = Arrangement.Center
+        ) {
+            TextButton(onClick = onExit) { Text("\u2190 Back") }
+            Text("This test is not available yet.", style = MaterialTheme.typography.bodyLarge)
+        }
+        return
+    }
+    val qs = test.questions
+    var picks by remember(testId, retake) { mutableStateOf(List(qs.size) { -1 }) }
+    LaunchedEffect(finished) {
+        if (finished && !recorded) {
+            recorded = true
+            val results = qs.mapIndexed { i, q ->
+                val chosen = picks.getOrNull(i) ?: -1
+                ExerciseResult(
+                    q.topicId, ExKind.MCQ, chosen == q.correctIndex,
+                    q.options.getOrNull(chosen), q.question,
+                    q.options.getOrNull(q.correctIndex).orEmpty()
+                )
+            }
+            withContext(Dispatchers.IO) {
+                ProgressStore.recordAnswers(context, results)
+                ProgressStore.recordStreakOnly(context)
+            }
+        }
+    }
+    val correctCount = qs.indices.count { picks.getOrNull(it) == qs[it].correctIndex }
+    val pct = correctCount * 100 / maxOf(qs.size, 1)
+    val band: String
+    val bandNote: String
+    when {
+        pct >= 85 -> { band = "Band 8+"; bandNote = "Wide range, used flexibly and accurately. Errors are rare and minor \u2014 keep polishing style and complex noun phrases." }
+        pct >= 75 -> { band = "Band 7"; bandNote = "Frequent complex structures, generally accurate. Polish precision: hedging, nominalization, clause attachment." }
+        pct >= 65 -> { band = "Band 6"; bandNote = "A real mix of simple and complex. Errors exist but do not block meaning \u2014 review the lessons below." }
+        pct >= 50 -> { band = "Band 5"; bandNote = "Simple sentences carry the load and errors are frequent. Work through the lessons below, then retake." }
+        else -> { band = "Below Band 5"; bandNote = "Grammar foundations first. Open every lesson below, study the rule, then retake in a few days." }
+    }
+    Column(
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(test.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            TextButton(onClick = onExit) { Text("\u2190 Exit") }
+        }
+        Text(test.description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(16.dp))
+        if (!finished) {
+            Text(
+                "Question ${idx + 1} of ${qs.size} \u2014 exam conditions: no feedback until the end.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(12.dp))
+            val q = qs[idx]
+            Text(q.question, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(12.dp))
+            shuffledOptions(q).forEach { shown ->
+                val selected = picks.getOrNull(idx) == shown.originalIndex
+                Card(
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface
+                    ),
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).clickable {
+                        picks = picks.toMutableList().also { it[idx] = shown.originalIndex }
+                    }
+                ) {
+                    Text(shown.text, modifier = Modifier.padding(14.dp), style = MaterialTheme.typography.bodyLarge)
+                }
+            }
+            Spacer(Modifier.height(16.dp))
+            Row {
+                if (idx > 0) {
+                    TextButton(onClick = { idx -= 1 }) { Text("\u2190 Previous") }
+                }
+                Spacer(Modifier.weight(1f))
+                Button(onClick = { if (idx < qs.size - 1) idx += 1 else finished = true }) {
+                    Text(if (idx < qs.size - 1) "Next \u2192" else "Finish \u2014 see my band")
+                }
+            }
+            Text(
+                "Unanswered questions count as wrong \u2014 just like the real exam.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 8.dp)
+            )
+        } else {
+            Text("$correctCount / ${qs.size} \u00b7 $pct%", style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(8.dp))
+            Text("\ud83c\udfc6 $band \u2014 grammar accuracy", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(bandNote, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(top = 8.dp))
+            Text(
+                "A real IELTS band also includes task achievement, coherence and vocabulary \u2014 this measures grammatical accuracy only.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 8.dp)
+            )
+            Text(
+                "Every miss below now sits in your review schedule \u2014 the app will bring the rule back.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(top = 4.dp)
+            )
+            Spacer(Modifier.height(16.dp))
+            qs.forEachIndexed { i, q ->
+                val chosen = picks.getOrNull(i) ?: -1
+                val ok = chosen == q.correctIndex
+                Card(
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (ok) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.errorContainer
+                    ),
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+                ) {
+                    Column(Modifier.padding(12.dp)) {
+                        Text((if (ok) "\u2705 " else "\u274c ") + q.question, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                        if (!ok) {
+                            Text(
+                                "You chose: " + (q.options.getOrNull(chosen) ?: "(no answer)"),
+                                color = MaterialTheme.colorScheme.error,
+                                style = MaterialTheme.typography.bodySmall,
+                                modifier = Modifier.padding(top = 4.dp)
+                            )
+                            Text(
+                                "Right: " + q.options.getOrNull(q.correctIndex).orEmpty(),
+                                color = MaterialTheme.colorScheme.primary,
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
+                        Text(q.explanation, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 4.dp))
+                        ProgressStore.findTopicById(q.topicId)?.let { t ->
+                            TextButton(onClick = { onOpenLesson(t) }) {
+                                Text("\ud83d\udcd6 Open the lesson: " + t.title)
+                            }
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+            Button(onClick = { retake += 1 }, modifier = Modifier.fillMaxWidth()) {
+                Text("Retake this test")
+            }
+            Spacer(Modifier.height(24.dp))
+        }
+    }
 }

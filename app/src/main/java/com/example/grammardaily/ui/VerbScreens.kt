@@ -710,7 +710,7 @@ fun AiTeacherCard(refresh: Int) {
                     Text(text = cloudStatus, style = MaterialTheme.typography.bodySmall)
                 }
                 Text(
-                    text = "Build 39.0 \u2014 the audit build: every one of the 63 lessons now teaches its rule in Arabic too (the rule card you can actually read before the English practice), the re-teach card after a missed review shows the Arabic rule as well, and scoring stays honest. If you cannot see this line, you are running an older app.",
+                    text = "Build 40.0 \u2014 the IELTS build: four band-scored exam-condition tests (Task 1 trends and process, Task 2 cohesion and hedging). Every miss links straight to its real lesson and enters the spaced-review schedule, so the exam becomes a study plan. If you cannot see this line, you are running an older app.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

@@ -204,6 +204,7 @@ fun AppRoot(
                     onCoach = { screen = AppScreen.Coach },
                     onStartWorkout = { exs -> screen = AppScreen.Workout(exs) },
                     onStartParagraph = { screen = AppScreen.Paragraph(ExerciseEngine.paragraphDrill()) },
+                    onStartIelts = { id -> screen = AppScreen.Ielts(id) },
                     textScale = textScale,
                     themeMode = themeMode,
                     onThemeMode = onThemeMode,
@@ -373,6 +374,12 @@ fun AppRoot(
                     onExit = { goHome() },
                     onOpenLessonTopic = { topic -> screen = AppScreen.Lesson(topic) },
                     onCoachMisses = { screen = AppScreen.Coach }
+                )
+
+                is AppScreen.Ielts -> IeltsScreen(
+                    testId = current.testId,
+                    onExit = { goHome() },
+                    onOpenLesson = { topic -> screen = AppScreen.Lesson(topic) }
                 )
 
                 AppScreen.VerbSettings -> VerbSettingsScreen(
