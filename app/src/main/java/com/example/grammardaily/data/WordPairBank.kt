@@ -24,7 +24,7 @@ object WordPairBank {
 
     private fun type(topicId: String, prompt: String, sentence: String, answer: String, explanation: String, hint: String = "") = Exercise(
         topicId = topicId, kind = ExKind.TYPE, prompt = prompt, sentence = sentence,
-        accepted = listOf(answer), explanation = explanation, hint = hint
+        accepted = listOf(answer), answer = answer, explanation = explanation, hint = hint
     )
 
     private fun mcq(topicId: String, prompt: String, options: List<String>, correctIndex: Int, explanation: String, hint: String = "") = Exercise(
