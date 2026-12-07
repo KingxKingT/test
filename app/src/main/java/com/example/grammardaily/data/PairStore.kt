@@ -16,7 +16,7 @@ object PairStore {
         val p = prefs(context)
         val others = (p.getStringSet(KEY_DONE, emptySet()) ?: emptySet())
             .filter { it.split("|").getOrNull(0) != pairId }
-        p.edit().putStringSet(KEY_DONE, others + "$pairId|$misses|${System.currentTimeMillis()}").apply()
+        p.edit().putStringSet(KEY_DONE, others.toSet() + "$pairId|$misses|${System.currentTimeMillis()}").apply()
     }
 
     /** Pair misses from the most recent full run, or null if never finished. */
