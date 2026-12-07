@@ -78,6 +78,8 @@ import com.example.grammardaily.data.ArabicRules
 import com.example.grammardaily.data.ReadingBank
 import com.example.grammardaily.data.IeltsBank
 import com.example.grammardaily.data.IeltsStore
+import com.example.grammardaily.data.PairStore
+import com.example.grammardaily.data.WordPairBank
 import com.example.grammardaily.data.Rules
 import com.example.grammardaily.data.Topic
 import com.example.grammardaily.data.TranslateBank
@@ -103,6 +105,7 @@ sealed interface AppScreen {
     data class Workout(val exercises: List<Exercise>) : AppScreen
     data class Paragraph(val exercises: List<Exercise>) : AppScreen
     data class Ielts(val testId: String) : AppScreen
+    data class PairRoutine(val pairId: String) : AppScreen
 }
 
 private data class ShownOption(val originalIndex: Int, val text: String, val isCorrect: Boolean)
@@ -131,6 +134,7 @@ fun HomeScreen(
     onStartWorkout: (List<Exercise>) -> Unit,
     onStartParagraph: () -> Unit,
     onStartIelts: (String) -> Unit,
+    onStartPair: (String) -> Unit,
     onBeginner: () -> Unit,
     onCoach: () -> Unit,
     textScale: Float,
@@ -927,6 +931,27 @@ fun HomeScreen(
                             subtitle = subtitle,
                             highlight = false,
                             onClick = { onStartIelts(t.id) }
+                        )
+                    }
+                    Text(
+                        "\uD83D\uDD24 Word pairs \u2014 the 7-step routine",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                    WordPairBank.routines.forEach { r ->
+                        val pairMisses = remember(refresh, r.id) { PairStore.lastMisses(context, r.id) }
+                        val pairSubtitle = when (pairMisses) {
+                            null -> r.tagline
+                            0 -> "Mastered \u00b7 clean 7-step run \u2014 " + r.tagline
+                            else -> "Done with $pairMisses miss(es) \u2014 run it again to lock it in."
+                        }
+                        ActionCard(
+                            icon = "\uD83D\uDD24",
+                            title = r.title,
+                            subtitle = pairSubtitle,
+                            highlight = false,
+                            onClick = { onStartPair(r.id) }
                         )
                     }
                     if (current.placementDone) {

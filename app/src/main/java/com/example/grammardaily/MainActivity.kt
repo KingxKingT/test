@@ -43,6 +43,7 @@ import com.example.grammardaily.ui.CoachScreen
 import com.example.grammardaily.ui.GrammarDailyTheme
 import com.example.grammardaily.ui.HomeScreen
 import com.example.grammardaily.ui.IeltsScreen
+import com.example.grammardaily.ui.WordPairScreen
 import com.example.grammardaily.ui.ExerciseRunner
 import com.example.grammardaily.ui.LessonScreen
 import com.example.grammardaily.ui.PlacementScreen
@@ -206,6 +207,7 @@ fun AppRoot(
                     onStartWorkout = { exs -> screen = AppScreen.Workout(exs) },
                     onStartParagraph = { screen = AppScreen.Paragraph(ExerciseEngine.paragraphDrill()) },
                     onStartIelts = { id -> screen = AppScreen.Ielts(id) },
+                    onStartPair = { id -> screen = AppScreen.PairRoutine(id) },
                     textScale = textScale,
                     themeMode = themeMode,
                     onThemeMode = onThemeMode,
@@ -379,6 +381,12 @@ fun AppRoot(
 
                 is AppScreen.Ielts -> IeltsScreen(
                     testId = current.testId,
+                    onExit = { goHome() },
+                    onOpenLesson = { topic -> screen = AppScreen.Lesson(topic) }
+                )
+
+                is AppScreen.PairRoutine -> WordPairScreen(
+                    pairId = current.pairId,
                     onExit = { goHome() },
                     onOpenLesson = { topic -> screen = AppScreen.Lesson(topic) }
                 )
