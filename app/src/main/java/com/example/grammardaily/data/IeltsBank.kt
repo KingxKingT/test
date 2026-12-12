@@ -163,6 +163,7 @@ object IeltsBank {
                 QuizQuestion(topicId = "A1:present-simple", question = "The process ___ with harvesting.", options = listOf("begins", "beginning", "begin", "is begin"), correctIndex = 0,
                     explanation = "The process (it) takes -s in the present simple."),
             )
+        ),
 
         IeltsTest(
             id = "t2-condition",
@@ -251,7 +252,6 @@ object IeltsBank {
                 QuizQuestion("B1:present-perfect-continuous", "Read: \"The team has been gathering data since January; the report is due in June.\" Is the gathering finished?", listOf("No — it is still going on", "Yes — it finished in June", "It never started", "It finished in January"), 0, "'Has been gathering since January' + a future deadline — the action is still running."),
                 QuizQuestion("C1:nominalization", "Read: \"A steady improvement in air quality followed the charge's introduction.\" What happened first?", listOf("The charge was introduced", "Air improved", "Both at once", "Not stated"), 0, "'Followed' makes the improvement later; the charge's introduction came first.")
             )
-        ),
         ),
     )
 
