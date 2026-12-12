@@ -710,7 +710,7 @@ fun AiTeacherCard(refresh: Int) {
                     Text(text = cloudStatus, style = MaterialTheme.typography.bodySmall)
                 }
                 Text(
-                    text = "Build 42.0 \u2014 the 7-step routine build: your teacher's method for confusable word pairs (fill blank, sentence choice, swap test, Arabic mapping, dual blanks, trick spotting, free writing) now runs inside the app on three pairs \u2014 affect/effect, imply/infer, historic/historical. If you cannot see this line, you are running an older app.",
+                    text = "Build 43.0 \u2014 the big content build: four new 7-step word-pair routines (advice/advise, lose/loose, fewer/less, used to/be used to \u2014 seven pairs now), two new Task 2 exam tests (conditionals, tense control) and two reading-in-context tests — 148 new questions. If you cannot see this line, you are running an older app.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
