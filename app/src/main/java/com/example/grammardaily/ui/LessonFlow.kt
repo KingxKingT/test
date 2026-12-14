@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
@@ -64,7 +65,7 @@ fun LessonFlowScreen(
     val discovery = topic.discovery
     val context = LocalContext.current
     val rule = remember(topic.id) { Rules.forTopic(topic.id) }
-    val arabic = ArabicRules.byTopic[topic.id]
+    val arabic = ArabicRules.byTopic[topic.id] ?: ""
     val reading = remember(topic.id) { ReadingBank.forTopic(topic.id) }
     val chunks = remember(topic.id) { ChunkBank.byTopic[topic.id].orEmpty() }
     val tryExercise = remember(topic.id) { ExerciseEngine.tryExercise(topic.id, skipFirst = true) }
@@ -73,7 +74,7 @@ fun LessonFlowScreen(
     val steps = buildList {
         add(0)
         if (rule != null) add(1)
-        if (arabic != null) add(2)
+        if (arabic.isNotBlank()) add(2)
         add(3)
         if (reading != null) add(4)
         if (tryExercise != null) add(5)
